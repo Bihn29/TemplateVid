@@ -1,0 +1,53 @@
+{
+  "id": "intuitive-3d-physics",
+  "name": "Mô Hình Mạch Điện & Vật Lý 3D Nền Đen",
+  "group": "AI và công nghệ",
+  "file": "intuitive-3d-physics.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#000000",
+    "surface": "#ffca22",
+    "text": "#f8fafc",
+    "accent": "#ff1018",
+    "swatches": [
+      "#000000",
+      "#ffca22",
+      "#ff1018",
+      "#173dff",
+      "#28ed42",
+      "#75e5ff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.5,
+      9.0,
+      13.0,
+      18.5
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Mô hình mạch và bán dẫn 3D đổ bóng Phong trôi nổi trong không gian đen với mũi tên điện trường 3D; khác bài giảng 2D có đồ thị và công thức của Physics Lab (_60iZXV4yEk)."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "so-cai-tai-chinh",
+  "name": "Sổ cái tài chính",
+  "group": "Tài chính",
+  "file": "vidai-so-cai-tai-chinh.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 82.95,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3936",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fad7a2",
+    "swatches": [
+      "#3b3936",
+      "#fffdf7",
+      "#fad7a2",
+      "#ebe4d5",
+      "#f5edde",
+      "#f8f0e2",
+      "#f2e5d2",
+      "#fbf4e7"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      12.3
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -21.2,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Sổ cái tài chính của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giải thích chỉ số, báo cáo doanh nghiệp, thị trường và kinh tế vĩ mô."
+}

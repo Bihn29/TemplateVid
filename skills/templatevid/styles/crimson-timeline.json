@@ -1,0 +1,60 @@
+{
+  "id": "crimson-timeline",
+  "name": "Crimson Timeline",
+  "group": "Thời sự",
+  "file": "vidai-crimson-timeline.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 59.49,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b191f",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#cd1233",
+    "swatches": [
+      "#3b191f",
+      "#fffdf7",
+      "#fa4061",
+      "#cf1536",
+      "#5b0d1d",
+      "#cd1233",
+      "#bb9470",
+      "#d9d2c7"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.5,
+      1.51,
+      3.78,
+      8.83,
+      13.87,
+      19.92,
+      20.93,
+      25.21
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "whoosh"
+    ],
+    "referenceRmsDbfs": -22.6,
+    "referenceQuietRatio": 0.002
+  },
+  "summary": "Dựng video theo mẫu Crimson Timeline của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin thời sự có nhiều ảnh hoặc video từ bài gốc, cần nhấn rõ ngày đăng và diễn biến theo thời gian."
+}

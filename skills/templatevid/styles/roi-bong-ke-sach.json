@@ -1,0 +1,59 @@
+{
+  "id": "roi-bong-ke-sach",
+  "name": "Rối Bóng Kể Sách",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-roi-bong-ke-sach.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 46.15,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#3b3730",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#0c1017",
+    "swatches": [
+      "#3b3730",
+      "#fffdf7",
+      "#fadfa2",
+      "#0c1017",
+      "#8b7c77",
+      "#634a52",
+      "#e5cda8",
+      "#afaea3"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      2.6,
+      5.53,
+      8.45,
+      11.05,
+      15.28,
+      18.2,
+      23.73,
+      27.3
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -16.1,
+    "referenceQuietRatio": 0.048
+  },
+  "summary": "Dựng video theo mẫu Rối Bóng Kể Sách của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giới thiệu sách, review sách, kể lại tiểu thuyết, truyện ngắn, ngụ ngôn, tiểu sử và bài học rút ra từ sách."
+}

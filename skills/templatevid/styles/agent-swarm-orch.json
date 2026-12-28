@@ -1,0 +1,54 @@
+{
+  "id": "agent-swarm-orch",
+  "name": "Trung Tâm Điều Phối Đa Tác Tử AI",
+  "group": "AI và công nghệ",
+  "file": "agent-swarm-orch.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#0f1117",
+    "surface": "#1b1f2a",
+    "text": "#f8fafc",
+    "accent": "#f59e0b",
+    "swatches": [
+      "#0f1117",
+      "#1b1f2a",
+      "#f59e0b",
+      "#38bdf8",
+      "#f8fafc",
+      "#070b19",
+      "#a855f7",
+      "#10b981"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bố cục lõi điều phối lục giác trung tâm tỏa tia dữ liệu Bezier tới 6 cửa sổ sandbox và khối đa diện 3D; không trùng với bản tin công nghệ tối WCyljiQUKgs."
+}

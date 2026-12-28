@@ -1,0 +1,54 @@
+{
+  "id": "sports-telestrator",
+  "name": "Phân Tích Chiến Thuật Sân Cỏ 3D Đóng Băng Khung Hình",
+  "group": "Thương hiệu",
+  "file": "sports-telestrator.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#2bce7d",
+    "surface": "#128455",
+    "text": "#171e32",
+    "accent": "#128455",
+    "swatches": [
+      "#2bce7d",
+      "#128455",
+      "#ffda59",
+      "#101827",
+      "#f5ff40",
+      "#ed3651",
+      "#fffef2"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.2,
+      7.2,
+      11.4,
+      15.6,
+      20.4
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Chân dung minh họa mở đầu cắt vào sân bóng phối cảnh 3D có quân cờ cầu thủ di chuyển, đóng băng khung hình vẽ mũi tên chuyền bóng và vật lý sút cầu môn; khác hẳn bảng tin tỷ số 5iA270GnFz8."
+}

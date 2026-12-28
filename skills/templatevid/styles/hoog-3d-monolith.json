@@ -1,0 +1,52 @@
+{
+  "id": "hoog-3d-monolith",
+  "name": "Công Trình Cầu Nâng Thủy Lực Phong Cách Hoog 3D",
+  "group": "Khoa học và 3D",
+  "file": "hoog-3d-monolith.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#dedbcd",
+    "surface": "#944347",
+    "text": "#171e32",
+    "accent": "#c98a37",
+    "swatches": [
+      "#dedbcd",
+      "#944347",
+      "#c98a37",
+      "#12181e",
+      "#1f2520",
+      "#f3f6f5"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Mô hình 3D tối giản ánh sáng điện ảnh theo dõi tàu hàng tiếp cận cầu nâng đứng, ròng rọc cáp và khối đối trọng hạ xuống khi mặt cầu nâng lên; hoàn toàn mới."
+}

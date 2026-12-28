@@ -1,0 +1,59 @@
+{
+  "id": "phim-roblox-3d",
+  "name": "Phim Roblox 3D",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-phim-roblox-3d.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 99.05,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#3b2b2a",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#89593a",
+    "swatches": [
+      "#3b2b2a",
+      "#fffdf7",
+      "#faa09c",
+      "#2b261b",
+      "#89593a",
+      "#cbc3af",
+      "#999b8b",
+      "#8e866b"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.91,
+      1.67,
+      2.27,
+      3.79,
+      4.39,
+      16.2,
+      18.02,
+      22.56
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -17.9,
+    "referenceQuietRatio": 0.0
+  },
+  "summary": "Dựng video theo mẫu Phim Roblox 3D của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Truyện hài ngôi thứ nhất, chuyện học trò, chuyện làng quê, phố phường và tình huống đời thường kiểu 'Roblox story' vui nhộn."
+}

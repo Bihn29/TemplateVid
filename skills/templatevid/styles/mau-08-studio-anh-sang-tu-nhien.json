@@ -1,0 +1,53 @@
+{
+  "id": "mau-08-studio-anh-sang-tu-nhien",
+  "name": "Mẫu 08 · Studio ánh sáng tự nhiên",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-08-studio-anh-sang-tu-nhien.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 42.33,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3a39",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#facba2",
+    "swatches": [
+      "#3b3a39",
+      "#fffdf7",
+      "#facba2",
+      "#f3efe9",
+      "#e1dcd4",
+      "#6f6d6b",
+      "#f6f4ef",
+      "#efede7"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      17.01,
+      23.03
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -16.3,
+    "referenceQuietRatio": 0.014
+  },
+  "summary": "Dựng video theo mẫu Mẫu 08 · Studio ánh sáng tự nhiên của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video quảng bá sản phẩm cần cảm giác sáng, tự nhiên và chỉn chu, đặc biệt phù hợp đồ chăm sóc cá nhân, gia dụng và lifestyle."
+}

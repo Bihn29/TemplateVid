@@ -1,0 +1,59 @@
+{
+  "id": "cinematic-dark-background",
+  "name": "Cinematic dark background",
+  "group": "Nhân sinh - Cuộc đời",
+  "file": "vidai-cinematic-dark-background.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 99.29,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#36363b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#010202",
+    "swatches": [
+      "#36363b",
+      "#fffdf7",
+      "#a2a2fa",
+      "#010202",
+      "#0c0d0c",
+      "#232322",
+      "#4f4d4e",
+      "#040707"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.47,
+      5.59,
+      15.26,
+      19.34,
+      22.21,
+      25.08,
+      28.25,
+      29.91
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "chime",
+      "soft-whoosh"
+    ],
+    "referenceRmsDbfs": -19.3,
+    "referenceQuietRatio": 0.054
+  },
+  "summary": "Dựng video theo mẫu Cinematic dark background của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Nội dung về động lực con người, vấn đề nội tâm cuộc sống, triết lý để thành công, phù hợp bán sách."
+}

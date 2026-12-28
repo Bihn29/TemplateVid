@@ -1,0 +1,52 @@
+{
+  "id": "ancient-civ-mapboard",
+  "name": "Bảng Bản Đồ Văn Minh Cổ Đại & Chân Dung Mực",
+  "group": "Tài chính và bản đồ",
+  "file": "ancient-civ-mapboard.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#fcf8ee",
+    "surface": "#211711",
+    "text": "#171e32",
+    "accent": "#e61710",
+    "swatches": [
+      "#fcf8ee",
+      "#211711",
+      "#e61710",
+      "#e4bd78",
+      "#87b9bb",
+      "#203d62"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      11.8,
+      18.8
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Mở đầu bằng 5 chân dung vẽ mực trên nền trắng ấm, chuyển sang bản đồ giấy da vẽ hải trình nét đứt, đóng dấu thành bang và bình gốm cận cảnh; hoàn toàn mới."
+}

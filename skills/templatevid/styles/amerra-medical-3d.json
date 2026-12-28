@@ -1,0 +1,54 @@
+{
+  "id": "amerra-medical-3d",
+  "name": "Mặt Cắt Mô Y Tế & Hạt Phun Mũi 3D",
+  "group": "Khoa học và 3D",
+  "file": "amerra-medical-3d.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#e4fff6",
+    "surface": "#81c8b8",
+    "text": "#171e32",
+    "accent": "#a7364f",
+    "swatches": [
+      "#e4fff6",
+      "#81c8b8",
+      "#204c3d",
+      "#fdd0c5",
+      "#fbd4da",
+      "#fbef56",
+      "#a7364f",
+      "#502628"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Mặt cắt dọc đường mũi họng 3D trong suốt theo dõi lọ xịt phun hạt sương mịn đáp xuống lớp lông chuyển và mạch máu vi mô; hoàn toàn mới."
+}

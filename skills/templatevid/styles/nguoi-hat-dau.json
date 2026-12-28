@@ -1,0 +1,59 @@
+{
+  "id": "nguoi-hat-dau",
+  "name": "Người Hạt Đậu",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-nguoi-hat-dau.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 113.23,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#2c3b25",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#593923",
+    "swatches": [
+      "#2c3b25",
+      "#fffdf7",
+      "#a8fa80",
+      "#1d221d",
+      "#593923",
+      "#845b39",
+      "#515737",
+      "#9aa576"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      4.64,
+      6.49,
+      10.6,
+      16.16,
+      20.14,
+      27.02,
+      28.61,
+      29.81
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -20.2,
+    "referenceQuietRatio": 0.238
+  },
+  "summary": "Dựng video theo mẫu Người Hạt Đậu của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Phim hoạt hình ngắn, chuyện đời thường cảm động, truyện cổ tích, ngụ ngôn và chuyện làng quê."
+}

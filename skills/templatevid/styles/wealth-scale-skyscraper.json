@@ -1,0 +1,54 @@
+{
+  "id": "wealth-scale-skyscraper",
+  "name": "So Sánh Khối Tiền Tỷ Đô Quy Mô Đô Thị 3D",
+  "group": "Khoa học và 3D",
+  "file": "wealth-scale-skyscraper.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#040710",
+    "surface": "#1467d3",
+    "text": "#f8fafc",
+    "accent": "#ff2010",
+    "swatches": [
+      "#040710",
+      "#1467d3",
+      "#ffea19",
+      "#ff2010",
+      "#fafcff",
+      "#e8a62c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.2,
+      6.8,
+      10.1,
+      13.8,
+      18.6
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Khối vàng 1 triệu USD đặt cạnh người quan sát rồi nhân lên 1.000 khối cao 25 tầng giữa khu phố nổi trên quỹ đạo Trái Đất; hoàn toàn mới."
+}

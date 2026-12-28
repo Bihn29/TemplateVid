@@ -1,0 +1,53 @@
+{
+  "id": "thi-truong-xe-sang",
+  "name": "Thị trường xe sáng",
+  "group": "Xe cộ",
+  "file": "vidai-thi-truong-xe-sang.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 63.31,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3937",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fad3a2",
+    "swatches": [
+      "#3b3937",
+      "#fffdf7",
+      "#fad3a2",
+      "#f2f5f2",
+      "#ecece5",
+      "#e4ebe9",
+      "#edf1ee",
+      "#cbcdc7"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      7.82,
+      12.32
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -23.3,
+    "referenceQuietRatio": 0.002
+  },
+  "summary": "Dựng video theo mẫu Thị trường xe sáng của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin ngành xe, xu hướng EV, giá bán, chính sách và vòng đời sản phẩm."
+}

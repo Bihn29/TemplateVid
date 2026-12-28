@@ -1,0 +1,56 @@
+{
+  "id": "cong-nghe-nen-toi",
+  "name": "Công nghệ nền tối",
+  "group": "Công nghệ",
+  "file": "vidai-cong-nghe-nen-toi.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 76.69,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#2a313b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#050b11",
+    "swatches": [
+      "#2a313b",
+      "#fffdf7",
+      "#9cc4fa",
+      "#090b0f",
+      "#0a0b11",
+      "#353e46",
+      "#07080b",
+      "#090b0c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      9.78,
+      14.67,
+      15.65,
+      18.58
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -24.0,
+    "referenceQuietRatio": 0.142
+  },
+  "summary": "Dựng video theo mẫu Công nghệ nền tối của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin AI, startup, chip, thiết bị mới, cybersecurity và các xu hướng công nghệ."
+}

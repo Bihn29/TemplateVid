@@ -1,0 +1,58 @@
+{
+  "id": "painted-reveal",
+  "name": "Painted Reveal",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-painted-reveal.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 54.25,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3935",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fadfa2",
+    "swatches": [
+      "#3b3935",
+      "#fffdf7",
+      "#fadfa2",
+      "#e9ddc8",
+      "#6c6256",
+      "#b4aa95",
+      "#dcd4c1",
+      "#f1ebdc"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      1.66,
+      2.76,
+      8.57,
+      14.65,
+      19.35,
+      25.16
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -17.3,
+    "referenceQuietRatio": 0.282
+  },
+  "summary": "Dựng video theo mẫu Painted Reveal của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video dọc kể chuyện lịch sử, bài học cuộc sống và nội dung giáo dục cần tranh minh họa màu giàu chi tiết xuất hiện dần theo lời kể."
+}

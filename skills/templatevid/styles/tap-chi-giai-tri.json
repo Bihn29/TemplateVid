@@ -1,0 +1,59 @@
+{
+  "id": "tap-chi-giai-tri",
+  "name": "Tạp chí giải trí",
+  "group": "Giải trí",
+  "file": "vidai-tap-chi-giai-tri.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 56.29,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#393b33",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#eafaa2",
+    "swatches": [
+      "#393b33",
+      "#fffdf7",
+      "#eafaa2",
+      "#fbe6e2",
+      "#fdf8f6",
+      "#fdefe8",
+      "#9f917e",
+      "#f9efeb"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      2.4,
+      3.73,
+      7.99,
+      11.99,
+      15.19,
+      16.26,
+      19.99,
+      26.11
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -20.6,
+    "referenceQuietRatio": 0.002
+  },
+  "summary": "Dựng video theo mẫu Tạp chí giải trí của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin âm nhạc, phim, nhân vật, sách, thời trang và văn hóa đại chúng."
+}

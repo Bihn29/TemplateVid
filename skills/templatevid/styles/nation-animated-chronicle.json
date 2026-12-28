@@ -1,0 +1,52 @@
+{
+  "id": "nation-animated-chronicle",
+  "name": "Sân Khấu Rèm Nhung & Bản Đồ Lịch Sử Nghiêng 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "nation-animated-chronicle.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#a32140",
+    "surface": "#e6b15b",
+    "text": "#f8fafc",
+    "accent": "#e6b15b",
+    "swatches": [
+      "#a32140",
+      "#e6b15b",
+      "#36567b",
+      "#428575",
+      "#eed4a1",
+      "#20151e"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Các nhân vật triều đình cắt giấy đứng hai bên tấm bản đồ nghiêng 3D giữa rèm nhung với biên giới chia cắt đổi màu; khác sân khấu rối có khán giả Y9O-YpKYCRE."
+}

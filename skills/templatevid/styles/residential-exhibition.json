@@ -1,0 +1,59 @@
+{
+  "id": "residential-exhibition",
+  "name": "Residential Exhibition",
+  "group": "Bất động sản",
+  "file": "vidai-residential-exhibition.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 67.99,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#21263b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#192046",
+    "swatches": [
+      "#21263b",
+      "#fffdf7",
+      "#6986fa",
+      "#192046",
+      "#f0efec",
+      "#574643",
+      "#b3aeaa",
+      "#eeefed"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.22,
+      2.43,
+      6.62,
+      10.81,
+      15.22,
+      18.97,
+      22.72,
+      26.92
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -20.4,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Residential Exhibition của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giới thiệu một căn nhà hoặc dự án kiến trúc bằng bộ ảnh phong phú; cần bốn ảnh có nguồn của cùng một công trình để dựng thành triển lãm ảnh."
+}

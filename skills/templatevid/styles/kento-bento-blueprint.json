@@ -1,0 +1,53 @@
+{
+  "id": "kento-bento-blueprint",
+  "name": "Bảng Phân Cảnh Vụ Trộm Nét Mực & Giấy Hạt",
+  "group": "Phim tài liệu",
+  "file": "kento-bento-blueprint.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#18171f",
+    "surface": "#eeb474",
+    "text": "#f8fafc",
+    "accent": "#030109",
+    "swatches": [
+      "#18171f",
+      "#eeb474",
+      "#38452b",
+      "#476c96",
+      "#4e2b4b",
+      "#faf3ed",
+      "#b53031",
+      "#ceccda"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Chân dung vẽ mực có bóng cứng góc cạnh, mặt cắt kiến trúc nhà hát và đường bút chì đỏ lần dấu manh mối trên nền giấy hạt; khác collage ảnh tư liệu tcLxITk5w1U."
+}

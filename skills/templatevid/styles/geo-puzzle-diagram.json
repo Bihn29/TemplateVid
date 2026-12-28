@@ -1,0 +1,52 @@
+{
+  "id": "geo-puzzle-diagram",
+  "name": "Bản Đồ Đố So Sánh Hai Thời Kỳ & Mặt Cắt Bồi Tụ",
+  "group": "Tài chính và bản đồ",
+  "file": "geo-puzzle-diagram.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#e4cba9",
+    "surface": "#4866a4",
+    "text": "#171e32",
+    "accent": "#ffda16",
+    "swatches": [
+      "#e4cba9",
+      "#4866a4",
+      "#548479",
+      "#ffda16",
+      "#151419",
+      "#da4328"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Đặt hai bản đồ cùng tỷ lệ cạnh nhau tìm điểm khác biệt đường bờ biển rồi chuyển vào mặt cắt 3D trầm tích sông bồi tụ; chưa có trong danh sách."
+}

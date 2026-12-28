@@ -1,0 +1,53 @@
+{
+  "id": "infographics-flat-motion",
+  "name": "Hoạt Hình Vector Phẳng Đa Cảnh",
+  "group": "Video ngắn",
+  "file": "infographics-flat-motion.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#2dc9b3",
+    "surface": "#6fe0cc",
+    "text": "#171e32",
+    "accent": "#278c79",
+    "swatches": [
+      "#2dc9b3",
+      "#6fe0cc",
+      "#d9a947",
+      "#ad3131",
+      "#6c8782",
+      "#0d0c2b",
+      "#f5f3e7",
+      "#97ced1"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Sân khấu vector phẳng màu bão hòa với nhân vật khớp xương cử động tay miệng và camera lia/zoom qua nhiều bối cảnh; khác kiểu mặt cắt vòng lặp của NSPGc9brjcw."
+}

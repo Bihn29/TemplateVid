@@ -1,0 +1,54 @@
+{
+  "id": "pharma-moa-whiteboard",
+  "name": "Bảng Trắng Bàn Tay Vẽ Cơ Chế Dược Lý",
+  "group": "Khoa học và 3D",
+  "file": "pharma-moa-whiteboard.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ffffff",
+    "surface": "#131315",
+    "text": "#171e32",
+    "accent": "#0876b5",
+    "swatches": [
+      "#ffffff",
+      "#131315",
+      "#39b7f6",
+      "#f3b4a7",
+      "#247e55",
+      "#8346b5",
+      "#c82b39",
+      "#0876b5"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Cả hai dùng bàn tay đi theo đầu nét vẽ. Bản gốc dùng giấy kem và sơ đồ phẳng. Biến thể chuyển sang bảng sáng, bút dạ và hình cắt lớp cho bài giảng cơ chế."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "cinema-code-diff",
+  "name": "So Sánh Diff Mã Nguồn & Biểu Đồ Lửa",
+  "group": "AI và công nghệ",
+  "file": "cinema-code-diff.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f2efe9",
+    "surface": "#ddd7cc",
+    "text": "#171e32",
+    "accent": "#059669",
+    "swatches": [
+      "#f2efe9",
+      "#ddd7cc",
+      "#dc2626",
+      "#059669",
+      "#18181b",
+      "#0d1117",
+      "#161b22",
+      "#30363d"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Trình soạn mã nền tối thu gọn dòng diff -/+ song song biểu đồ flamegraph hạ độ trễ và thanh trượt bi sắt 3D; hoàn toàn mới."
+}

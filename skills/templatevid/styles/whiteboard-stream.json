@@ -1,0 +1,56 @@
+{
+  "id": "whiteboard-stream",
+  "name": "Whiteboard Stream",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-whiteboard-stream.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 66.49,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3936",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fadfa2",
+    "swatches": [
+      "#3b3936",
+      "#fffdf7",
+      "#fadfa2",
+      "#f2e8d2",
+      "#d4c9b7",
+      "#f2e8d0",
+      "#f4ecd9",
+      "#ede8dc"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -17.1,
+    "referenceQuietRatio": 0.255
+  },
+  "summary": "Dựng video theo mẫu Whiteboard Stream của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giải thích kiến thức, kể chuyện, trình bày quy trình và bài học cần minh họa AI được bàn tay vẽ dần theo lời thoại trên nền giấy màu kem, tối ưu cho khung hình dọc."
+}

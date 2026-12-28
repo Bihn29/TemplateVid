@@ -1,0 +1,56 @@
+{
+  "id": "math-lesson-light",
+  "name": "Math Lesson Light",
+  "group": "Giáo dục",
+  "file": "vidai-math-lesson-light.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 78.27,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3937",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fad2a2",
+    "swatches": [
+      "#3b3937",
+      "#fffdf7",
+      "#fad2a2",
+      "#f5f3e8",
+      "#f6f4e9",
+      "#e5e0d5",
+      "#fbf9f4",
+      "#f9f4eb"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -20.5,
+    "referenceQuietRatio": 0.269
+  },
+  "summary": "Dựng video theo mẫu Math Lesson Light của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Bài giảng Toán học theme sáng, giải bài tập Đại số & Hình học, công thức từng bước, dựng hình SVG trực quan."
+}

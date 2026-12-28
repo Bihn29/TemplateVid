@@ -1,0 +1,51 @@
+{
+  "id": "siege-fortress-diagram",
+  "name": "Bản Đồ Vây Thành Nghiêng Khối & Mặt Cắt Pháo Đài",
+  "group": "Tài chính và bản đồ",
+  "file": "siege-fortress-diagram.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#209fe4",
+    "surface": "#699342",
+    "text": "#171e32",
+    "accent": "#91232b",
+    "swatches": [
+      "#209fe4",
+      "#699342",
+      "#f5e3bd",
+      "#91232b",
+      "#201a1c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Bản đồ khắc cổ nghiêng góc 3D dựng nổi mái nhà và mặt cắt pháo đài đá kèm vạch kiểm đếm 21 năm; chưa có trong danh sách mẫu."
+}

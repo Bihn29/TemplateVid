@@ -1,0 +1,53 @@
+{
+  "id": "structural-load-sketch",
+  "name": "Giấy Kẻ Ô Kỹ Thuật & Mặt Cắt Tường Chắn 3D",
+  "group": "Khoa học và 3D",
+  "file": "structural-load-sketch.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#0b4067",
+    "surface": "#1c618d",
+    "text": "#f8fafc",
+    "accent": "#1c618d",
+    "swatches": [
+      "#0b4067",
+      "#1c618d",
+      "#a6592e",
+      "#d3d6d8",
+      "#ff493c",
+      "#ffe451",
+      "#79f591"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Giấy kẻ ô cyan trên nền xanh biển kết hợp mặt cắt tường chắn bê tông xoay 3D, mũi tên áp lực đất và biểu đồ lực cắt-mô men; khác _60iZXV4yEk."
+}

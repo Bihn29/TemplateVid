@@ -1,0 +1,51 @@
+{
+  "id": "glb-3d-showcase",
+  "name": "Trình Diễn Mô Hình .GLB Tự Nhập Trên Bệ Studio",
+  "group": "Sản phẩm",
+  "file": "glb-3d-showcase.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 16,
+  "referenceDuration": 16.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#070d18",
+    "surface": "#46c2ff",
+    "text": "#f8fafc",
+    "accent": "#46c2ff",
+    "swatches": [
+      "#070d18",
+      "#46c2ff",
+      "#9fb7ce",
+      "#d98b4a",
+      "#eaf4ff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      8.0,
+      12.0
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bệ kim loại tối noir-maquette tự chuẩn hóa khung bao Box3 và quét hoạt ảnh khung xương từ tệp .glb ngoài với camera xoay 5 điểm neo; hoàn toàn mới."
+}

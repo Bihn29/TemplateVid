@@ -1,0 +1,50 @@
+{
+  "id": "day30-challenge-tracker",
+  "name": "Bảng Điểm Thử Thách 30 Ngày Lật Ô Gỗ",
+  "group": "Video ngắn",
+  "file": "day30-challenge-tracker.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f2efe9",
+    "surface": "#ddd7cc",
+    "text": "#171e32",
+    "accent": "#d97706",
+    "swatches": [
+      "#f2efe9",
+      "#ddd7cc",
+      "#d97706",
+      "#059669",
+      "#18181b"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Khung sồi 6×5 gắn trục đồng thau lật từng ô số 3D song song biểu đồ doanh thu; khác hẳn các mẫu lịch trình hay nhật ký thông thường."
+}

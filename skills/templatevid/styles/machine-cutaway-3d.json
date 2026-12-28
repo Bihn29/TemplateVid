@@ -1,0 +1,53 @@
+{
+  "id": "machine-cutaway-3d",
+  "name": "Mặt Cắt Máy Ủi & Xi-Lanh Thủy Lực 3D",
+  "group": "Khoa học và 3D",
+  "file": "machine-cutaway-3d.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#090a0c",
+    "surface": "#f4b633",
+    "text": "#f8fafc",
+    "accent": "#169bff",
+    "swatches": [
+      "#090a0c",
+      "#f4b633",
+      "#c6cdd2",
+      "#40c363",
+      "#169bff",
+      "#ff5627"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.9,
+      6.55,
+      10.85,
+      18.75
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Mô hình máy ủi 3D làm mờ nửa vỏ xi-lanh thủy lực, tách rời pít-tông và đổi chiều dòng dầu đỏ-xanh đẩy lưỡi ben; hoàn toàn mới."
+}

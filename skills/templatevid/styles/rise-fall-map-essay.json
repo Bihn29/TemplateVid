@@ -1,0 +1,54 @@
+{
+  "id": "rise-fall-map-essay",
+  "name": "Nhân Vật Nét Đậm & Bản Đồ Đổi Màu Lãnh Thổ",
+  "group": "Tài chính và bản đồ",
+  "file": "rise-fall-map-essay.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f57783",
+    "surface": "#067447",
+    "text": "#171e32",
+    "accent": "#010026",
+    "swatches": [
+      "#f57783",
+      "#067447",
+      "#f5cd4b",
+      "#010026",
+      "#3cd96c",
+      "#f3b351",
+      "#181419",
+      "#fff6d9"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Nhân vật 2D viền đen tròn dày diễn xuất trước nền màu đổi cắt gắt xen kẽ cảnh cảng trục đo và bản đồ đổi màu gắn cờ; khác Atlas Hoạt Hình hP3iQxbT3GM."
+}

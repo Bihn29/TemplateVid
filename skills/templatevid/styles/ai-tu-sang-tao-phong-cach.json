@@ -1,0 +1,54 @@
+{
+  "id": "ai-tu-sang-tao-phong-cach",
+  "name": "AI tự sáng tạo phong cách",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-ai-tu-sang-tao-phong-cach.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 83.53,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3935",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#071322",
+    "swatches": [
+      "#3b3935",
+      "#fffdf7",
+      "#fadea2",
+      "#0e182b",
+      "#131b2d",
+      "#0a1628",
+      "#071322",
+      "#12212e"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      8.08,
+      11.31
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -19.4,
+    "referenceQuietRatio": 0.048
+  },
+  "summary": "Dựng video theo mẫu AI tự sáng tạo phong cách của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video social sáng tạo đa phong cách, cần cảm giác sống động, có nhịp chuyển cảnh và âm thanh hỗ trợ."
+}

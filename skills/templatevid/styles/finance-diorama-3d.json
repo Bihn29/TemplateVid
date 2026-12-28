@@ -1,0 +1,55 @@
+{
+  "id": "finance-diorama-3d",
+  "name": "Tiểu Cảnh Tài Chính Nhiều Lớp & Chứng Khoán Cổ",
+  "group": "Tài chính và bản đồ",
+  "file": "finance-diorama-3d.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#19191f",
+    "surface": "#1c2335",
+    "text": "#f8fafc",
+    "accent": "#c95356",
+    "swatches": [
+      "#19191f",
+      "#1c2335",
+      "#614136",
+      "#ab7954",
+      "#f9f2d9",
+      "#45635d",
+      "#c95356",
+      "#fffefa"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      9.0,
+      14.0,
+      18.5
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Hoạt hình cel đa lớp trong bối cảnh phòng họp và phố đêm 3D với ánh đèn bàn ấm, bảng giá cổ phiếu và chứng từ đóng dấu đỏ; hoàn toàn mới."
+}

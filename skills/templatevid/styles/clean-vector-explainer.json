@@ -1,0 +1,52 @@
+{
+  "id": "clean-vector-explainer",
+  "name": "Vector Tối Giản Nhân Vật Chạy & Công Tắc Lò Xo",
+  "group": "Khoa học và 3D",
+  "file": "clean-vector-explainer.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#b9e6f7",
+    "surface": "#162a45",
+    "text": "#171e32",
+    "accent": "#16b994",
+    "swatches": [
+      "#b9e6f7",
+      "#162a45",
+      "#ff7848",
+      "#3677f6",
+      "#16b994",
+      "#fff8e6"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Nhân vật cắt dán 2D dùng IK đẩy công tắc khổng lồ trước nền núi hồ đa lớp và thẻ thói quen nối mạch Bezier; khác kiểu biến hình toàn màn hình của f2f268I6wgw/RuQQFCZdqWU."
+}

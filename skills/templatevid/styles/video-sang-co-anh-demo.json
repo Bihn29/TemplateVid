@@ -1,0 +1,56 @@
+{
+  "id": "video-sang-co-anh-demo",
+  "name": "Video sáng có ảnh demo",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-video-sang-co-anh-demo.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 103.13,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3937",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fad0a2",
+    "swatches": [
+      "#3b3937",
+      "#fffdf7",
+      "#fad0a2",
+      "#f0ecdf",
+      "#e0e3d7",
+      "#ede5d8",
+      "#fdfdfb",
+      "#c5beb2"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      2.76,
+      6.4,
+      19.78,
+      24.29
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -19.0,
+    "referenceQuietRatio": 0.057
+  },
+  "summary": "Dựng video theo mẫu Video sáng có ảnh demo của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Bản tin dạng bằng chứng nguồn, recap sự kiện và video giải thích có nhiều visual tư liệu."
+}

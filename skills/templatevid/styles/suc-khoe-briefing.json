@@ -1,0 +1,58 @@
+{
+  "id": "suc-khoe-briefing",
+  "name": "Sức khỏe briefing",
+  "group": "Sức khỏe - Làm đẹp",
+  "file": "vidai-suc-khoe-briefing.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 92.95,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b2422",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fa7b70",
+    "swatches": [
+      "#3b2422",
+      "#fffdf7",
+      "#fa7b70",
+      "#e8eeec",
+      "#f1f7f5",
+      "#b4a298",
+      "#fafcfb",
+      "#f6f9f7"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.65,
+      2.1,
+      7.75,
+      8.39,
+      12.1,
+      23.88,
+      26.95
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -18.8,
+    "referenceQuietRatio": 0.0
+  },
+  "summary": "Dựng video theo mẫu Sức khỏe briefing của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin y tế, dinh dưỡng, chăm sóc da, làm đẹp, mỹ phẩm và nội dung beauty cần độ tin cậy."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "campus-bulletin",
+  "name": "Campus bulletin",
+  "group": "Giáo dục",
+  "file": "vidai-campus-bulletin.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 80.93,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#39383b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#b5a2fa",
+    "swatches": [
+      "#39383b",
+      "#fffdf7",
+      "#b5a2fa",
+      "#f0f1f1",
+      "#f0f7f7",
+      "#f5fafd",
+      "#f5f8fb",
+      "#fcfdfd"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      4.26
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -21.3,
+    "referenceQuietRatio": 0.208
+  },
+  "summary": "Dựng video theo mẫu Campus bulletin của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Nội dung trường học, tuyển sinh, học bổng, sự kiện campus và thông báo học thuật."
+}

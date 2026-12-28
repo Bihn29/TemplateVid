@@ -1,0 +1,59 @@
+{
+  "id": "kien-truc-nha-o",
+  "name": "Kiến trúc, nhà ở",
+  "group": "Bất động sản",
+  "file": "vidai-kien-truc-nha-o.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 67.47,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b322a",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#facb9f",
+    "swatches": [
+      "#3b322a",
+      "#fffdf7",
+      "#facb9f",
+      "#efe2d2",
+      "#110e0b",
+      "#f4e9d6",
+      "#362f23",
+      "#f6efe2"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      4.67,
+      5.78,
+      8.23,
+      12.23,
+      16.67,
+      17.79,
+      21.12,
+      24.9
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -23.0,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Kiến trúc, nhà ở của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin quy hoạch, nhà ở xã hội, dự án đô thị, hạ tầng và câu chuyện dân sinh. Nhà ở kiến trúc độc đáo, nội thất, thiết kế."
+}

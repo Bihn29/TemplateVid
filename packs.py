@@ -28,12 +28,16 @@ def archive(key,profiles,full=False):
         if key==MASTER:
             name=MASTER
             add('SKILL.md',read(PACK/'SKILL.md'))
+            add('LICENSE-TemplateVid.txt',read(ROOT/'LICENSE'))
+            add('THIRD_PARTY_NOTICES.md',read(ROOT/'THIRD_PARTY_NOTICES.md'))
             add('index.md',read(PACK/'index.md'))
             for f in ('templates.json','install.py','Cai-TemplateVid.cmd'):
                 add(f,read(PACK/f))
             for f in sorted((PACK/'scripts').rglob('*')):
                 if f.is_file() and not set(f.parts).intersection({'node_modules','__pycache__','.templatevid'}) and (f.name=='LICENSE' or f.suffix in {'.js','.cjs','.json','.md','.py','.html'}):
                     add(f.relative_to(PACK).as_posix(),read(f))
+            for style in sorted((PACK/'styles').glob('*.json')):
+                add('styles/'+style.name,read(style))
             for k,s in profiles.items():add('references/'+s['name']+'.md',s['markdown'])
             for row in rows:add('references/'+row['slug']+'.md',content(row))
         elif key in profiles:

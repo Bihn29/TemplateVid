@@ -1,0 +1,57 @@
+{
+  "id": "postcard-du-lich",
+  "name": "Postcard du lịch",
+  "group": "Du lịch",
+  "file": "vidai-postcard-du-lich.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 73.53,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#323a3b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#a2f0fa",
+    "swatches": [
+      "#323a3b",
+      "#fffdf7",
+      "#a2f0fa",
+      "#f0f5f1",
+      "#f9f8f4",
+      "#f9f5ee",
+      "#9e9f9b",
+      "#f1f3ed"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      1.02,
+      3.06,
+      8.36,
+      11.83,
+      12.65,
+      16.52
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -22.7,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Postcard du lịch của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin điểm đến, cảnh đẹp, trải nghiệm địa phương và nội dung du lịch cảm hứng."
+}

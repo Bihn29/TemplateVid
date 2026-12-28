@@ -1,0 +1,57 @@
+{
+  "id": "fullscreen-geopolitical-map",
+  "name": "Fullscreen Geopolitical Map",
+  "group": "Địa Lý - Chính Trị",
+  "file": "vidai-fullscreen-geopolitical-map.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 98.85,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#1e232c",
+    "surface": "#030a13",
+    "text": "#f8fafc",
+    "accent": "#030a13",
+    "swatches": [
+      "#1e232c",
+      "#030a13",
+      "#0e151e",
+      "#060f17",
+      "#83654b",
+      "#45363a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      1.52,
+      6.22,
+      9.86,
+      14.57,
+      18.21,
+      23.37,
+      26.86
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -21.0,
+    "referenceQuietRatio": 0.077
+  },
+  "summary": "Dựng video theo mẫu Fullscreen Geopolitical Map của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video cần bản đồ toàn màn hình để trình bày diễn biến khu vực, số liệu, so sánh quốc gia và timeline trực quan theo vị trí địa lý."
+}

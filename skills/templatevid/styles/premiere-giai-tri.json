@@ -1,0 +1,56 @@
+{
+  "id": "premiere-giai-tri",
+  "name": "Premiere giải trí",
+  "group": "Giải trí",
+  "file": "vidai-premiere-giai-tri.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 61.65,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3332",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#1e111b",
+    "swatches": [
+      "#3b3332",
+      "#fffdf7",
+      "#faada2",
+      "#160e15",
+      "#261920",
+      "#312422",
+      "#1e111b",
+      "#0b080c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.65,
+      9.0,
+      17.52,
+      26.52
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "whoosh"
+    ],
+    "referenceRmsDbfs": -19.7,
+    "referenceQuietRatio": 0.071
+  },
+  "summary": "Dựng video theo mẫu Premiere giải trí của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video về phim, nhạc, awards, nhân vật nổi bật và sự kiện giải trí lớn."
+}

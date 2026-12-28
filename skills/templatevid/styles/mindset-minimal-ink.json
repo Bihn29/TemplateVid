@@ -1,0 +1,53 @@
+{
+  "id": "mindset-minimal-ink",
+  "name": "Tiểu Luận Tư Duy Nét Trắng Trên Nền Than Chì",
+  "group": "Khóa học và sách",
+  "file": "mindset-minimal-ink.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#30302f",
+    "surface": "#faf7ef",
+    "text": "#f8fafc",
+    "accent": "#ff6461",
+    "swatches": [
+      "#30302f",
+      "#faf7ef",
+      "#ff6461",
+      "#b6b5ad",
+      "#454542"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.6,
+      7.5,
+      11.6,
+      15.8,
+      20.1
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ]
+  },
+  "summary": "Nét mực trắng đầu tròn rung nhẹ trên nền giấy than chì tối giản điểm màu san hô, kết hợp cân thăng bằng 3D và mê cung thu thẳng; khác hoàn toàn nhóm vẽ tay nền sáng."
+}

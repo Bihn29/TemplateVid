@@ -1,0 +1,10 @@
+{
+  "name": "templatevid",
+  "version": "0.2.0",
+  "description": "Vietnamese video creation skill with 239 style guides, storyboard review and local MP4 rendering.",
+  "author": {
+    "name": "Bihn29"
+  },
+  "repository": "https://github.com/Bihn29/TemplateVid",
+  "license": "MIT"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "folk-storybook",
+  "name": "Folk Storybook",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-folk-storybook.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 69.19,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b372e",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fae0a2",
+    "swatches": [
+      "#3b372e",
+      "#fffdf7",
+      "#fae0a2",
+      "#b4c2ae",
+      "#dacfb3",
+      "#d2c7a1",
+      "#e4dabf",
+      "#a6ac93"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -20.2,
+    "referenceQuietRatio": 0.271
+  },
+  "summary": "Dựng video theo mẫu Folk Storybook của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video kể chuyện dân gian, bài học cuộc sống, nội dung giáo dục và tóm tắt sách cần phong cách minh họa vẽ tay ấm áp, giàu chất liệu và có chiều sâu."
+}

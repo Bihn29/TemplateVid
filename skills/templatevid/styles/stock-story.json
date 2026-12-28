@@ -1,0 +1,59 @@
+{
+  "id": "stock-story",
+  "name": "Stock Story",
+  "group": "Tài chính",
+  "file": "vidai-stock-story.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 94.15,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#19203b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#04165d",
+    "swatches": [
+      "#19203b",
+      "#fffdf7",
+      "#3d62fa",
+      "#122c9d",
+      "#04165d",
+      "#0d2077",
+      "#f0ece1",
+      "#071966"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      2.71,
+      6.21,
+      10.67,
+      14.5,
+      18.48,
+      22.62,
+      25.97
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -19.1,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Stock Story của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video chia sẻ kiến thức, câu chuyện và tin tức chứng khoán với dữ liệu thị trường, định giá, kết quả kinh doanh và luân chuyển ngành."
+}

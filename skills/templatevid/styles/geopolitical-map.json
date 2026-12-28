@@ -1,0 +1,54 @@
+{
+  "id": "geopolitical-map",
+  "name": "Geopolitical Map",
+  "group": "Địa Lý - Chính Trị",
+  "file": "vidai-geopolitical-map.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 103.41,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b2524",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#01060d",
+    "swatches": [
+      "#3b2524",
+      "#fffdf7",
+      "#fa7f7c",
+      "#07111b",
+      "#01060d",
+      "#050a13",
+      "#030811",
+      "#18222c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      2.76,
+      6.38
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -21.5,
+    "referenceQuietRatio": 0.08
+  },
+  "summary": "Dựng video theo mẫu Geopolitical Map của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video phân tích địa chính trị, lịch sử biên giới, tranh chấp lãnh thổ, tuyến giao thương và so sánh dữ liệu giữa các quốc gia."
+}

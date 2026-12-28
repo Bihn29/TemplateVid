@@ -1,0 +1,54 @@
+{
+  "id": "organ-physiology-anim",
+  "name": "Mạch Máu, Ống Nghiệm & Van Tĩnh Mạch 3D",
+  "group": "Khoa học và 3D",
+  "file": "organ-physiology-anim.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ffffff",
+    "surface": "#0d0306",
+    "text": "#171e32",
+    "accent": "#aa060d",
+    "swatches": [
+      "#ffffff",
+      "#0d0306",
+      "#aa060d",
+      "#d9b078",
+      "#101010",
+      "#213eb2",
+      "#feaa9c",
+      "#783b91"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      6.0,
+      12.0,
+      18.0
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Trang trắng lồng mặt cắt mạch máu 3D có hồng cầu lõm hai mặt trôi qua, chuyển sang cốc thủy tinh tách lớp máu và van tĩnh mạch đóng mở ở chân; hoàn toàn mới."
+}

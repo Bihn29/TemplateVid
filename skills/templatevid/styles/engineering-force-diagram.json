@@ -1,0 +1,52 @@
+{
+  "id": "engineering-force-diagram",
+  "name": "Biểu Đồ Lực & Phương Trình Dòng Chảy Ống 3D",
+  "group": "Khoa học và 3D",
+  "file": "engineering-force-diagram.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#073782",
+    "surface": "#080f28",
+    "text": "#f8fafc",
+    "accent": "#900037",
+    "swatches": [
+      "#073782",
+      "#080f28",
+      "#900037",
+      "#49deff",
+      "#ffd458",
+      "#fafcff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Nền xanh dương đậm với ống thắt cổ chai chiếu trực giao 3D, mũi tên áp suất mặt cắt và phương trình Bernoulli; khác bài giảng 2D của _60iZXV4yEk."
+}

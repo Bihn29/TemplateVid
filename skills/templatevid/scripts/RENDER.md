@@ -25,7 +25,7 @@ Viết project.json bằng UTF-8 trong thư mục công việc. Mốc tính bằ
 }
 ```
 
-Tùy chọn audio là đường dẫn đến tệp tiếng hoàn chỉnh đi cùng phim, tương đối với project.json. Nếu bỏ trống, MP4 chỉ có hình. Không thêm audio khi người dùng muốn phim im lặng. Đặt width và height theo đúng tỷ lệ nếu cần độ phân giải khác. Hỗ trợ 9:16 và 16:9. Khi thiết kế phụ đề riêng trong HTML, bỏ caption để không có hai lớp chữ. Có thể chia cảnh thành nhiều mốc phụ đề, dùng t tuyệt đối để hoạt ảnh không bị gián đoạn.
+Tùy chọn `audio` là đường dẫn đến tệp tiếng hoàn chỉnh đi cùng phim, tương đối với `project.json`. Nếu bỏ trống, MP4 chỉ có hình. Không thêm `audio` khi người dùng muốn phim im lặng. Khi có giọng đọc từng cảnh, đặt trường `voice` trong từng phần tử của `scenes` (`"voice": "scene1.wav"`); `run.py` sẽ tự đo thời lượng giọng thực tế (giữ nguyên âm cuối), căn lại mốc `start`, mở rộng `seconds` nếu cần và trộn ra `audio-mix.m4a`. Có thể thêm hiệu ứng âm thanh tổng hợp ngoại tuyến bằng `"autoSfx": true` hoặc mảng `"sfx": [{"at": 4.0, "type": "whoosh", "gain": 0.35}]` (hỗ trợ `whoosh`, `soft-whoosh`, `pop`, `click`, `tick`, `chime`, `rise`, `paper`; mặc định hạ âm lượng dưới lời kể và không chèn nhạc nền). Đặt `width` và `height` theo đúng tỷ lệ nếu cần độ phân giải khác. Hỗ trợ 9:16 và 16:9. Khi thiết kế phụ đề riêng trong HTML, bỏ `caption` để không có hai lớp chữ. Có thể chia cảnh thành nhiều mốc phụ đề, dùng `t` tuyệt đối để hoạt ảnh không bị gián đoạn.
 
 ## Tạo hình theo mẫu
 

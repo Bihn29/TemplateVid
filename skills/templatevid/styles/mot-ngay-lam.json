@@ -1,0 +1,59 @@
+{
+  "id": "mot-ngay-lam",
+  "name": "Một Ngày Làm…",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-mot-ngay-lam.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 83.09,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#373b31",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#bc9370",
+    "swatches": [
+      "#373b31",
+      "#fffdf7",
+      "#ddfaa2",
+      "#e4d0ae",
+      "#859a7b",
+      "#bc9370",
+      "#715b51",
+      "#f2ebdc"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.9,
+      5.24,
+      8.67,
+      12.1,
+      14.98,
+      17.33,
+      20.4,
+      22.75
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -18.9,
+    "referenceQuietRatio": 0.195
+  },
+  "summary": "Dựng video theo mẫu Một Ngày Làm… của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Kênh giải trí - kiến thức muốn kể chuyện nhập vai 'một ngày làm…': nghề nghiệp, con vật, vùng miền, đời sống thường ngày theo góc nhìn hài hước, dễ thương."
+}

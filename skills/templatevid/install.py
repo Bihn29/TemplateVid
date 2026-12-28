@@ -13,9 +13,12 @@ def install(root,platform):
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         new=Path(tmp)/'templatevid'
         new.mkdir()
-        for f in ['SKILL.md','templates.json','index.md','LICENSE-explainer-video.txt','LICENSE']:
+        for f in ['SKILL.md','templates.json','index.md','LICENSE-explainer-video.txt','LICENSE','LICENSE-TemplateVid.txt','THIRD_PARTY_NOTICES.md']:
             if (src/f).is_file():shutil.copyfile(src/f,new/f)
-        for foldername in ['references','scripts']:
+        if (src.parent.parent/'packs.py').is_file():
+            for f,d in [('LICENSE','LICENSE-TemplateVid.txt'),('THIRD_PARTY_NOTICES.md','THIRD_PARTY_NOTICES.md')]:
+                shutil.copyfile(src.parent.parent/f,new/d)
+        for foldername in ['references','scripts','styles']:
             shutil.copytree(src/foldername,new/foldername,ignore=shutil.ignore_patterns('__pycache__','*.pyc','node_modules'))
         (new/'.templatevid-install').write_text('1',encoding='utf8')
         if dst.exists():

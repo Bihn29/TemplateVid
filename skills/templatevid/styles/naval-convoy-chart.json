@@ -1,0 +1,52 @@
+{
+  "id": "naval-convoy-chart",
+  "name": "Hải Đồ Đoàn Tàu Hộ Tống & Góc Nhìn Máy Bay",
+  "group": "Tài chính và bản đồ",
+  "file": "naval-convoy-chart.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#121725",
+    "surface": "#454f65",
+    "text": "#f8fafc",
+    "accent": "#ab3026",
+    "swatches": [
+      "#121725",
+      "#454f65",
+      "#b6b9c2",
+      "#f4edda",
+      "#ab3026",
+      "#eba755"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.5,
+      11.5,
+      18.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Mở đầu sau đuôi máy bay trinh sát 3D trên biển bão, chuyển vào hải đồ đường chì thời chiến và hạ xuống ngang mặt boong tàu; hoàn toàn mới."
+}

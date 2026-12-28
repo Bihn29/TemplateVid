@@ -1,0 +1,56 @@
+{
+  "id": "math-lesson-dark",
+  "name": "Math Lesson Dark",
+  "group": "Giáo dục",
+  "file": "vidai-math-lesson-dark.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 62.81,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#23273b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#080f22",
+    "swatches": [
+      "#23273b",
+      "#fffdf7",
+      "#748cfa",
+      "#0a0f1f",
+      "#0b0f22",
+      "#090d20",
+      "#1b1e2a",
+      "#0a0f1c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -20.2,
+    "referenceQuietRatio": 0.299
+  },
+  "summary": "Dựng video theo mẫu Math Lesson Dark của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Bài giảng Toán học theme tối tương phản cao, giải bài tập Đại số & Hình học, công thức từng bước, dựng hình SVG trực quan."
+}

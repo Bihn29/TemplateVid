@@ -1,0 +1,51 @@
+{
+  "id": "old-vs-new-workflow",
+  "name": "Đường Ống Rối vs Ray Thẳng 3D",
+  "group": "AI và công nghệ",
+  "file": "old-vs-new-workflow.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f2efe9",
+    "surface": "#ddd7cc",
+    "text": "#171e32",
+    "accent": "#2563eb",
+    "swatches": [
+      "#f2efe9",
+      "#ddd7cc",
+      "#dc2626",
+      "#2563eb",
+      "#18181b"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "So sánh quy trình qua cỗ máy 3D gồm đường ống đỏ 10 khúc uốn đối chiếu thanh ray đồng thau thẳng và hai mặt đồng hồ; khác kiểu nhân vật đối thoại của nhóm so-sanh."
+}

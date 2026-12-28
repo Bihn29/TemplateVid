@@ -1,0 +1,54 @@
+{
+  "id": "terminal-kinh-doanh",
+  "name": "Terminal kinh doanh",
+  "group": "Tài chính",
+  "file": "vidai-terminal-kinh-doanh.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 93.45,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#2a3b35",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#060a0e",
+    "swatches": [
+      "#2a3b35",
+      "#fffdf7",
+      "#9cfadb",
+      "#14181a",
+      "#182323",
+      "#060a0e",
+      "#0a0e12",
+      "#0e1112"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      8.83,
+      12.04
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -18.5,
+    "referenceQuietRatio": 0.102
+  },
+  "summary": "Dựng video theo mẫu Terminal kinh doanh của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin thị trường, chứng khoán, doanh nghiệp, crypto và phân tích rủi ro."
+}

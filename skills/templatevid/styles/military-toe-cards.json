@@ -1,0 +1,52 @@
+{
+  "id": "military-toe-cards",
+  "name": "Thẻ Biên Chế & Sơ Đồ Cây Trang Bị Quân Sự",
+  "group": "Tài chính và bản đồ",
+  "file": "military-toe-cards.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#101913",
+    "surface": "#f8ebc7",
+    "text": "#f8fafc",
+    "accent": "#c33922",
+    "swatches": [
+      "#101913",
+      "#f8ebc7",
+      "#697345",
+      "#0b3531",
+      "#f6a435",
+      "#c33922"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.0,
+      11.0,
+      17.0
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Bố cục sơ đồ cây tổ chức và thẻ vuông viền phẳng hiển thị hình chiếu trực giao xe quân sự và số lượng kíp lái; chưa có trong danh sách."
+}

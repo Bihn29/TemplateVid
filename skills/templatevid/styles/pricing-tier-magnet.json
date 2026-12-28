@@ -1,0 +1,56 @@
+{
+  "id": "pricing-tier-magnet",
+  "name": "Bệ Trình Diễn Bảng Giá SaaS 3D",
+  "group": "Sản phẩm",
+  "file": "pricing-tier-magnet.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 20,
+  "referenceDuration": 20.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#fbf9f5",
+    "surface": "#eae5dc",
+    "text": "#171e32",
+    "accent": "#2563eb",
+    "swatches": [
+      "#fbf9f5",
+      "#eae5dc",
+      "#2563eb",
+      "#d4af37",
+      "#14161c",
+      "#0b1421",
+      "#b4eada",
+      "#ffc279"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.34,
+      6.67,
+      10.0,
+      13.34,
+      16.67
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Ba tấm kính gói cước xoay quanh công tắc gạt 3D trên bệ đá và đường bi bạc hội tụ về gói Pro; chưa có mẫu nào cùng bố cục chuyển động."
+}

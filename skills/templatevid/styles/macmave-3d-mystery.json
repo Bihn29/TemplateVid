@@ -1,0 +1,54 @@
+{
+  "id": "macmave-3d-mystery",
+  "name": "Cảnh Đêm Đèn Pha Trực Thăng 3D",
+  "group": "Phim tài liệu",
+  "file": "macmave-3d-mystery.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#021627",
+    "surface": "#1f3a53",
+    "text": "#f8fafc",
+    "accent": "#062024",
+    "swatches": [
+      "#021627",
+      "#1f3a53",
+      "#3c5e7d",
+      "#82a1b9",
+      "#062024",
+      "#46120c",
+      "#cc8c48",
+      "#e5cf99"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.0,
+      9.5,
+      14.0,
+      19.0
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Cảnh 3D hồ núi ban đêm với trực thăng quét luồng đèn pha thể tích trên mặt nước gợn sóng và góc nhìn qua vai nhân chứng; hoàn toàn mới."
+}

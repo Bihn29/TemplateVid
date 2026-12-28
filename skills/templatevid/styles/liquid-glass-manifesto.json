@@ -1,0 +1,50 @@
+{
+  "id": "liquid-glass-manifesto",
+  "name": "Thấu Kính Thủy Tinh Lỏng & Tuyên Ngôn Serif 3D",
+  "group": "Thương hiệu",
+  "file": "liquid-glass-manifesto.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 20,
+  "referenceDuration": 20.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#fbf9f5",
+    "surface": "#14161c",
+    "text": "#171e32",
+    "accent": "#e11d48",
+    "swatches": [
+      "#fbf9f5",
+      "#14161c",
+      "#e11d48",
+      "#93c5fd",
+      "#5a5e6b"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.0,
+      10.0,
+      15.0
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Không gian trưng bày sáng alabaster treo hai quả cầu đỏ-xanh sau ba thấu kính thủy tinh quay làm khúc xạ biến dạng phối hợp chữ serif tối giản; hoàn toàn mới."
+}

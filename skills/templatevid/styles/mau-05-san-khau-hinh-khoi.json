@@ -1,0 +1,55 @@
+{
+  "id": "mau-05-san-khau-hinh-khoi",
+  "name": "Mẫu 05 · Sân khấu hình khối",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-05-san-khau-hinh-khoi.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 25.39,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b1d22",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fa536f",
+    "swatches": [
+      "#3b1d22",
+      "#fffdf7",
+      "#fa536f",
+      "#f3f4f2",
+      "#b95c6e",
+      "#f3f4ef",
+      "#fafcfb",
+      "#f6f4f2"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      11.22,
+      16.54,
+      23.04
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "whoosh"
+    ],
+    "referenceRmsDbfs": -16.9,
+    "referenceQuietRatio": 0.012
+  },
+  "summary": "Dựng video theo mẫu Mẫu 05 · Sân khấu hình khối của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video quảng bá cần năng lượng cao, hình khối bắt mắt và nhịp dựng mạnh để làm nổi bật sản phẩm hoặc chương trình khuyến mãi."
+}

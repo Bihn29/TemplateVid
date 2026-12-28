@@ -1,0 +1,53 @@
+{
+  "id": "domain-knowledge-poster",
+  "name": "Bản Đồ Tổng Quan Tri Thức Một Tờ Lớn",
+  "group": "Khóa học và sách",
+  "file": "domain-knowledge-poster.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ffbda8",
+    "surface": "#a9d9ef",
+    "text": "#171e32",
+    "accent": "#acd488",
+    "swatches": [
+      "#ffbda8",
+      "#a9d9ef",
+      "#daade2",
+      "#acd488",
+      "#fff6dd",
+      "#211b23"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      2.55,
+      7.9,
+      13.5,
+      19.7
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ]
+  },
+  "summary": "Toàn bộ video là một tấm áp phích vẽ tay nhiều vùng màu pastel nối bằng đường chấm, camera bay phóng to từ vùng này sang vùng khác và khoanh đỏ công thức; hoàn toàn mới."
+}

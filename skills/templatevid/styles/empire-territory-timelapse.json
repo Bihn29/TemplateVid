@@ -1,0 +1,54 @@
+{
+  "id": "empire-territory-timelapse",
+  "name": "Bản Đồ Mở Rộng Mạng Lưới Kho Vận 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "empire-territory-timelapse.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#070707",
+    "surface": "#ff8a00",
+    "text": "#f8fafc",
+    "accent": "#ff8a00",
+    "swatches": [
+      "#070707",
+      "#ff8a00",
+      "#ffffff",
+      "#ffea19",
+      "#c99865",
+      "#176575"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Bãi tàu hỏa liên vận 3D trên nền tối #070707 kết hợp bản đồ địa hình mở rộng vùng phủ sóng màu cam và các cung đường sắt theo năm; hoàn toàn mới."
+}

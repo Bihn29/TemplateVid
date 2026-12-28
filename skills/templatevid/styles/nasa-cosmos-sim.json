@@ -1,0 +1,54 @@
+{
+  "id": "nasa-cosmos-sim",
+  "name": "Mô Phỏng Kính Viễn Vọng & Đĩa Hố Đen NASA 3D",
+  "group": "Khoa học và 3D",
+  "file": "nasa-cosmos-sim.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#060606",
+    "surface": "#1b1c30",
+    "text": "#f8fafc",
+    "accent": "#f67720",
+    "swatches": [
+      "#060606",
+      "#1b1c30",
+      "#80604e",
+      "#9991b8",
+      "#e1d6e7",
+      "#f67720",
+      "#f9d972",
+      "#fdf8b1"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Kính thiên văn quỹ đạo 3D lướt qua rìa Trái Đất, cắt qua luồng hạt sao lưỡng cực tới đĩa bồi tụ hố đen bẻ cong ánh sáng; hoàn toàn mới."
+}

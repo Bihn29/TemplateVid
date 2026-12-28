@@ -1,0 +1,56 @@
+{
+  "id": "math-chalkboard",
+  "name": "Math Chalkboard",
+  "group": "Giáo dục",
+  "file": "vidai-math-chalkboard.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 55.85,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#263b32",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#173d30",
+    "swatches": [
+      "#263b32",
+      "#fffdf7",
+      "#85fac8",
+      "#1a3d2f",
+      "#526c6b",
+      "#1d3d30",
+      "#173a2b",
+      "#173d30"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -20.6,
+    "referenceQuietRatio": 0.308
+  },
+  "summary": "Dựng video theo mẫu Math Chalkboard của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video dạy toán, giải bài tập, phân số, đại số và hình học cần minh họa từng bước biến đổi và giải thích cách tìm đáp án."
+}

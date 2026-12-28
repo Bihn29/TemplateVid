@@ -1,0 +1,52 @@
+{
+  "id": "geohistory-map-chronicle",
+  "name": "Bản Đồ Phẳng Diễn Biến Biên Giới & Thẻ Sự Kiện",
+  "group": "Tài chính và bản đồ",
+  "file": "geohistory-map-chronicle.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#1585ab",
+    "surface": "#f2f2f2",
+    "text": "#f8fafc",
+    "accent": "#ffde14",
+    "swatches": [
+      "#1585ab",
+      "#f2f2f2",
+      "#f55464",
+      "#8ea2f9",
+      "#f690f6",
+      "#ffde14"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Cùng dùng bản đồ phẳng tràn khung và thẻ dữ kiện. Biến thể tập trung vào biên giới thay đổi theo thời gian, còn mẫu gốc dùng mảng màu tối và đường nối để giải thích vị trí."
+}

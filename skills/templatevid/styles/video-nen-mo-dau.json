@@ -1,0 +1,53 @@
+{
+  "id": "video-nen-mo-dau",
+  "name": "Video Nền Mở Đầu",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-video-nen-mo-dau.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 83.53,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#2a2e3b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#060e1a",
+    "swatches": [
+      "#2a2e3b",
+      "#fffdf7",
+      "#9cb5fa",
+      "#0b111f",
+      "#0e1220",
+      "#060e1a",
+      "#111624",
+      "#333f49"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.59
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -21.9,
+    "referenceQuietRatio": 0.032
+  },
+  "summary": "Dựng video theo mẫu Video Nền Mở Đầu của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video social cần mở đầu thu hút bằng footage chân dung, kể chuyện cá nhân, truyền động lực hoặc giới thiệu chủ đề với phong cách editorial nền tối."
+}

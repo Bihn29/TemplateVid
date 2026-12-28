@@ -1,0 +1,53 @@
+{
+  "id": "ancient-athens-3d",
+  "name": "Tái Dựng Đền Parthenon Cổ Đại 3D",
+  "group": "Khoa học và 3D",
+  "file": "ancient-athens-3d.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#eef2f5",
+    "surface": "#c4dbf2",
+    "text": "#171e32",
+    "accent": "#3e2512",
+    "swatches": [
+      "#eef2f5",
+      "#c4dbf2",
+      "#9094c0",
+      "#9d8f75",
+      "#312429",
+      "#3e2512",
+      "#483b46"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Kiến trúc đền đài Hy Lạp 3D thuần túy lướt qua mái đá cẩm thạch, trán tường sơn màu, đại sảnh tối và cổng thành ngoài trời; hoàn toàn mới."
+}

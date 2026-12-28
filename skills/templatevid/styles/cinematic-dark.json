@@ -1,0 +1,57 @@
+{
+  "id": "cinematic-dark",
+  "name": "Cinematic Dark",
+  "group": "Nhân sinh - Cuộc đời",
+  "file": "vidai-cinematic-dark.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 106.17,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3936",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fadaa2",
+    "swatches": [
+      "#3b3936",
+      "#fffdf7",
+      "#fadaa2",
+      "#09090b",
+      "#050505",
+      "#b2ac9e",
+      "#cec6b7",
+      "#040404"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.14,
+      1.55,
+      4.24,
+      11.87,
+      20.49,
+      24.44
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "chime",
+      "soft-whoosh"
+    ],
+    "referenceRmsDbfs": -16.1,
+    "referenceQuietRatio": 0.037
+  },
+  "summary": "Dựng video theo mẫu Cinematic Dark của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Nội dung về động lực con người, vấn đề nội tâm cuộc sống, triết lý để thành công, phù hợp bán sách."
+}

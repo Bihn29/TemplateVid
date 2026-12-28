@@ -1,0 +1,56 @@
+{
+  "id": "multi-asset-chart",
+  "name": "Multi-Asset Chart",
+  "group": "Tài chính",
+  "file": "vidai-multi-asset-chart.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 69.83,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#253b3b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#03080d",
+    "swatches": [
+      "#253b3b",
+      "#fffdf7",
+      "#80fafa",
+      "#0b101a",
+      "#05060c",
+      "#070c13",
+      "#03080d",
+      "#202f35"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -20.3,
+    "referenceQuietRatio": 0.043
+  },
+  "summary": "Dựng video theo mẫu Multi-Asset Chart của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video phân tích kỹ thuật đa tài sản, diễn giải diễn biến giá, cấu trúc thị trường, thanh khoản và kế hoạch giao dịch."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "spotlight-map-flyover",
+  "name": "Bản Đồ Địa Hình Đèn Pha Đảo Hải Đảo 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "spotlight-map-flyover.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#061827",
+    "surface": "#137384",
+    "text": "#f8fafc",
+    "accent": "#137384",
+    "swatches": [
+      "#061827",
+      "#137384",
+      "#55ddd3",
+      "#ffc134",
+      "#fa4939",
+      "#fffdf6",
+      "#050506"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.2,
+      8.4,
+      13.0,
+      18.6
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Tàu container và cần trục cảng 3D chuyển sang địa hình núi lửa tối được chiếu rọi bằng quầng đèn pha di chuyển theo tàu kéo; chưa có trong danh sách."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "kinetic-stomp-drums",
+  "name": "Chữ Đập Nhịp Đảo Màu Toàn Màn Hình",
+  "group": "Video ngắn",
+  "file": "kinetic-stomp-drums.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#bef264",
+    "surface": "#09090b",
+    "text": "#171e32",
+    "accent": "#2563eb",
+    "swatches": [
+      "#bef264",
+      "#09090b",
+      "#2563eb",
+      "#fb7185",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Toàn khung hình đảo màu đột ngột theo nhịp trống và chữ lớn lao vào bằng lực lò xo; khác mẫu sân khấu packshot sản phẩm 3qjtyJdS64s."
+}

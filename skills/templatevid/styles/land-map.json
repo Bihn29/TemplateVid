@@ -1,0 +1,59 @@
+{
+  "id": "land-map",
+  "name": "Land Map",
+  "group": "Bất động sản",
+  "file": "vidai-land-map.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 47.21,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#3b3a37",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fae3a2",
+    "swatches": [
+      "#3b3a37",
+      "#fffdf7",
+      "#fae3a2",
+      "#bec1b8",
+      "#e4dac8",
+      "#d0c7b8",
+      "#d3d3c8",
+      "#f3edde"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      1.59,
+      3.18,
+      4.77,
+      9.21,
+      11.76,
+      17.16,
+      20.97,
+      24.78
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -20.9,
+    "referenceQuietRatio": 0.008
+  },
+  "summary": "Dựng video theo mẫu Land Map của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Môi giới và chủ đất giới thiệu lô đất, nhà phố, căn hộ, dự án phân lô: vị trí, mặt tiền, diện tích, pháp lý, tiện ích xung quanh với khoảng cách tính theo đường thật."
+}

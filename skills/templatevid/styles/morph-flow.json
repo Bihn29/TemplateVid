@@ -1,0 +1,54 @@
+{
+  "id": "morph-flow",
+  "name": "Morph Flow",
+  "group": "Nghệ Thuật Thị Giác",
+  "file": "vidai-morph-flow.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 58.67,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#24323b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#0a1f2e",
+    "swatches": [
+      "#24323b",
+      "#fffdf7",
+      "#7ac7fa",
+      "#244b50",
+      "#0a1f2e",
+      "#103240",
+      "#213844",
+      "#78bebb"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      2.81,
+      5.37,
+      16.11
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -15.8,
+    "referenceQuietRatio": 0.224
+  },
+  "summary": "Dựng video theo mẫu Morph Flow của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video kể chuyện quá trình, sự thay đổi, các mối quan hệ và khái niệm cần minh họa bằng chuyển động biến hình trực quan."
+}

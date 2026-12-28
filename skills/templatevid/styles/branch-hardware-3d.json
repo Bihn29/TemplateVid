@@ -1,0 +1,54 @@
+{
+  "id": "branch-hardware-3d",
+  "name": "Phẫu Thuật Bo Mạch & Chip Silicon 3D",
+  "group": "AI và công nghệ",
+  "file": "branch-hardware-3d.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#1e1e1e",
+    "surface": "#bebfba",
+    "text": "#f8fafc",
+    "accent": "#12644f",
+    "swatches": [
+      "#1e1e1e",
+      "#bebfba",
+      "#58615e",
+      "#aaa9a3",
+      "#c77b4e",
+      "#fbec65",
+      "#30d7f4",
+      "#242424"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Camera 3D bay từ bo mạch chủ tách lớp vỏ chip, đi xuyên qua đường dẫn đồng/via tới mặt cắt transistor phẳng; không trùng mẫu tin công nghệ WCyljiQUKgs."
+}

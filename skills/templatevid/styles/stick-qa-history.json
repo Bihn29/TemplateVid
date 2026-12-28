@@ -1,0 +1,54 @@
+{
+  "id": "stick-qa-history",
+  "name": "Hỏi Đáp Lịch Sử Người Que Cắt Dán Trên Nền Xám Xanh",
+  "group": "Khóa học và sách",
+  "file": "stick-qa-history.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#507b9d",
+    "surface": "#0b2b51",
+    "text": "#f8fafc",
+    "accent": "#0b2b51",
+    "swatches": [
+      "#507b9d",
+      "#0b2b51",
+      "#fffcf1",
+      "#d63245",
+      "#f9c34d",
+      "#17171d"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ]
+  },
+  "summary": "Nền xanh xám chia bố cục câu hỏi bên trên/trái với nhân vật cắt dán khớp nối đối thoại khô khan và bản đồ hình bóng ba màu; hoàn toàn mới."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "llm-transformer-3d",
+  "name": "Ma Trận Thần Kinh & Toán Học 3D",
+  "group": "AI và công nghệ",
+  "file": "llm-transformer-3d.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#080808",
+    "surface": "#faf9f5",
+    "text": "#f8fafc",
+    "accent": "#ffff00",
+    "swatches": [
+      "#080808",
+      "#faf9f5",
+      "#58c4dd",
+      "#83c167",
+      "#fc6255",
+      "#ffff00",
+      "#ffe36a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Không gian đen tuyệt đối dựng ma trận trọng số 3D, ống dẫn attention và tháp xác suất softmax kiểu 3Blue1Brown; khác bảng bài giảng toán 2D (O26n-kAx8F0)."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "cong-nghe-sang-sach",
+  "name": "Công nghệ sáng sạch",
+  "group": "Công nghệ",
+  "file": "vidai-cong-nghe-sang-sach.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 53.77,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3431",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fabea2",
+    "swatches": [
+      "#3b3431",
+      "#fffdf7",
+      "#fabea2",
+      "#f4f3f2",
+      "#d0bebf",
+      "#f4f3ef",
+      "#f6f3f2",
+      "#f7f7f6"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      9.48
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -18.8,
+    "referenceQuietRatio": 0.035
+  },
+  "summary": "Dựng video theo mẫu Công nghệ sáng sạch của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video tổng hợp công nghệ, sản phẩm mới, AI tools và tin startup dễ tiếp cận."
+}

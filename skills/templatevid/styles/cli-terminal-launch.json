@@ -1,0 +1,54 @@
+{
+  "id": "cli-terminal-launch",
+  "name": "Dòng Lệnh Terminal Kính Mờ",
+  "group": "AI và công nghệ",
+  "file": "cli-terminal-launch.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f2efe9",
+    "surface": "#d4d4d8",
+    "text": "#171e32",
+    "accent": "#059669",
+    "swatches": [
+      "#f2efe9",
+      "#d4d4d8",
+      "#18181b",
+      "#ea580c",
+      "#059669",
+      "#22d3ee",
+      "#a855f7",
+      "#4ade80"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Cửa sổ terminal kính mờ đặt trên nền desktop cực quang gõ lệnh chạy thanh tiến trình song song và màn hình OLED lõm 3D; chưa có trong danh sách mẫu."
+}

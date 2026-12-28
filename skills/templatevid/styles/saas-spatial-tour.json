@@ -1,0 +1,54 @@
+{
+  "id": "saas-spatial-tour",
+  "name": "Tham Quan Giao Diện Kính Mờ 3D",
+  "group": "Sản phẩm",
+  "file": "saas-spatial-tour.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#fbf9f5",
+    "surface": "#eae5dc",
+    "text": "#171e32",
+    "accent": "#2563eb",
+    "swatches": [
+      "#fbf9f5",
+      "#eae5dc",
+      "#2563eb",
+      "#93c5fd",
+      "#14161c",
+      "#0b0720",
+      "#6366f1",
+      "#38bdf8"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bố cục cửa sổ SaaS kính mờ nghiêng góc 3D kèm con trỏ bấm sóng xung kích, hộp lệnh ⌘K nổi trục Z và cắt cảnh flash; không bay xuyên không gian liên tục như jrm2kktPfdk."
+}

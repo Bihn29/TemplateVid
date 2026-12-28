@@ -1,0 +1,53 @@
+{
+  "id": "coldfusion-empire",
+  "name": "Phim Tài Liệu Công Nghệ Đa Chất Liệu",
+  "group": "Phim tài liệu",
+  "file": "coldfusion-empire.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#07111e",
+    "surface": "#343438",
+    "text": "#f8fafc",
+    "accent": "#0097ff",
+    "swatches": [
+      "#07111e",
+      "#343438",
+      "#cdcdce",
+      "#fefefe",
+      "#83bdd1",
+      "#ffc728",
+      "#c50035",
+      "#62330d"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Chuyển cảnh giữa gói chip 3D đèn chiếu, màn hình CRT giả lập bay, giàn lưới phấn trắng trên nền than chì và kính mờ; khác mẫu đọc ảnh bài viết 8fDlWTh1Aps."
+}

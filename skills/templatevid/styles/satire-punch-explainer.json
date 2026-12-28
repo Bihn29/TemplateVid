@@ -1,0 +1,53 @@
+{
+  "id": "satire-punch-explainer",
+  "name": "Hài Châm Biếm Người Que & Domino 3D",
+  "group": "Video ngắn",
+  "file": "satire-punch-explainer.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#020202",
+    "surface": "#5ddde5",
+    "text": "#f8fafc",
+    "accent": "#ff863d",
+    "swatches": [
+      "#020202",
+      "#5ddde5",
+      "#f8f8f4",
+      "#ff3d41",
+      "#4de983",
+      "#62a6ff",
+      "#ff863d",
+      "#ffd454"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Khung đen viền nét cyan kết hợp nhân vật vẽ nét 2D, hàng domino 3D đổ liên hoàn, đồng hồ nhiệt vỡ kính và 4 ô truyện tranh; hoàn toàn mới."
+}

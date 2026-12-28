@@ -46,6 +46,14 @@ def main():
     if not path.is_file():fail('Thiếu tệp dự án JSON.')
     job=parse(path)
     if not any(r['id']==job.get('template') for r in parse(BASE/'templates.json')):fail('Mã mẫu không có trong templates.json.')
+    style=parse(BASE/'styles'/(job['template']+'.json'))
+    job['style']=style
+    out=(args.out or Path('outputs')/path.stem).resolve()
+    out.mkdir(parents=True,exist_ok=True)
+    if args.action=='render' and (out/'video.mp4').exists():fail('Đã có video.mp4. Chọn --out khác để giữ bản cũ.')
+    sys.path.insert(0,str(HERE))
+    import audio as tv_audio
+    tv_audio.prepare_audio(job,path.parent,out)
     seconds=job['seconds']
     if not (0<seconds<=3600 and math.isfinite(seconds)):fail('Thời lượng không hợp lệ.')
     if job.get('fps',30) not in (24,25,30,50,60):fail('Sai FPS.')
@@ -58,7 +66,7 @@ def main():
     if not starts or starts[0]!=0 or starts!=sorted(set(starts)) or not all(0<=t<seconds for t in starts):fail('Mốc cảnh phải tăng dần từ 0 và nhỏ hơn thời lượng.')
     for key in ('html','audio'):
         if key=='audio' and not job.get(key):continue
-        f=(path.parent/job[key]).resolve()
+        f=Path(job[key]) if Path(job[key]).is_absolute() else (path.parent/job[key]).resolve()
         if not f.is_file():fail('Thiếu '+str(f))
         job[key]=str(f)
     def inspect(f):
@@ -66,10 +74,7 @@ def main():
     if job.get('audio'):
         info=inspect(job['audio'])
         if not any(s['codec_type']=='audio' for s in info['streams']):fail('Không tìm thấy đường âm thanh.')
-        if float(info['format']['duration'])>seconds+.02:fail('Lời dài hơn phim. Căn lại cảnh để giữ đủ lời.')
-    out=(args.out or Path('outputs')/path.stem).resolve()
-    out.mkdir(parents=True,exist_ok=True)
-    if args.action=='render' and (out/'video.mp4').exists():fail('Đã có video.mp4. Chọn --out khác để giữ bản cũ.')
+        if float(info['format']['duration'])>seconds+.05:fail('Lời dài hơn phim. Căn lại cảnh để giữ đủ lời.')
     job['aspect']=aspect
     job['fps']=job.get('fps',30)
     job['out']=str(out)

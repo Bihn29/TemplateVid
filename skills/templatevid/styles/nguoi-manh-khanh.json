@@ -1,0 +1,59 @@
+{
+  "id": "nguoi-manh-khanh",
+  "name": "Người Mảnh Khảnh",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-nguoi-manh-khanh.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 101.07,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#3b2b22",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#792d0e",
+    "swatches": [
+      "#3b2b22",
+      "#fffdf7",
+      "#faa36e",
+      "#221009",
+      "#815c3a",
+      "#512411",
+      "#792d0e",
+      "#c9c2a5"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      1.63,
+      6.68,
+      7.27,
+      9.94,
+      11.87,
+      22.71,
+      25.23,
+      27.01
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -20.1,
+    "referenceQuietRatio": 0.25
+  },
+  "summary": "Dựng video theo mẫu Người Mảnh Khảnh của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Chuyện gia đình cảm động, ký ức, thời chiến, truyện nhân văn và kể chuyện lịch sử gần gũi."
+}

@@ -1,0 +1,51 @@
+{
+  "id": "prompt-to-profit-loop",
+  "name": "Bánh Đà Vòng Lặp Đa Kênh 3D",
+  "group": "AI và công nghệ",
+  "file": "prompt-to-profit-loop.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#fbf9f5",
+    "surface": "#eae5dc",
+    "text": "#171e32",
+    "accent": "#2563eb",
+    "swatches": [
+      "#fbf9f5",
+      "#eae5dc",
+      "#d4af37",
+      "#2563eb",
+      "#14161c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Trụ xếp tầng đồng thau gắn vòng bi gimbal trên bệ đá cẩm thạch phóng gói dữ liệu ra 5 biểu tượng kênh vệ tinh rồi quay vòng; hoàn toàn mới."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "social-thread-viral",
+  "name": "Bóc Tách Chuỗi Bài Đăng & Tin Nhắn 3D",
+  "group": "Video ngắn",
+  "file": "social-thread-viral.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#fbf9f5",
+    "surface": "#eae5dc",
+    "text": "#171e32",
+    "accent": "#0284c7",
+    "swatches": [
+      "#fbf9f5",
+      "#eae5dc",
+      "#0284c7",
+      "#f43f5e",
+      "#14161c",
+      "#090d16",
+      "#1d9bf0",
+      "#facc15"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Bố cục chuỗi bài X nghiêng góc 3D, bong bóng chat rò rỉ, zoom hóa đơn 1.35× và nét bút khoanh tay; khác mẫu nền tin bài đọc ảnh 8fDlWTh1Aps."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "vox-halftone",
+  "name": "Bản Đồ Địa Hình Báo Chí & Phóng Đại Halftone",
+  "group": "Phim tài liệu",
+  "file": "vox-halftone.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ffdb26",
+    "surface": "#fffdf7",
+    "text": "#171e32",
+    "accent": "#183953",
+    "swatches": [
+      "#ffdb26",
+      "#fffdf7",
+      "#131313",
+      "#e9dbbe",
+      "#8fb4b4",
+      "#183953",
+      "#231425"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Kết hợp địa hình vệ tinh nâng khối, bản đồ in lưới điểm halftone, kính lúp phóng to ảnh báo, tòa nhà 3D và địa cầu đêm; đa chất liệu hơn LcxaUR-DGjk."
+}

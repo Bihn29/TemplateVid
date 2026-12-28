@@ -1,0 +1,60 @@
+{
+  "id": "sach-giay-bat-3d",
+  "name": "Sách Giấy Bật 3D",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-sach-giay-bat-3d.md",
+  "source": "vidai",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 94.09,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#3b3221",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#874a37",
+    "swatches": [
+      "#3b3221",
+      "#fffdf7",
+      "#facb68",
+      "#874a37",
+      "#3a2b37",
+      "#907c62",
+      "#ba8650",
+      "#bda779"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.99,
+      8.45,
+      12.91,
+      15.15,
+      19.61,
+      21.2,
+      22.32,
+      24.71
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "whoosh"
+    ],
+    "referenceRmsDbfs": -20.2,
+    "referenceQuietRatio": 0.072
+  },
+  "summary": "Dựng video theo mẫu Sách Giấy Bật 3D của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video ngang kể chuyện, giới thiệu địa danh, văn hóa, lễ hội, lịch sử, thiên nhiên và khoa học."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "paper-cut-story",
+  "name": "Paper Cut Story",
+  "group": "Nghệ Thuật Thị Giác",
+  "file": "vidai-paper-cut-story.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 57.73,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3936",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fadba2",
+    "swatches": [
+      "#3b3936",
+      "#fffdf7",
+      "#fadba2",
+      "#eee4d3",
+      "#2c2824",
+      "#8b816c",
+      "#d4c7b4",
+      "#f5ecdd"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      4.42,
+      11.43,
+      17.67,
+      18.71,
+      23.38
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -19.3,
+    "referenceQuietRatio": 0.232
+  },
+  "summary": "Dựng video theo mẫu Paper Cut Story của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giải thích nghệ thuật, lịch sử, khoa học và ý tưởng bằng collage giấy xé, hình minh họa và ảnh thật được kiểm tra nguồn."
+}

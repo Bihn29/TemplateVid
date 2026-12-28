@@ -1,0 +1,56 @@
+{
+  "id": "illustrated-paper-textured",
+  "name": "Illustrated Paper Textured",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-illustrated-paper-textured.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 87.45,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3a3a3b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#b4a2fa",
+    "swatches": [
+      "#3a3a3b",
+      "#fffdf7",
+      "#b4a2fa",
+      "#f6f6f6",
+      "#f7f7f7",
+      "#f9f9f9",
+      "#fafbfa",
+      "#d3d1d4"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -16.7,
+    "referenceQuietRatio": 0.219
+  },
+  "summary": "Dựng video theo mẫu Illustrated Paper Textured của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video kể chuyện, tóm tắt sách, bài học và nội dung chiêm nghiệm cần minh họa theo lời thoại với chất liệu giấy nhàu giàu cảm giác thủ công."
+}

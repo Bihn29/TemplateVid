@@ -1,0 +1,53 @@
+{
+  "id": "canh-bao-suc-khoe",
+  "name": "Cảnh báo sức khỏe",
+  "group": "Sức khỏe - Làm đẹp",
+  "file": "vidai-canh-bao-suc-khoe.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 74.05,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3631",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fad0a2",
+    "swatches": [
+      "#3b3631",
+      "#fffdf7",
+      "#fad0a2",
+      "#f9ece1",
+      "#fcf6f2",
+      "#f6f5f2",
+      "#d2c2b4",
+      "#fefaf5"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.81,
+      4.86
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -22.8,
+    "referenceQuietRatio": 0.08
+  },
+  "summary": "Dựng video theo mẫu Cảnh báo sức khỏe của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Cảnh báo dịch bệnh, an toàn thực phẩm, rủi ro sức khỏe, mỹ phẩm và sản phẩm làm đẹp."
+}

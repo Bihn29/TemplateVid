@@ -1,0 +1,58 @@
+{
+  "id": "hien-thi-website-trong-video",
+  "name": "Hiển thị website trong video",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-hien-thi-website-trong-video.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 77.19,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#2e373b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#040f1d",
+    "swatches": [
+      "#2e373b",
+      "#fffdf7",
+      "#a2ddfa",
+      "#06111f",
+      "#081322",
+      "#99a1a5",
+      "#081121",
+      "#061021"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      8.16,
+      8.94,
+      10.3,
+      11.27,
+      12.05,
+      13.21
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -21.4,
+    "referenceQuietRatio": 0.034
+  },
+  "summary": "Dựng video theo mẫu Hiển thị website trong video của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giới thiệu sản phẩm, onboarding, tutorial ngắn và bán hàng bằng demo."
+}

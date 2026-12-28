@@ -1,0 +1,53 @@
+{
+  "id": "speculative-ship-systems",
+  "name": "Mặt Cắt Hệ Thống Chiến Hạm Viễn Tưởng 3D",
+  "group": "Khoa học và 3D",
+  "file": "speculative-ship-systems.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ffcc00",
+    "surface": "#0a0b0d",
+    "text": "#171e32",
+    "accent": "#da2139",
+    "swatches": [
+      "#ffcc00",
+      "#0a0b0d",
+      "#f9e3c7",
+      "#da2139",
+      "#71e8ff",
+      "#f4f6f8"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.6,
+      9.4,
+      14.4,
+      19.6
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Phi thuyền 3D mở giáp lưng lộ lõi năng lượng và hai cuộn dây đồng nhấp nháy luân phiên kèm thanh lực đẩy đối xứng; hoàn toàn mới."
+}

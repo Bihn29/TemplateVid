@@ -1,0 +1,51 @@
+{
+  "id": "wealth-compounding",
+  "name": "Két Sắt Đồng Thau & Dòng Tiền Sankey 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "wealth-compounding.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#395e3d",
+    "surface": "#051b14",
+    "text": "#f8fafc",
+    "accent": "#051b14",
+    "swatches": [
+      "#395e3d",
+      "#051b14",
+      "#fffdf7",
+      "#f6c15a",
+      "#86bba0"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Tờ tiền giấy xé rách mở vào két sắt đồng thau 3D, dải ruy-băng Sankey chia thu nhập, bánh đà xu và đồ thị lãi kép; không trùng các mẫu tài chính 2D."
+}

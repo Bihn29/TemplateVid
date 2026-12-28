@@ -1,0 +1,59 @@
+{
+  "id": "residential-atelier",
+  "name": "Residential Atelier",
+  "group": "Bất động sản",
+  "file": "vidai-residential-atelier.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 77.17,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#343b2b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#2b2119",
+    "swatches": [
+      "#343b2b",
+      "#fffdf7",
+      "#d3faa2",
+      "#efece6",
+      "#2b2119",
+      "#a39788",
+      "#ede9e4",
+      "#f5f2ec"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.19,
+      6.03,
+      9.33,
+      12.05,
+      15.74,
+      19.24,
+      22.94,
+      26.44
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -18.9,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Residential Atelier của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Giới thiệu kiến trúc nhà ở, nội thất và công trình qua câu chuyện về thiết kế, vật liệu, ánh sáng và cảm nhận không gian; cần tối thiểu hai ảnh nguồn đáng tin cậy."
+}

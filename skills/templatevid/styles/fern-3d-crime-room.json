@@ -1,0 +1,51 @@
+{
+  "id": "fern-3d-crime-room",
+  "name": "Hiện Trường Vụ Án Isometric Tối 3D",
+  "group": "Phim tài liệu",
+  "file": "fern-3d-crime-room.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#0a1420",
+    "surface": "#90a4af",
+    "text": "#f8fafc",
+    "accent": "#ff3752",
+    "swatches": [
+      "#0a1420",
+      "#90a4af",
+      "#72e6ff",
+      "#ffaa42",
+      "#ff3752",
+      "#f4f4ec"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      6.0,
+      11.5,
+      17.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Phòng két sắt 3D noir-maquette với cửa thép mở quay, tia sáng thể tích, nhân vật IK bước đi kèm thước đo mét và bản vẽ mặt bằng; hoàn toàn mới."
+}

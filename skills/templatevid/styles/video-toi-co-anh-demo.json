@@ -1,0 +1,53 @@
+{
+  "id": "video-toi-co-anh-demo",
+  "name": "Video tối có ảnh demo",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-video-toi-co-anh-demo.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 48.45,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3531",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#03050d",
+    "swatches": [
+      "#3b3531",
+      "#fffdf7",
+      "#fac6a2",
+      "#0a101f",
+      "#060810",
+      "#0a0a17",
+      "#202a36",
+      "#03050d"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      14.24
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -16.1,
+    "referenceQuietRatio": 0.223
+  },
+  "summary": "Dựng video theo mẫu Video tối có ảnh demo của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video điều tra nhẹ, phân tích xã hội, công nghệ hoặc storytelling có nhiều ảnh nguồn."
+}

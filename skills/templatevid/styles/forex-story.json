@@ -1,0 +1,54 @@
+{
+  "id": "forex-story",
+  "name": "Forex Story",
+  "group": "Tài chính",
+  "file": "vidai-forex-story.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 69.91,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#25323b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#010407",
+    "swatches": [
+      "#25323b",
+      "#fffdf7",
+      "#82c9fa",
+      "#0c1821",
+      "#081018",
+      "#010407",
+      "#060a10",
+      "#04080e"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.0,
+      7.3
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -19.4,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Forex Story của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video kể chuyện Forex từ blog hoặc trải nghiệm trader, tập trung vào tâm lý giao dịch, quản trị rủi ro, xác suất và bài học thị trường."
+}

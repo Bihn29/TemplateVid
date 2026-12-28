@@ -1,0 +1,52 @@
+{
+  "id": "bio-cellular-micro",
+  "name": "Giải Phẫu Nội Tạng & Tế Bào Tuyến Tụy 3D",
+  "group": "Khoa học và 3D",
+  "file": "bio-cellular-micro.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#cde7fa",
+    "surface": "#9f4225",
+    "text": "#171e32",
+    "accent": "#9f4225",
+    "swatches": [
+      "#cde7fa",
+      "#9f4225",
+      "#f2aca3",
+      "#ebc184",
+      "#922e48",
+      "#414990"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bề mặt cơ quan 3D bóng ẩm chuyển từ gan-dạ dày vào mặt cắt cụm tế bào nang và ống dẫn dịch tụy với nhãn chỉ dẫn; hoàn toàn mới."
+}

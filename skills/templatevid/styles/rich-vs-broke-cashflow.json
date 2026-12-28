@@ -1,0 +1,53 @@
+{
+  "id": "rich-vs-broke-cashflow",
+  "name": "Dòng Tiền Hai Ngã Đô Thị Song Song 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "rich-vs-broke-cashflow.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#60275f",
+    "surface": "#ffd51b",
+    "text": "#f8fafc",
+    "accent": "#eb1764",
+    "swatches": [
+      "#60275f",
+      "#ffd51b",
+      "#ffffff",
+      "#504b92",
+      "#eb1764",
+      "#14345a",
+      "#27d699"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Hai chân dung đối xứng trước chân trời thành phố parallax kèm máng trượt xu 3D vào xe hơi đối lập bánh xe cổ tức nhà máy; khác mẫu so-sanh 2D."
+}

@@ -1,0 +1,60 @@
+{
+  "id": "antique-atlas",
+  "name": "Antique Atlas",
+  "group": "Địa Lý - Chính Trị",
+  "file": "vidai-antique-atlas.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 87.75,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3832",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#180d07",
+    "swatches": [
+      "#3b3832",
+      "#fffdf7",
+      "#fae1a2",
+      "#180d07",
+      "#918873",
+      "#bdb59b",
+      "#22140b",
+      "#e0d4b9"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      4.1,
+      6.32,
+      11.28,
+      14.02,
+      15.73,
+      17.61,
+      22.22,
+      26.5
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -23.0,
+    "referenceQuietRatio": 0.218
+  },
+  "summary": "Dựng video theo mẫu Antique Atlas của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video lịch sử trước thời hiện đại, hành trình thám hiểm, tuyến giao thương, đế chế và các chuyến đi cần phong cách bản đồ cổ."
+}

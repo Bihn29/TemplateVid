@@ -1,0 +1,54 @@
+{
+  "id": "product-hunt-teaser",
+  "name": "Giới Thiệu Ra Mắt Sản Phẩm Mới",
+  "group": "Sản phẩm",
+  "file": "product-hunt-teaser.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f2efe9",
+    "surface": "#ddd7cc",
+    "text": "#171e32",
+    "accent": "#f59e0b",
+    "swatches": [
+      "#f2efe9",
+      "#ddd7cc",
+      "#ea580c",
+      "#d4af37",
+      "#18181b",
+      "#fff7f4",
+      "#ff6154",
+      "#111827"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bố cục thẻ lật số cơ khí split-flap, đồng xu vote bay theo quỹ đạo đạn đạo và cúp 3D nâng nổi; khác các mẫu affiliate dùng ảnh thật (g-XiwqhwArw)."
+}

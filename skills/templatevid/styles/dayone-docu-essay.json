@@ -1,0 +1,53 @@
+{
+  "id": "dayone-docu-essay",
+  "name": "Tiểu Luận Nét Xám & Điểm Đỏ Đơn Sắc",
+  "group": "Phim tài liệu",
+  "file": "dayone-docu-essay.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#0c0c0c",
+    "surface": "#040404",
+    "text": "#f8fafc",
+    "accent": "#cf2d32",
+    "swatches": [
+      "#0c0c0c",
+      "#040404",
+      "#2b2c3e",
+      "#646470",
+      "#dfdecd",
+      "#eee9d5",
+      "#cf2d32"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.0,
+      10.0,
+      14.5,
+      19.5
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Mặt cắt phòng nhìn ngang vẽ bằng nét xám lạnh tối giản trên nền đen mờ, bóng đen nhân vật và duy nhất ánh đỏ đồng hồ/điện thoại; khác a1_Ku9_M-8w."
+}

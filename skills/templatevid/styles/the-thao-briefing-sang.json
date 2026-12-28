@@ -1,0 +1,55 @@
+{
+  "id": "the-thao-briefing-sang",
+  "name": "Thể thao briefing sáng",
+  "group": "Thể thao",
+  "file": "vidai-the-thao-briefing-sang.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 64.97,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#2d3b21",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#affa6a",
+    "swatches": [
+      "#2d3b21",
+      "#fffdf7",
+      "#affa6a",
+      "#f6f4ef",
+      "#f1ebe5",
+      "#ebe3dc",
+      "#eae5e1",
+      "#b5a99a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.92,
+      4.39,
+      19.39,
+      22.86
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -23.4,
+    "referenceQuietRatio": 0.002
+  },
+  "summary": "Dựng video theo mẫu Thể thao briefing sáng của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Recap nhẹ, tin chuyển nhượng, thông tin trước trận và video thể thao dễ đọc."
+}

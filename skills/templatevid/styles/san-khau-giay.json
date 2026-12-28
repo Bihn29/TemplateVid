@@ -1,0 +1,58 @@
+{
+  "id": "san-khau-giay",
+  "name": "Sân Khấu Giấy",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-san-khau-giay.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 69.37,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#46251c",
+    "surface": "#8d181f",
+    "text": "#f8fafc",
+    "accent": "#0c0402",
+    "swatches": [
+      "#46251c",
+      "#8d181f",
+      "#e3b757",
+      "#fff0cc",
+      "#160e0d",
+      "#0c0402",
+      "#2e170e",
+      "#794228"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.22,
+      8.22,
+      13.41,
+      18.6,
+      21.84,
+      29.41
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "whoosh"
+    ],
+    "referenceRmsDbfs": -19.2,
+    "referenceQuietRatio": 0.198
+  },
+  "summary": "Dựng truyện dân gian, ngụ ngôn hoặc giải thích nguồn gốc bằng sân khấu giấy, rèm đỏ và rối khớp. Dùng khi được gọi tên hoặc muốn kể như một vở diễn."
+}

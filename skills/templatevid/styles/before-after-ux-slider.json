@@ -1,0 +1,56 @@
+{
+  "id": "before-after-ux-slider",
+  "name": "Thanh Trượt So Sánh Giao Diện Trước/Sau",
+  "group": "Sản phẩm",
+  "file": "before-after-ux-slider.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 20,
+  "referenceDuration": 20.0,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#fbf9f5",
+    "surface": "#eae5dc",
+    "text": "#171e32",
+    "accent": "#2563eb",
+    "swatches": [
+      "#fbf9f5",
+      "#eae5dc",
+      "#2563eb",
+      "#94a3b8",
+      "#14161c",
+      "#101322",
+      "#b7aaff",
+      "#acf3ae"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.34,
+      6.67,
+      10.0,
+      13.34,
+      16.67
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bố cục một khung giao diện cố định có thanh laser quét ngang qua lại để lộ bản cũ/mới; khác kiểu chia đôi khung kèm nhân vật phản ứng của nhóm so-sanh."
+}

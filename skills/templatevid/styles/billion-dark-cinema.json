@@ -1,0 +1,51 @@
+{
+  "id": "billion-dark-cinema",
+  "name": "Triết Lý Tích Lũy Quân Cờ & Đồng Hồ Cát 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "billion-dark-cinema.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#08090b",
+    "surface": "#222329",
+    "text": "#f8fafc",
+    "accent": "#895024",
+    "swatches": [
+      "#08090b",
+      "#222329",
+      "#895024",
+      "#e7b665",
+      "#fff3d9"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Studio đá obsidian đen với quân tốt đồng thau di chuyển, đồng hồ cát chảy, chồng xu và 5 cột tăng gấp đôi; khác mẫu ảnh AI tối a1_Ku9_M-8w."
+}

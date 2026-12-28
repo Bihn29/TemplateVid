@@ -1,0 +1,56 @@
+{
+  "id": "comparison-dog-paper",
+  "name": "Comparison Dog Paper",
+  "group": "So Sánh",
+  "file": "vidai-comparison-dog-paper.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 98.91,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3530",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#facea2",
+    "swatches": [
+      "#3b3530",
+      "#fffdf7",
+      "#facea2",
+      "#f7f7f7",
+      "#fafafa",
+      "#f4f1f3",
+      "#c4b39c",
+      "#f8f7f5"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -16.6,
+    "referenceQuietRatio": 0.234
+  },
+  "summary": "Dựng video theo mẫu Comparison Dog Paper của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video so sánh hai sản phẩm, món đồ, công cụ hoặc lựa chọn cần cảm giác gần gũi, vui mắt trên nền giấy với nhân vật chó biểu cảm."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "anatomy-orbit-tutorial",
+  "name": "Bài Giảng Giải Phẫu Cơ Vai Xoay Vòng 3D",
+  "group": "Khoa học và 3D",
+  "file": "anatomy-orbit-tutorial.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#343c46",
+    "surface": "#b6c3d8",
+    "text": "#f8fafc",
+    "accent": "#ac3929",
+    "swatches": [
+      "#343c46",
+      "#b6c3d8",
+      "#f2e4cb",
+      "#ac3929",
+      "#ffda43",
+      "#206e6b"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.4,
+      7.4,
+      11.5,
+      15.6,
+      20.5
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Camera trực giao 3D xoay tròn quanh khớp vai người, làm tan dần lớp cơ nông và tô vàng từng bó cơ xoay gắn xương; hoàn toàn mới."
+}

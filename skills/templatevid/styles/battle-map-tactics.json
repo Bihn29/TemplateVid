@@ -1,0 +1,53 @@
+{
+  "id": "battle-map-tactics",
+  "name": "Bản Đồ Sa Bàn Chiến Thuật Khối Quân 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "battle-map-tactics.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#e5cb99",
+    "surface": "#9f192c",
+    "text": "#171e32",
+    "accent": "#9f192c",
+    "swatches": [
+      "#e5cb99",
+      "#9f192c",
+      "#184c98",
+      "#f5c765",
+      "#fff4d7",
+      "#488f91",
+      "#312016"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.0,
+      11.5,
+      18.0
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Bản đồ giấy da khắc đường đồng mức 3D với các khối quân đội thu nhỏ di chuyển thành thế gọng kìm và mũi tên chiến thuật; hoàn toàn mới."
+}

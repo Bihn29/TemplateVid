@@ -1,0 +1,52 @@
+{
+  "id": "ai-risk-creature-fable",
+  "name": "Ngụ Ngôn Sinh Vật Thí Nghiệm Tư Tưởng",
+  "group": "AI và công nghệ",
+  "file": "ai-risk-creature-fable.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#0d0a12",
+    "surface": "#fa202c",
+    "text": "#f8fafc",
+    "accent": "#fa202c",
+    "swatches": [
+      "#0d0a12",
+      "#fa202c",
+      "#741526",
+      "#fff0cb",
+      "#ffc34d",
+      "#599f95"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Nhân vật khối cắt ép 3D cel-shaded trên nền nêm đỏ áp phích chính trị, thanh năng lực phân đoạn và nhánh lựa chọn; hoàn toàn mới."
+}

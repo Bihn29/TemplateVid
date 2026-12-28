@@ -1,0 +1,51 @@
+{
+  "id": "api-cost-showdown",
+  "name": "Xé Hóa Đơn SaaS Đối Chiếu Cân Đồng 3D",
+  "group": "AI và công nghệ",
+  "file": "api-cost-showdown.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#fbf9f5",
+    "surface": "#eae5dc",
+    "text": "#171e32",
+    "accent": "#0284c7",
+    "swatches": [
+      "#fbf9f5",
+      "#eae5dc",
+      "#18181b",
+      "#0284c7",
+      "#e11d48"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Hóa đơn xé răng cưa tách mã vạch rơi rụng kết hợp cơ cấu cân đòn đồng thau 3D và khối tinh thể; chưa có mẫu nào cùng cơ chế chuyển động."
+}

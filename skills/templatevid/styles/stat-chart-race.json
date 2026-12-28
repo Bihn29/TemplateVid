@@ -1,0 +1,53 @@
+{
+  "id": "stat-chart-race",
+  "name": "Đua Thanh Xếp Hạng Dữ Liệu",
+  "group": "AI và công nghệ",
+  "file": "stat-chart-race.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ffffff",
+    "surface": "#131d32",
+    "text": "#171e32",
+    "accent": "#265af1",
+    "swatches": [
+      "#ffffff",
+      "#131d32",
+      "#40b6b3",
+      "#f47358",
+      "#da407c",
+      "#265af1",
+      "#ffb734"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Biểu đồ thanh ngang 10 hạng mục đổi thứ tự vượt nhau theo mốc năm kèm dải diện tích xếp chồng phía dưới; chưa có mẫu bar-chart race nào trong danh sách."
+}

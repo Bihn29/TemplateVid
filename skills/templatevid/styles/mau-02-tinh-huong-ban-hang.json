@@ -1,0 +1,56 @@
+{
+  "id": "mau-02-tinh-huong-ban-hang",
+  "name": "Mẫu 02 · Tình huống bán hàng",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-02-tinh-huong-ban-hang.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 42.41,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b2f29",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#080c12",
+    "swatches": [
+      "#3b2f29",
+      "#fffdf7",
+      "#faba98",
+      "#0c1117",
+      "#10151d",
+      "#1b191a",
+      "#080c12",
+      "#e8e8e8"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      2.83,
+      9.2,
+      12.38,
+      18.04,
+      26.17
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -21.4,
+    "referenceQuietRatio": 0.005
+  },
+  "summary": "Dựng video theo mẫu Mẫu 02 · Tình huống bán hàng của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video affiliate cần giúp người xem hình dung sản phẩm trong đời sống hằng ngày, từ vấn đề thực tế đến cách dùng và CTA."
+}

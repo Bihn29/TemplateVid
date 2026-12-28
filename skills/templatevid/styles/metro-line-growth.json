@@ -1,0 +1,54 @@
+{
+  "id": "metro-line-growth",
+  "name": "Bản Đồ Mạng Lưới Tàu Điện Phát Triển Theo Năm",
+  "group": "Tài chính và bản đồ",
+  "file": "metro-line-growth.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#acccdf",
+    "surface": "#dededc",
+    "text": "#171e32",
+    "accent": "#008949",
+    "swatches": [
+      "#acccdf",
+      "#dededc",
+      "#ec1625",
+      "#1244c7",
+      "#008949",
+      "#e7aa00",
+      "#101216"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.6,
+      9.0,
+      13.6,
+      18.0
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Bản đồ đường phố 2D nhìn thẳng từ trên xuống vẽ các tuyến spline tàu điện mọc dài nối trạm và nhảy số km theo năm; khác bản đồ bất động sản wRdPxa-q7Oc."
+}

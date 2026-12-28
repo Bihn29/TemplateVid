@@ -1,0 +1,59 @@
+{
+  "id": "auto-grand-touring",
+  "name": "Auto Grand Touring",
+  "group": "Xe cộ",
+  "file": "vidai-auto-grand-touring.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 86.77,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#32393b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#a2ebfa",
+    "swatches": [
+      "#32393b",
+      "#fffdf7",
+      "#a2ebfa",
+      "#efebe3",
+      "#080808",
+      "#2b2222",
+      "#131214",
+      "#f5f2ed"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.28,
+      4.15,
+      8.64,
+      12.1,
+      15.9,
+      18.84,
+      21.95,
+      26.45
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -25.0,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Auto Grand Touring của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giới thiệu xe sang, trải nghiệm grand touring, nội thất và thông số kỹ thuật."
+}

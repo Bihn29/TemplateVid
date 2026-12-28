@@ -1,0 +1,59 @@
+{
+  "id": "thoi-su-anh-slide",
+  "name": "Thời sự ảnh slide",
+  "group": "Thời sự",
+  "file": "vidai-thoi-su-anh-slide.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 71.37,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b2a2b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#542326",
+    "swatches": [
+      "#3b2a2b",
+      "#fffdf7",
+      "#fa9aa2",
+      "#dee0dd",
+      "#542326",
+      "#ac7365",
+      "#edeeeb",
+      "#576454"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      5.88,
+      7.57,
+      13.03,
+      14.92,
+      17.02,
+      21.23,
+      24.8,
+      27.32
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -24.7,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Thời sự ảnh slide của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin chính sách, giao thông, an sinh, cảnh báo xã hội và các chủ đề cần sắc thái nghiêm trang."
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ai-automation-pipeline",
+  "name": "Cỗ Máy Bi Lăn Quy Trình Tự Động 3D",
+  "group": "AI và công nghệ",
+  "file": "ai-automation-pipeline.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 20,
+  "referenceDuration": 20.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f2efe9",
+    "surface": "#d4af37",
+    "text": "#171e32",
+    "accent": "#2563eb",
+    "swatches": [
+      "#f2efe9",
+      "#d4af37",
+      "#2563eb",
+      "#18181b",
+      "#ddd7cc"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.0,
+      10.0,
+      15.0
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bố cục bàn bê tông nắng tự nhiên với bi lăn qua ba vòng đồng thau, lăng kính thủy tinh và bánh đà 3D; chưa có trong danh sách mẫu."
+}

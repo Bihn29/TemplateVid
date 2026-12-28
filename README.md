@@ -1,4 +1,18 @@
+![TemplateVid](docs/banner.svg)
+
 # TemplateVid
+
+[English](README.en.md) · [Cách đóng góp](CONTRIBUTING.md) · [Thay đổi](CHANGELOG.md) · [Giấy phép MIT](LICENSE)
+
+**Cài bằng trợ lý lập trình** — gửi câu dưới đây cho AI có thể dùng Git và chạy Python trong thư mục làm việc của bạn.
+
+```text
+Hãy cài https://github.com/Bihn29/TemplateVid vào dự án hiện tại.
+Dùng bản đã tải nếu có, đọc skills/templatevid/SKILL.md, chạy
+python -B skills/templatevid/install.py --project <đường dẫn tuyệt đối đến dự án của tôi>
+rồi kiểm tra bằng lệnh find "sân khấu giấy". Hỏi tôi trước khi tải thêm môi trường dựng.
+```
+
 
 Tạo video bằng một câu trong AI có khả năng đọc Skill và chạy mã. Thư viện gồm 106 mẫu theo chủ đề và 133 phong cách bổ sung, bao gồm ba biến thể.
 
@@ -38,6 +52,17 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 ```
 
 Ví dụ Titan có hình và phụ đề, không kèm thu âm. MP4 xuất trong outputs/titan. Khi chạy lại dùng --out với thư mục mới để bảo toàn bản cũ. Đọc [hướng dẫn dựng](skills/templatevid/scripts/RENDER.md) và [hướng dẫn đổi giọng](ui/Doi-giong-doc.html). Nếu thiếu giọng đọc, dùng bản thu sẵn có hoặc công cụ của AI. Nếu muốn dùng VieNeu, hãy tạo lời đọc riêng rồi đính kèm WAV hoặc MP3 để AI căn cảnh theo giọng đọc.
+
+## Tích hợp với AI
+
+- **Antigravity** — chạy `agy plugin validate .` từ gốc bản clone sạch. Nếu muốn cài dưới dạng plugin, chạy `agy plugin install .`.
+- **Claude Code** — dùng `claude --plugin-dir .` trong bản clone sạch để thử plugin. Nếu đã cài Skill cục bộ thì chỉ cần dùng một cách cài.
+- **Cursor** — kho có manifest trong `.cursor-plugin/plugin.json`. Có thể mở thư mục và yêu cầu đọc `skills/templatevid/SKILL.md` trực tiếp.
+- **MCP** — máy chủ chỉ đọc danh mục và hướng dẫn. Cấu hình stdio với lệnh `python` (hoặc `python3`) và các đối số `-B`, `-X`, `utf8`, đường dẫn tuyệt đối tới `skills/templatevid/scripts/mcp_server.py`. Hai công cụ là `search_templates` và `get_template`. Không cấp quyền chạy lệnh hoặc đọc tệp tùy ý qua MCP.
+
+## Thư viện web
+
+Chạy `python -B skills/build_site.py` rồi `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. Mở [thư viện trên máy](http://127.0.0.1:8000). Di chuyển bản `dist` cũ trước khi dựng lại. Để xuất bản, chọn GitHub Actions trong Settings → Pages và chạy workflow **Publish gallery** trên main. Thư viện có 239 hồ sơ và một demo HTML công khai. Phần dựng MP4 chạy trên máy.
 
 ## Mã nguồn và dữ liệu cá nhân
 

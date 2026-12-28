@@ -1,0 +1,55 @@
+{
+  "id": "mau-06-tour-showroom-lien-tuc",
+  "name": "Mẫu 06 · Tour showroom liên tục",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-06-tour-showroom-lien-tuc.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 36.69,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#223b39",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#103433",
+    "swatches": [
+      "#223b39",
+      "#fffdf7",
+      "#6dfaf3",
+      "#143a38",
+      "#adb8a6",
+      "#1d423f",
+      "#143735",
+      "#103433"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      6.95,
+      16.76,
+      19.22,
+      22.49
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -16.6,
+    "referenceQuietRatio": 0.003
+  },
+  "summary": "Dựng video theo mẫu Mẫu 06 · Tour showroom liên tục của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giới thiệu sản phẩm có nhiều khu vực, góc nhìn hoặc tính năng cần được kết nối thành một hành trình tham quan liền mạch."
+}

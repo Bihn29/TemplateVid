@@ -1,0 +1,56 @@
+{
+  "id": "comparison-mantis-paper",
+  "name": "Comparison Mantis Paper",
+  "group": "So Sánh",
+  "file": "vidai-comparison-mantis-paper.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 70.11,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3a2e",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#faf4a2",
+    "swatches": [
+      "#3b3a2e",
+      "#fffdf7",
+      "#faf4a2",
+      "#f7f7f7",
+      "#f4f1f1",
+      "#f9f9f9",
+      "#bbb699",
+      "#fbfbfb"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -16.6,
+    "referenceQuietRatio": 0.244
+  },
+  "summary": "Dựng video theo mẫu Comparison Mantis Paper của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video so sánh hai vật thể, sinh vật, công cụ hoặc lựa chọn có sắc thái độc đáo, tinh nghịch, phù hợp nội dung giáo dục và khám phá."
+}

@@ -1,0 +1,55 @@
+{
+  "id": "kurzgesagt-cosmos",
+  "name": "Khoa Học Vector Phẳng Rực Rỡ Kurzgesagt",
+  "group": "Khoa học và 3D",
+  "file": "kurzgesagt-cosmos.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#78ebf9",
+    "surface": "#56ffe8",
+    "text": "#171e32",
+    "accent": "#12547a",
+    "swatches": [
+      "#78ebf9",
+      "#56ffe8",
+      "#153e32",
+      "#3d1662",
+      "#ff5770",
+      "#ed278f",
+      "#ffd349",
+      "#f2fffa"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.5,
+      9.0,
+      13.0,
+      18.5
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Hoạt hình vector 2D hình khối bo tròn màu rực rỡ với phi công và robot thử nghiệm lăng kính, tia sáng cầu vồng và hành tinh vân đá; chưa có mẫu nào tương đương."
+}

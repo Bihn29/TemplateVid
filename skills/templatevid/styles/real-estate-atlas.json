@@ -1,0 +1,59 @@
+{
+  "id": "real-estate-atlas",
+  "name": "Real Estate Atlas",
+  "group": "Bất động sản",
+  "file": "vidai-real-estate-atlas.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 74.29,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#26363b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#88ddfa",
+    "swatches": [
+      "#26363b",
+      "#fffdf7",
+      "#88ddfa",
+      "#f5f4f0",
+      "#18252b",
+      "#eceeeb",
+      "#7f817d",
+      "#f9f8f6"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.2,
+      3.84,
+      5.65,
+      8.48,
+      14.54,
+      18.37,
+      21.81,
+      26.65
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -17.1,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Real Estate Atlas của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Hồ sơ dự án, nhà ở và căn hộ; thông tin vị trí, tiện ích, số liệu và đặc điểm bất động sản cần trình bày trực quan, có dẫn nguồn."
+}

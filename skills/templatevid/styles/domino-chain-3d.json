@@ -1,0 +1,52 @@
+{
+  "id": "domino-chain-3d",
+  "name": "Chuỗi Domino Tăng Cấp Số Nhân 3D",
+  "group": "Khóa học và sách",
+  "file": "domino-chain-3d.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#d9deda",
+    "surface": "#596976",
+    "text": "#171e32",
+    "accent": "#908547",
+    "swatches": [
+      "#d9deda",
+      "#596976",
+      "#efd9ac",
+      "#908547",
+      "#91beed",
+      "#22282d"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ]
+  },
+  "summary": "Bi thép lăn trên thảm cỏ công viên đánh đổ quân domino 5 cm phóng đại dần tới khối 101 m ngang tầm tòa nhà với camera bám liên tục; hoàn toàn mới."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "blackhole-glsl",
+  "name": "Hố Đen Tương Đối Tính GLSL",
+  "group": "Khoa học và 3D",
+  "file": "blackhole-glsl.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#090519",
+    "surface": "#56245e",
+    "text": "#f8fafc",
+    "accent": "#ff1015",
+    "swatches": [
+      "#090519",
+      "#56245e",
+      "#ff5321",
+      "#ffbf52",
+      "#3865fc",
+      "#8eebff",
+      "#fffdeb",
+      "#ff1015"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Góc nhìn rơi tự do theo phi hành gia vào hố đen dựng bằng shader dò tia Schwarzschild và hiệu ứng dịch chuyển Doppler; chưa có trong danh sách."
+}

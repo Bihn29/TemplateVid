@@ -1,0 +1,53 @@
+{
+  "id": "teded-editorial-cutout",
+  "name": "Hoạt Hình Cắt Giấy Truyện Cổ Đa Lớp Parallax",
+  "group": "Thương hiệu",
+  "file": "teded-editorial-cutout.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#86aea2",
+    "surface": "#5fb7a5",
+    "text": "#171e32",
+    "accent": "#f3af45",
+    "swatches": [
+      "#86aea2",
+      "#5fb7a5",
+      "#a5af9d",
+      "#5c6d45",
+      "#f4ac9c",
+      "#d76343",
+      "#b5dae3",
+      "#dacd7e"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Tranh cắt dán phẳng nhiều mảng màu đồng nhất có hạt giấy tĩnh và chuyển động thị sai đa lớp theo đường cong Bezier không lời thoại; khác mô hình giấy 3D đổ bóng mềm f_dI2_4B9Dw."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "border-microcartography",
+  "name": "Kính Lúp Vi Địa Lý & So Sánh Hình Dáng Quốc Gia",
+  "group": "Tài chính và bản đồ",
+  "file": "border-microcartography.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#0d304e",
+    "surface": "#768445",
+    "text": "#f8fafc",
+    "accent": "#d00d30",
+    "swatches": [
+      "#0d304e",
+      "#768445",
+      "#dfcb96",
+      "#d00d30",
+      "#050507",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.6,
+      8.4,
+      13.2,
+      18.4
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Bản đồ thế giới có điểm định vị nhấp nháy nối mũi tên sang ô tròn phóng đại đường biên và đặt cạnh nhau hai hình bóng quốc gia chuẩn hóa diện tích; hoàn toàn mới."
+}

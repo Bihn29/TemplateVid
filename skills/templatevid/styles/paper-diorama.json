@@ -1,0 +1,59 @@
+{
+  "id": "paper-diorama",
+  "name": "Paper Diorama",
+  "group": "Nghệ Thuật Thị Giác",
+  "file": "vidai-paper-diorama.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 49.03,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b2b21",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#faa269",
+    "swatches": [
+      "#3b2b21",
+      "#fffdf7",
+      "#faa269",
+      "#b1c1bc",
+      "#57524e",
+      "#d4966d",
+      "#ece4d8",
+      "#e0bb8c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.61,
+      3.37,
+      7.65,
+      11.01,
+      13.77,
+      16.52,
+      19.58,
+      22.95
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -19.9,
+    "referenceQuietRatio": 0.265
+  },
+  "summary": "Dựng video theo mẫu Paper Diorama của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giải thích, kể chuyện, hướng dẫn, lịch sử, địa điểm và sản phẩm cần được dàn dựng thành những mô hình giấy cắt lớp có chiều sâu, chuyển động camera liên tục và đạo"
+}

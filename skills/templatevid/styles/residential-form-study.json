@@ -1,0 +1,58 @@
+{
+  "id": "residential-form-study",
+  "name": "Residential Form Study",
+  "group": "Bất động sản",
+  "file": "vidai-residential-form-study.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 63.31,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3735",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fac0a2",
+    "swatches": [
+      "#3b3735",
+      "#fffdf7",
+      "#fac0a2",
+      "#eeede9",
+      "#1e201e",
+      "#5e544f",
+      "#bcbab7",
+      "#f1f0ed"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.24,
+      3.08,
+      8.53,
+      13.27,
+      17.06,
+      21.09,
+      24.88
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -18.4,
+    "referenceQuietRatio": 0.002
+  },
+  "summary": "Dựng video theo mẫu Residential Form Study của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Câu chuyện kiến trúc nhà ở và nội thất nhấn vào hình khối, cách đón sáng, vật liệu và chuyển tiếp giữa các không gian; cần tối thiểu hai ảnh thực tế có nguồn."
+}

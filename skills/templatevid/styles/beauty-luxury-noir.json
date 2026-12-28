@@ -1,0 +1,56 @@
+{
+  "id": "beauty-luxury-noir",
+  "name": "Beauty Luxury Noir",
+  "group": "Sức khỏe - Làm đẹp",
+  "file": "vidai-beauty-luxury-noir.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 69.71,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3331",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#0d0809",
+    "swatches": [
+      "#3b3331",
+      "#fffdf7",
+      "#fab5a2",
+      "#140d0e",
+      "#0d0809",
+      "#1e1416",
+      "#362526",
+      "#26181a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      4.09,
+      16.14,
+      19.8,
+      21.3,
+      24.32
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -19.8,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Beauty Luxury Noir của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Review mỹ phẩm cao cấp, kiến thức skincare, câu chuyện thương hiệu, liệu trình làm đẹp và nội dung beauty mang phong cách sang trọng."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "mat-cat-ke-chuyen",
+  "name": "Mặt Cắt Kể Chuyện",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-mat-cat-ke-chuyen.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 43.95,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3028",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#8e402a",
+    "swatches": [
+      "#3b3028",
+      "#fffdf7",
+      "#fac08f",
+      "#593831",
+      "#9e5438",
+      "#bbb590",
+      "#a38367",
+      "#c9a883"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.41,
+      8.19,
+      10.58,
+      12.29,
+      16.72,
+      18.43,
+      20.48,
+      24.57
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -18.7,
+    "referenceQuietRatio": 0.036
+  },
+  "summary": "Dựng video theo mẫu Mặt Cắt Kể Chuyện của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giải thích 'vì sao…', bên trong đồ vật quen thuộc, mẹo dân gian, con vật, cơ thể và khoa học đời thường."
+}

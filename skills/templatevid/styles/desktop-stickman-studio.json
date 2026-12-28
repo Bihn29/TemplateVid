@@ -1,0 +1,54 @@
+{
+  "id": "desktop-stickman-studio",
+  "name": "Người Que Đại Chiến Con Trỏ Chuột Trên Màn Hình",
+  "group": "Khóa học và sách",
+  "file": "desktop-stickman-studio.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#191732",
+    "surface": "#ff5724",
+    "text": "#f8fafc",
+    "accent": "#10e6dc",
+    "swatches": [
+      "#191732",
+      "#ff5724",
+      "#ffbd54",
+      "#10e6dc",
+      "#346cfa",
+      "#f8f5ff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.0,
+      7.0,
+      12.0,
+      15.0,
+      20.0
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ]
+  },
+  "summary": "Người que 2D khớp IK nhảy qua lại giữa cửa sổ phần mềm vẽ và trình soạn mã, cướp công cụ vùng chọn để thu nhỏ con trỏ chuột; hoàn toàn mới."
+}

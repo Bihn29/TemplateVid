@@ -1,0 +1,56 @@
+{
+  "id": "paper-sketch",
+  "name": "Paper Sketch",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-paper-sketch.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 72.59,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3a39",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fac3a2",
+    "swatches": [
+      "#3b3a39",
+      "#fffdf7",
+      "#fac3a2",
+      "#f5f5f5",
+      "#f6f6f6",
+      "#f7f7f7",
+      "#fafafa",
+      "#dedddb"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -17.6,
+    "referenceQuietRatio": 0.248
+  },
+  "summary": "Dựng video theo mẫu Paper Sketch của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video kể chuyện, tóm tắt sách, chia sẻ kiến thức và nội dung giáo dục cần chất liệu giấy thủ công gần gũi."
+}

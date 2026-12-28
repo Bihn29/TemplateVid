@@ -1,0 +1,52 @@
+{
+  "id": "morph-story",
+  "name": "Morph Story",
+  "group": "Nghệ Thuật Thị Giác",
+  "file": "vidai-morph-story.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 78.59,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b332e",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fac6a2",
+    "swatches": [
+      "#3b332e",
+      "#fffdf7",
+      "#fac6a2",
+      "#f4ecdb",
+      "#ebdec9",
+      "#a58d79",
+      "#f6efdf",
+      "#f2ecdc"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      25.19
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -22.0,
+    "referenceQuietRatio": 0.326
+  },
+  "summary": "Dựng video theo mẫu Morph Story của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video kể chuyện, giải thích hành trình, quá trình và mối liên hệ giữa các ý tưởng bằng hình ảnh, chuyển động biến hình và camera liên tục."
+}

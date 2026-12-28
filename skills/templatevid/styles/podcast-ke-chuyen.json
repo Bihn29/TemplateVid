@@ -1,0 +1,59 @@
+{
+  "id": "podcast-ke-chuyen",
+  "name": "Podcast kể chuyện",
+  "group": "Nhân sinh - Cuộc đời",
+  "file": "vidai-podcast-ke-chuyen.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 140.45,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#37363b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#b1a2fa",
+    "swatches": [
+      "#37363b",
+      "#fffdf7",
+      "#b1a2fa",
+      "#030303",
+      "#303030",
+      "#201e1e",
+      "#131111",
+      "#0a0a0b"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.95,
+      8.33,
+      16.02,
+      18.9,
+      22.75,
+      25.85,
+      26.27,
+      29.9
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "chime",
+      "soft-whoosh"
+    ],
+    "referenceRmsDbfs": -18.5,
+    "referenceQuietRatio": 0.113
+  },
+  "summary": "Dựng video theo mẫu Podcast kể chuyện của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Nội dung về động lực con người, vấn đề nội tâm cuộc sống, triết lý để thành công, hướng đi trong đường đời, phù hợp bán sách."
+}

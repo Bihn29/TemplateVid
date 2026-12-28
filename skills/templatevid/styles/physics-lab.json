@@ -1,0 +1,56 @@
+{
+  "id": "physics-lab",
+  "name": "Physics Lab",
+  "group": "Giáo dục",
+  "file": "vidai-physics-lab.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 83.85,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#21313b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#051622",
+    "swatches": [
+      "#21313b",
+      "#fffdf7",
+      "#6ac5fa",
+      "#06121e",
+      "#0d2738",
+      "#0b2030",
+      "#091927",
+      "#051622"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -19.6,
+    "referenceQuietRatio": 0.273
+  },
+  "summary": "Dựng video theo mẫu Physics Lab của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giải thích cơ học, lực, chuyển động, đồ thị và các hiện tượng vật lý cần minh họa trực quan mối liên hệ giữa thí nghiệm và công thức."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "cyberpunk-glitch",
+  "name": "Giao Diện Công Nghiệp Vàng Chói & Nhiễu RGB",
+  "group": "Thương hiệu",
+  "file": "cyberpunk-glitch.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#0f1117",
+    "surface": "#1b1f2a",
+    "text": "#f8fafc",
+    "accent": "#00f0ff",
+    "swatches": [
+      "#0f1117",
+      "#1b1f2a",
+      "#f43f5e",
+      "#22d3ee",
+      "#f8fafc",
+      "#fcee0a",
+      "#09090b",
+      "#00f0ff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Khung vát góc 45° đảo cực gắt giữa vàng rực #FCEE0A và đen #09090B kèm nhiễu xé kênh RGB và khối lõi 3D; không trùng bản tin công nghệ tối WCyljiQUKgs."
+}

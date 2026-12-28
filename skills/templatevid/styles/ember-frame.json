@@ -1,0 +1,59 @@
+{
+  "id": "ember-frame",
+  "name": "Ember Frame",
+  "group": "Thời sự",
+  "file": "vidai-ember-frame.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 80.13,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b1c17",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#c21e06",
+    "swatches": [
+      "#3b1c17",
+      "#fffdf7",
+      "#fa5034",
+      "#cd2609",
+      "#b8a188",
+      "#c21e06",
+      "#99755e",
+      "#871f13"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      2.06,
+      6.93,
+      10.3,
+      14.79,
+      18.91,
+      21.53,
+      23.96,
+      27.52
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -18.1,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Ember Frame của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin sự kiện, diễn biến xã hội và bản tin cần sắc thái sôi động nhưng vẫn giữ ảnh, video gốc làm trọng tâm."
+}

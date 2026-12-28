@@ -1,0 +1,59 @@
+{
+  "id": "bds-do-thi-toi",
+  "name": "BĐS đô thị tối",
+  "group": "Bất động sản",
+  "file": "vidai-bds-do-thi-toi.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 79.13,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#303a3b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#060b0f",
+    "swatches": [
+      "#303a3b",
+      "#fffdf7",
+      "#a2f5fa",
+      "#171b18",
+      "#060b0f",
+      "#212c2c",
+      "#0d1213",
+      "#3e4b47"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      4.17,
+      8.91,
+      9.67,
+      13.27,
+      17.82,
+      18.58,
+      21.8,
+      26.16
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -19.8,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu BĐS đô thị tối của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video thị trường BĐS, quy hoạch, pháp lý dự án và biến động đô thị có sắc thái cao cấp."
+}

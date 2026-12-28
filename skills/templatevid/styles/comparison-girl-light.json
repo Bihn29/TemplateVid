@@ -1,0 +1,58 @@
+{
+  "id": "comparison-girl-light",
+  "name": "Comparison Girl Light",
+  "group": "So Sánh",
+  "file": "vidai-comparison-girl-light.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 72.11,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#38393b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#a2c9fa",
+    "swatches": [
+      "#38393b",
+      "#fffdf7",
+      "#a2c9fa",
+      "#f0eeee",
+      "#f3f3f3",
+      "#f5f4f3",
+      "#898081",
+      "#fcfcfb"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.54,
+      8.32,
+      12.27,
+      16.43,
+      21.22,
+      25.59
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -19.5,
+    "referenceQuietRatio": 0.229
+  },
+  "summary": "Dựng video theo mẫu Comparison Girl Light của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video so sánh sản phẩm, dịch vụ, công cụ hoặc hai lựa chọn cần trình bày trực quan, thân thiện trên nền sáng với nhân vật nữ dẫn dắt."
+}

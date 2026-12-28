@@ -1,0 +1,51 @@
+{
+  "id": "pareto-80-20-lever",
+  "name": "Đòn Bẩy 80/20 & Biểu Đồ Tròn Trọng Lượng 3D",
+  "group": "Khóa học và sách",
+  "file": "pareto-80-20-lever.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f8f8f8",
+    "surface": "#009ecc",
+    "text": "#171e32",
+    "accent": "#009ecc",
+    "swatches": [
+      "#f8f8f8",
+      "#009ecc",
+      "#e9090b",
+      "#f5b638",
+      "#101013"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ]
+  },
+  "summary": "Chữ viết tay viền mực kèm biểu đồ tròn bật mảnh đỏ 20% chuyển sang đòn bẩy đồng thau trực giao 3D dùng 1 bi vàng nâng 4 tạ sắt; hoàn toàn mới."
+}

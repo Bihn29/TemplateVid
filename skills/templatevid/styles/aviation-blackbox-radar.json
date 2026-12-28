@@ -1,0 +1,54 @@
+{
+  "id": "aviation-blackbox-radar",
+  "name": "Radar Hàng Không & Hộp Đen 3D",
+  "group": "Phim tài liệu",
+  "file": "aviation-blackbox-radar.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#15376e",
+    "surface": "#91c0ea",
+    "text": "#f8fafc",
+    "accent": "#061823",
+    "swatches": [
+      "#15376e",
+      "#91c0ea",
+      "#ff3436",
+      "#fffcf2",
+      "#061823",
+      "#65f3ba",
+      "#ffb655"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.5,
+      8.0,
+      10.0,
+      14.0,
+      20.0
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Máy bay 4 động cơ 3D giữa tầng mây chuyển sang màn hình radar ATC quét tia, hộp đen cam 3D và đồ thị sóng âm FDR/CVR; hoàn toàn mới."
+}

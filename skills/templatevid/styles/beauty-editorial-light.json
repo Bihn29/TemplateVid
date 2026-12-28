@@ -1,0 +1,52 @@
+{
+  "id": "beauty-editorial-light",
+  "name": "Beauty Editorial Light",
+  "group": "Sức khỏe - Làm đẹp",
+  "file": "vidai-beauty-editorial-light.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 116.55,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3838",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fab5a2",
+    "swatches": [
+      "#3b3838",
+      "#fffdf7",
+      "#fab5a2",
+      "#f3ebe7",
+      "#eae4e0",
+      "#f5eeec",
+      "#f9f6f5",
+      "#ccbcc0"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.47
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -18.2,
+    "referenceQuietRatio": 0.0
+  },
+  "summary": "Dựng video theo mẫu Beauty Editorial Light của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin làm đẹp, xu hướng thẩm mỹ, chăm sóc da, review mỹ phẩm và nội dung beauty cần cảm giác sáng, thanh lịch, đáng tin cậy."
+}

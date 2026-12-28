@@ -1,0 +1,54 @@
+{
+  "id": "giao-duc-briefing",
+  "name": "Giáo dục briefing",
+  "group": "Giáo dục",
+  "file": "vidai-giao-duc-briefing.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 66.53,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3a37",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#faeca2",
+    "swatches": [
+      "#3b3a37",
+      "#fffdf7",
+      "#faeca2",
+      "#edf2ec",
+      "#f5f8f4",
+      "#fbfcfa",
+      "#f3f4ec",
+      "#f9faf6"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.9,
+      3.61
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -20.9,
+    "referenceQuietRatio": 0.002
+  },
+  "summary": "Dựng video theo mẫu Giáo dục briefing của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin tuyển sinh, chính sách giáo dục, du học, chân dung học thuật và deadline quan trọng."
+}

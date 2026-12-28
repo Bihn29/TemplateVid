@@ -1,0 +1,54 @@
+{
+  "id": "illustrated-civilization-story",
+  "name": "Minh Họa Lịch Sử Nét Tay Trên Lưới Tối",
+  "group": "Khóa học và sách",
+  "file": "illustrated-civilization-story.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#232726",
+    "surface": "#242328",
+    "text": "#f8fafc",
+    "accent": "#bd2a3a",
+    "swatches": [
+      "#232726",
+      "#242328",
+      "#dcdcdc",
+      "#171219",
+      "#f3c441",
+      "#e6c68b",
+      "#bd2a3a",
+      "#27728b"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ]
+  },
+  "summary": "Nền lưới cong tối #232726 vẽ nhân vật biểu cảm góc cạnh cắt bóng cứng kèm con dấu đá 3D xoay úp in xuống đất sét; khác hẳn bảng toán phấn xanh nmFZwhnmh_E."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "viral-retention-hook",
+  "name": "Giọt Nước Tua Ngược & Biểu Đồ Giữ Chân",
+  "group": "Video ngắn",
+  "file": "viral-retention-hook.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 20,
+  "referenceDuration": 20.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#fbf9f5",
+    "surface": "#eae5dc",
+    "text": "#171e32",
+    "accent": "#e11d48",
+    "swatches": [
+      "#fbf9f5",
+      "#eae5dc",
+      "#e11d48",
+      "#2563eb",
+      "#14161c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.33,
+      6.67,
+      10.0,
+      13.33,
+      16.67
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Cảnh mô phỏng ống nhỏ giọt tua ngược 3D trên mặt cắt đá kết hợp đồng hồ tò mò và đường cong giữ chân khán giả; hoàn toàn mới."
+}

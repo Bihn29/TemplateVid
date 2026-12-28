@@ -1,0 +1,53 @@
+{
+  "id": "crash-physics-3d",
+  "name": "Mô Phỏng Quỹ Đạo & Va Chạm Xe Trong Hầm 3D",
+  "group": "Khoa học và 3D",
+  "file": "crash-physics-3d.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#d8e233",
+    "surface": "#a8d3ea",
+    "text": "#171e32",
+    "accent": "#5a181f",
+    "swatches": [
+      "#d8e233",
+      "#a8d3ea",
+      "#c4bdb7",
+      "#24272b",
+      "#5a181f",
+      "#fbf3b7",
+      "#a0e9cf"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Camera bám sát gầm xe coupe vàng lao vào đường hầm va chạm vách tường kèm dải quỹ đạo 3D và vector phản lực tiếp xúc; hoàn toàn mới."
+}

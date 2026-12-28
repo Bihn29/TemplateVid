@@ -1,0 +1,56 @@
+{
+  "id": "whiteboard-stream-landscape",
+  "name": "Whiteboard Stream Landscape",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-whiteboard-stream-landscape.md",
+  "source": "vidai",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 81.47,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3732",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fad5a2",
+    "swatches": [
+      "#3b3732",
+      "#fffdf7",
+      "#fad5a2",
+      "#f0e7d1",
+      "#cfc3af",
+      "#f0e7cf",
+      "#f3e9d4",
+      "#f4e7d2"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -18.8,
+    "referenceQuietRatio": 0.222
+  },
+  "summary": "Dựng video theo mẫu Whiteboard Stream Landscape của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giải thích kiến thức, kể chuyện, trình bày quy trình và bài học cần minh họa AI được bàn tay vẽ dần theo lời thoại trên nền giấy màu kem, phù hợp cho khung hình nga"
+}

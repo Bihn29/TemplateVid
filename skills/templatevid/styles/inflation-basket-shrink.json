@@ -1,0 +1,51 @@
+{
+  "id": "inflation-basket-shrink",
+  "name": "Giỏ Hàng Siêu Thị & Cân Cơ Học 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "inflation-basket-shrink.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ffcf36",
+    "surface": "#101116",
+    "text": "#171e32",
+    "accent": "#c42021",
+    "swatches": [
+      "#ffcf36",
+      "#101116",
+      "#fff6de",
+      "#c42021",
+      "#ab732b"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Tiêu đề báo xé dán kết hợp giỏ hàng lưới sắt 3D vơi dần thực phẩm, cân đồng hồ đo túi ngũ cốc thu nhỏ và đồ thị CPI; hoàn toàn mới."
+}

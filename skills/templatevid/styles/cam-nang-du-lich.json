@@ -1,0 +1,55 @@
+{
+  "id": "cam-nang-du-lich",
+  "name": "Cẩm nang du lịch",
+  "group": "Du lịch",
+  "file": "vidai-cam-nang-du-lich.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 67.69,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#2e3a3b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#a2f8fa",
+    "swatches": [
+      "#2e3a3b",
+      "#fffdf7",
+      "#a2f8fa",
+      "#f0f2f7",
+      "#e9eef3",
+      "#9dacac",
+      "#f2f6ee",
+      "#ecf2f3"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.89,
+      3.99,
+      18.17,
+      22.16
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -24.1,
+    "referenceQuietRatio": 0.142
+  },
+  "summary": "Dựng video theo mẫu Cẩm nang du lịch của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video mẹo du lịch, lịch trình ngắn, hướng dẫn ngân sách và checklist chuẩn bị."
+}

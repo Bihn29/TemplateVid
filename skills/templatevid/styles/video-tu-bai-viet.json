@@ -1,0 +1,54 @@
+{
+  "id": "video-tu-bai-viet",
+  "name": "Video từ bài viết",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-video-tu-bai-viet.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 41.99,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b322a",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#030815",
+    "swatches": [
+      "#3b322a",
+      "#fffdf7",
+      "#faca9a",
+      "#040816",
+      "#25262b",
+      "#040814",
+      "#0b0811",
+      "#030815"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      8.57,
+      18.22
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -22.5,
+    "referenceQuietRatio": 0.155
+  },
+  "summary": "Dựng video theo mẫu Video từ bài viết của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Biên tập lại tin có video nguồn, recap bài báo và dựng nhanh nội dung từ URL."
+}

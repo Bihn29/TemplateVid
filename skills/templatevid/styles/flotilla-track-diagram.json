@@ -1,0 +1,53 @@
+{
+  "id": "flotilla-track-diagram",
+  "name": "Hải Đồ Hải Chiến Nền Xanh Đậm & Vệt Tàu",
+  "group": "Tài chính và bản đồ",
+  "file": "flotilla-track-diagram.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#041524",
+    "surface": "#ffd21b",
+    "text": "#f8fafc",
+    "accent": "#f76410",
+    "swatches": [
+      "#041524",
+      "#ffd21b",
+      "#33cffa",
+      "#fafbee",
+      "#f76410",
+      "#56bc2c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.0,
+      8.0,
+      14.0,
+      20.0
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Một hải đồ xanh thẫm viền xanh cỏ duy nhất theo dõi đường đi của các tàu và mặt cắt bóng hạm đội hai tỷ lệ kèm đồng hồ đảo ngược thời gian; hoàn toàn mới."
+}

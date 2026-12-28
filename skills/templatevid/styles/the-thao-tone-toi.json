@@ -1,0 +1,58 @@
+{
+  "id": "the-thao-tone-toi",
+  "name": "Thể thao tone tối",
+  "group": "Thể thao",
+  "file": "vidai-the-thao-tone-toi.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 58.75,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#2a3b33",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#0a1213",
+    "swatches": [
+      "#2a3b33",
+      "#fffdf7",
+      "#9ffacc",
+      "#162423",
+      "#101719",
+      "#203331",
+      "#0a1213",
+      "#15191e"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.51,
+      3.57,
+      8.68,
+      11.74,
+      15.32,
+      22.21,
+      26.81
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -19.5,
+    "referenceQuietRatio": 0.06
+  },
+  "summary": "Dựng video theo mẫu Thể thao tone tối của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tổng hợp trận đấu, recap bóng đá, lịch thi đấu, thống kê và điểm nóng thể thao."
+}

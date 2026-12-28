@@ -1,0 +1,54 @@
+{
+  "id": "polity-year-morph",
+  "name": "Bản Đồ Biên Giới Chính Trị Biến Đổi Từng Năm",
+  "group": "Tài chính và bản đồ",
+  "file": "polity-year-morph.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#151516",
+    "surface": "#535355",
+    "text": "#f8fafc",
+    "accent": "#198de4",
+    "swatches": [
+      "#151516",
+      "#535355",
+      "#61f345",
+      "#198de4",
+      "#38d7f5",
+      "#f73e85",
+      "#f29a24",
+      "#e02134"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Bản đồ trực giao chính bắc nội suy đường biên giới liên tục qua 90 mốc năm kèm ô kính lúp tròn phóng đại góc nóng; khác kiểu thẻ nổi vùng của XuUJ7mJI6kE."
+}

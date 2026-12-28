@@ -1,0 +1,59 @@
+{
+  "id": "nguoi-khoi-vuong",
+  "name": "Người Khối Vuông",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-nguoi-khoi-vuong.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 66.65,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3126",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#7b492d",
+    "swatches": [
+      "#3b3126",
+      "#fffdf7",
+      "#fac484",
+      "#81744b",
+      "#8f9084",
+      "#2d2b22",
+      "#a7b0ae",
+      "#c9c8bc"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      4.95,
+      9.0,
+      11.48,
+      15.08,
+      19.13,
+      24.08,
+      26.56,
+      29.71
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -21.1,
+    "referenceQuietRatio": 0.3
+  },
+  "summary": "Dựng video theo mẫu Người Khối Vuông của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Truyện hài ngôi thứ nhất, chuyện học trò, chuyện làng quê, phố phường và tình huống đời thường kiểu 'Roblox story' vui nhộn."
+}

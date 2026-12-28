@@ -1,0 +1,53 @@
+{
+  "id": "ops-room-track",
+  "name": "Hải Đồ Phòng Tác Chiến Đêm & Đồng Hồ GMT",
+  "group": "Tài chính và bản đồ",
+  "file": "ops-room-track.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#071c29",
+    "surface": "#226065",
+    "text": "#f8fafc",
+    "accent": "#ff6552",
+    "swatches": [
+      "#071c29",
+      "#226065",
+      "#81905a",
+      "#64dbff",
+      "#ff6552",
+      "#ffcf78",
+      "#fff9e9"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Hải đồ địa hình ven biển ánh trăng #071C29 với vệt sóng tàu/máy bay chạy theo tuyến nét liền-nét đứt và mặt đồng hồ GMT quay liên tục; hoàn toàn mới."
+}

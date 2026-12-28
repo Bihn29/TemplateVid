@@ -1,0 +1,56 @@
+{
+  "id": "comparison-cat-paper",
+  "name": "Comparison Cat Paper",
+  "group": "So Sánh",
+  "file": "vidai-comparison-cat-paper.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 81.55,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3630",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fad4a2",
+    "swatches": [
+      "#3b3630",
+      "#fffdf7",
+      "#fad4a2",
+      "#f7f7f7",
+      "#fafafa",
+      "#f4f1f3",
+      "#c5b6a4",
+      "#f8f7f5"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -16.6,
+    "referenceQuietRatio": 0.244
+  },
+  "summary": "Dựng video theo mẫu Comparison Cat Paper của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video đối chiếu hai lựa chọn đời sống, sản phẩm tiêu dùng, đồ dùng học tập hoặc nội dung nhẹ nhàng cần nhân vật mèo dẫn dắt dễ thương."
+}

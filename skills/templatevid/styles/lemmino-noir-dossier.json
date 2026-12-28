@@ -1,0 +1,51 @@
+{
+  "id": "lemmino-noir-dossier",
+  "name": "Hồ Sơ Bí Ẩn Tối Giản & Mô Hình Thạch Cao 3D",
+  "group": "Phim tài liệu",
+  "file": "lemmino-noir-dossier.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#101010",
+    "surface": "#eae9e5",
+    "text": "#f8fafc",
+    "accent": "#d83d43",
+    "swatches": [
+      "#101010",
+      "#eae9e5",
+      "#c9cdd0",
+      "#d83d43",
+      "#98b7ba",
+      "#c7ad79"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Tranh khắc chân dung trên nền đen #101010 chuyển sang mô hình tòa nhà thạch cao 3D tách tầng với cầu thang ánh đỏ và chữ báo in; hoàn toàn mới."
+}

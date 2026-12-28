@@ -1,0 +1,52 @@
+{
+  "id": "token-senate-diagram",
+  "name": "Sơ Đồ Quân Cờ Vuông Bỏ Phiếu Viện Nguyên Lão",
+  "group": "Tài chính và bản đồ",
+  "file": "token-senate-diagram.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#94b2cd",
+    "surface": "#dac169",
+    "text": "#171e32",
+    "accent": "#c14d3e",
+    "swatches": [
+      "#94b2cd",
+      "#dac169",
+      "#201d19",
+      "#ede4cf",
+      "#366ba5",
+      "#c14d3e"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.2,
+      7.6,
+      19.6
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Góc nhìn vuông góc từ trên xuống các ô vuông màu di chuyển giữa hai dãy ghế biểu quyết kết nối mặt bằng cảng tàu; chưa có trong danh sách."
+}

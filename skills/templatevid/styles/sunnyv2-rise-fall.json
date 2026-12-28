@@ -1,0 +1,52 @@
+{
+  "id": "sunnyv2-rise-fall",
+  "name": "Tài Liệu Thăng Trầm & Nút Vàng Vỡ 3D",
+  "group": "Phim tài liệu",
+  "file": "sunnyv2-rise-fall.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#000000",
+    "surface": "#ffffff",
+    "text": "#f8fafc",
+    "accent": "#cc0714",
+    "swatches": [
+      "#000000",
+      "#ffffff",
+      "#cc0714",
+      "#f8be58",
+      "#e9a28a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.5,
+      7.5,
+      11.0,
+      15.5,
+      20.0
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Chân dung vẽ nét mực kèm gạch chân bút chì đỏ, biểu đồ người theo dõi đồng bộ thời gian và nút Play vàng 3D nứt vỡ thành 8 mảnh; hoàn toàn mới."
+}

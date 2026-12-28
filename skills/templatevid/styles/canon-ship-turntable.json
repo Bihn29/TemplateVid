@@ -1,0 +1,52 @@
+{
+  "id": "canon-ship-turntable",
+  "name": "Bệ Xoay Phi Thuyền Chở Hàng & Lưới Đo Khoảng Sáng 3D",
+  "group": "Khoa học và 3D",
+  "file": "canon-ship-turntable.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#101722",
+    "surface": "#718499",
+    "text": "#f8fafc",
+    "accent": "#eb4828",
+    "swatches": [
+      "#101722",
+      "#718499",
+      "#d5d2bf",
+      "#eb4828",
+      "#ffc256"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.6,
+      10.0,
+      15.6,
+      20.4
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Tàu kéo hàng viễn tưởng 3D sờn xước trên bệ xoay ánh sáng nhà chứa máy bay chuyển sang lưới đo trực giao 1m ghép khoang chứa hàng; hoàn toàn mới."
+}

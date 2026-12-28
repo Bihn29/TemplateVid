@@ -1,0 +1,56 @@
+{
+  "id": "whiteboard-sketch",
+  "name": "Whiteboard Sketch",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-whiteboard-sketch.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 82.01,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3a37",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fae3a2",
+    "swatches": [
+      "#3b3a37",
+      "#fffdf7",
+      "#fae3a2",
+      "#f4eede",
+      "#cec8b9",
+      "#f7f1e1",
+      "#f6eedc",
+      "#f0f0e2"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -17.1,
+    "referenceQuietRatio": 0.265
+  },
+  "summary": "Dựng video theo mẫu Whiteboard Sketch của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giáo dục, hướng dẫn, giải thích khái niệm và kể chuyện bằng hình minh họa tối giản trên bảng trắng."
+}

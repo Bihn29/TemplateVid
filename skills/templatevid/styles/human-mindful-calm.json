@@ -1,0 +1,59 @@
+{
+  "id": "human-mindful-calm",
+  "name": "Human Mindful Calm",
+  "group": "An Nhiên - Thanh Tịnh",
+  "file": "vidai-human-mindful-calm.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 71.65,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3733",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fad4a2",
+    "swatches": [
+      "#3b3733",
+      "#fffdf7",
+      "#fad4a2",
+      "#0c100c",
+      "#4a4b41",
+      "#171c15",
+      "#272822",
+      "#7d8174"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.21,
+      3.98,
+      7.12,
+      11.72,
+      16.12,
+      20.73,
+      25.54,
+      29.73
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "chime",
+      "soft-whoosh"
+    ],
+    "referenceRmsDbfs": -17.8,
+    "referenceQuietRatio": 0.025
+  },
+  "summary": "Dựng video theo mẫu Human Mindful Calm của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video phật pháp, lời dạy về lòng thiện, sống chậm, thiền định và những câu chuyện bình an giữa thiên nhiên hoặc miền quê thanh tịnh."
+}

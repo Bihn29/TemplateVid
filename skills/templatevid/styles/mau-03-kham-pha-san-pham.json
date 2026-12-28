@@ -1,0 +1,56 @@
+{
+  "id": "mau-03-kham-pha-san-pham",
+  "name": "Mẫu 03 · Khám phá sản phẩm",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-03-kham-pha-san-pham.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 30.91,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#28313b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#0d121f",
+    "swatches": [
+      "#28313b",
+      "#fffdf7",
+      "#92c4fa",
+      "#101422",
+      "#111926",
+      "#484f58",
+      "#0d121f",
+      "#1f1011"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "whoosh"
+    ],
+    "referenceRmsDbfs": -15.9,
+    "referenceQuietRatio": 0.01
+  },
+  "summary": "Dựng video theo mẫu Mẫu 03 · Khám phá sản phẩm của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video cần giải thích nhanh nhiều tính năng, thành phần hoặc chi tiết trên sản phẩm bằng bố cục trực quan, dễ quét."
+}

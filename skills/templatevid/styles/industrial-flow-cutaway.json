@@ -1,0 +1,51 @@
+{
+  "id": "industrial-flow-cutaway",
+  "name": "Tháp Chưng Cất & Dòng Chảy Công Nghiệp 3D",
+  "group": "Khoa học và 3D",
+  "file": "industrial-flow-cutaway.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#030608",
+    "surface": "#94dfe9",
+    "text": "#f8fafc",
+    "accent": "#ff941b",
+    "swatches": [
+      "#030608",
+      "#94dfe9",
+      "#d7dfe6",
+      "#ff941b",
+      "#fff126"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Mặt cắt CAD 3D tháp lọc dầu phản chiếu ánh sáng studio giữa hai ly mẫu dầu thô-hổ phách với bọt khí và dòng lỏng chuyển động qua khay sàng; hoàn toàn mới."
+}

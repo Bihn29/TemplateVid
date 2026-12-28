@@ -1,0 +1,54 @@
+{
+  "id": "3d-globe-network",
+  "name": "Mạng Cáp Quang Ngầm & Vệ Tinh Địa Cầu 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "3d-globe-network.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#142235",
+    "surface": "#344a61",
+    "text": "#f8fafc",
+    "accent": "#1761ab",
+    "swatches": [
+      "#142235",
+      "#344a61",
+      "#ecf2f6",
+      "#1761ab",
+      "#65cedd",
+      "#ffad52"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Địa cầu 3D đại dương GLSL chuyển vào mặt cắt cáp quang xoắn ốc dưới đáy biển và vệ tinh quỹ đạo tầm thấp; không trùng với LcxaUR-DGjk."
+}

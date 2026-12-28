@@ -1,0 +1,52 @@
+{
+  "id": "motorsport-crash-replay",
+  "name": "Tái Hiện Va Chạm Xe Đua 3D & Dải Khí Động",
+  "group": "Khoa học và 3D",
+  "file": "motorsport-crash-replay.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#e71024",
+    "surface": "#1353c7",
+    "text": "#f8fafc",
+    "accent": "#1353c7",
+    "swatches": [
+      "#e71024",
+      "#1353c7",
+      "#ffc328",
+      "#58595d",
+      "#0b1018",
+      "#f7faff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Hai xe đua 3D chạy trên khúc cua nghiêng kèm dải xoáy khí động, đóng băng khung hình xoay quanh bánh chạm nhau và bắn tia lửa; hoàn toàn mới."
+}

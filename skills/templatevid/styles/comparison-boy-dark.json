@@ -1,0 +1,56 @@
+{
+  "id": "comparison-boy-dark",
+  "name": "Comparison Boy Dark",
+  "group": "So Sánh",
+  "file": "vidai-comparison-boy-dark.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 75.61,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#29323b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#080d13",
+    "swatches": [
+      "#29323b",
+      "#fffdf7",
+      "#96c8fa",
+      "#191b23",
+      "#0a0f16",
+      "#080d13",
+      "#232932",
+      "#696d6f"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -19.2,
+    "referenceQuietRatio": 0.238
+  },
+  "summary": "Dựng video theo mẫu Comparison Boy Dark của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video đối chiếu sản phẩm, công nghệ, tính năng hoặc hai phương án cần tương phản mạnh, hiện đại trên nền tối với nhân vật nam dẫn dắt."
+}

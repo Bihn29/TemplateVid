@@ -1,0 +1,53 @@
+{
+  "id": "quantum-fluid-shader",
+  "name": "Trường Sóng Kim Loại Lỏng Óng Ánh GLSL",
+  "group": "Thương hiệu",
+  "file": "quantum-fluid-shader.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#0f1117",
+    "surface": "#1b1f2a",
+    "text": "#f8fafc",
+    "accent": "#00f5d4",
+    "swatches": [
+      "#0f1117",
+      "#1b1f2a",
+      "#38bdf8",
+      "#e2e8f0",
+      "#f59e0b",
+      "#050816",
+      "#00f5d4",
+      "#7b2cbf"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Shader bề mặt kim loại lỏng biến đổi pha giao thoa phủ toàn màn hình kết hợp vòng pha vector khóa tọa độ và thẻ kính tối giản; hoàn toàn mới."
+}

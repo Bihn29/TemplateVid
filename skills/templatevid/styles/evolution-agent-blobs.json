@@ -1,0 +1,52 @@
+{
+  "id": "evolution-agent-blobs",
+  "name": "Mô Phỏng Tiến Hóa Sinh Vật Giọt Nước 3D",
+  "group": "Khoa học và 3D",
+  "file": "evolution-agent-blobs.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#1b1c1e",
+    "surface": "#f6f3eb",
+    "text": "#f8fafc",
+    "accent": "#ffbd29",
+    "swatches": [
+      "#1b1c1e",
+      "#f6f3eb",
+      "#f4ec66",
+      "#4799bf",
+      "#ef705b",
+      "#ffbd29"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Các nhân vật giọt nước 3D tranh thức ăn trên đấu trường màu ngà mô phỏng lý thuyết trò chơi qua 50 thế hệ cùng biểu đồ dân số; khác ilneRYj7wfI."
+}

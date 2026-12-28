@@ -1,0 +1,59 @@
+{
+  "id": "but-chi-ke-chuyen",
+  "name": "Bút Chì Kể Chuyện",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-but-chi-ke-chuyen.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 112.57,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3026",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fac188",
+    "swatches": [
+      "#3b3026",
+      "#fffdf7",
+      "#fac188",
+      "#a3856a",
+      "#b4d9e9",
+      "#eeedea",
+      "#cabfac",
+      "#ebdfc9"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.73,
+      5.46,
+      13.06,
+      17.46,
+      21.72,
+      22.92,
+      24.12,
+      24.92
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -19.7,
+    "referenceQuietRatio": 0.163
+  },
+  "summary": "Dựng video theo mẫu Bút Chì Kể Chuyện của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Giải thích quy trình, công nghệ và hạ tầng đời sống dễ hiểu như phim hoạt hình: nước sạch về nhà ra sao, đường hầm đào thế nào, món ăn được làm ra sao."
+}

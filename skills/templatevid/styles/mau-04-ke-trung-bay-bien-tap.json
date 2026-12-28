@@ -1,0 +1,52 @@
+{
+  "id": "mau-04-ke-trung-bay-bien-tap",
+  "name": "Mẫu 04 · Kệ trưng bày biên tập",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-04-ke-trung-bay-bien-tap.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 34.27,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3633",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fac9a2",
+    "swatches": [
+      "#3b3633",
+      "#fffdf7",
+      "#fac9a2",
+      "#f0ece4",
+      "#bca38b",
+      "#f0ece2",
+      "#f9f7f3",
+      "#f3ece4"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      23.64
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -15.6,
+    "referenceQuietRatio": 0.006
+  },
+  "summary": "Dựng video theo mẫu Mẫu 04 · Kệ trưng bày biên tập của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giới thiệu sản phẩm theo phong cách tinh tế, phù hợp thời trang, đồ gia dụng, mỹ phẩm và các món hàng cần trình bày như catalog."
+}

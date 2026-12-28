@@ -1,0 +1,55 @@
+{
+  "id": "eastory-frontline-map",
+  "name": "Bản Đồ Chiến Tuyến Di Chuyển Theo Ngày",
+  "group": "Tài chính và bản đồ",
+  "file": "eastory-frontline-map.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#736e5b",
+    "surface": "#b56548",
+    "text": "#f8fafc",
+    "accent": "#742f28",
+    "swatches": [
+      "#736e5b",
+      "#b56548",
+      "#e9eded",
+      "#557093",
+      "#d3675e",
+      "#e8b598",
+      "#742f28",
+      "#f3df69"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.6,
+      9.4,
+      14.0,
+      19.6
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Bản đồ chiến trường in màu ô-liu/nâu nung có đường chiến tuyến biến dạng từng ngày, mũi tên cong và quân hiệu nổi khối; chi tiết hơn NTcgg_5owFk."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "magnates-corkboard",
+  "name": "Bảng Ghim Điều Tra Chỉ Đỏ 3D",
+  "group": "Phim tài liệu",
+  "file": "magnates-corkboard.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#171213",
+    "surface": "#855736",
+    "text": "#f8fafc",
+    "accent": "#f32238",
+    "swatches": [
+      "#171213",
+      "#855736",
+      "#e7ac51",
+      "#f32238",
+      "#fff4dc"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      6.0,
+      12.0,
+      18.0
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Không gian 3D bảng bần và bàn gỗ sồi dưới ánh đèn tungsten di chuyển, đinh ghim đồng, sợi chỉ đỏ nối tài liệu và nét bút chì khoanh tròn; hoàn toàn mới."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "kinetic-data-poster",
+  "name": "Poster Dữ Liệu Chuyển Động",
+  "group": "AI và công nghệ",
+  "file": "kinetic-data-poster.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#211e36",
+    "surface": "#ffcf49",
+    "text": "#f8fafc",
+    "accent": "#ea2643",
+    "swatches": [
+      "#211e36",
+      "#ffcf49",
+      "#f9f7ef",
+      "#ea2643",
+      "#829bcd",
+      "#100f19"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bố cục áp phích nền tím đậm với tiêu đề cô đặc, mô hình nhà máy/địa cầu 3D và chuyển cảnh qua đồ thị cột, đĩa tỷ lệ diện tích, mặt đồng hồ; hoàn toàn mới."
+}

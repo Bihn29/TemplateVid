@@ -1,0 +1,50 @@
+{
+  "id": "quiz-countdown-hook",
+  "name": "Câu Đố Đếm Ngược 5 Giây Gấp Giấy 3D",
+  "group": "Video ngắn",
+  "file": "quiz-countdown-hook.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#fbf9f5",
+    "surface": "#eae5dc",
+    "text": "#171e32",
+    "accent": "#d97706",
+    "swatches": [
+      "#fbf9f5",
+      "#eae5dc",
+      "#2563eb",
+      "#d97706",
+      "#14161c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Mô hình giấy gấp 3D đối xứng cùng máy đếm nhịp đồng thau và bình gốm chứa đáp án; chưa có mẫu đố vui tương tác nào tương tự."
+}

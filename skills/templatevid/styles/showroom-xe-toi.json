@@ -1,0 +1,54 @@
+{
+  "id": "showroom-xe-toi",
+  "name": "Showroom xe tối",
+  "group": "Xe cộ",
+  "file": "vidai-showroom-xe-toi.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 69.29,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#22323b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#72cafa",
+    "swatches": [
+      "#22323b",
+      "#fffdf7",
+      "#72cafa",
+      "#121820",
+      "#06080d",
+      "#172632",
+      "#0a0c12",
+      "#150c0f"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      1.3,
+      4.33,
+      23.38
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -22.1,
+    "referenceQuietRatio": 0.111
+  },
+  "summary": "Dựng video theo mẫu Showroom xe tối của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin ra mắt xe, đánh giá nhanh, thông số, triệu hồi và so sánh mẫu xe."
+}

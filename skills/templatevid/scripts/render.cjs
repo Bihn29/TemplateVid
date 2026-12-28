@@ -31,14 +31,17 @@ function compose(t){
   if(result.length>3)throw Error('Rút ngắn chữ ở cảnh '+(i+1))
   return result
  }
+ let titleBottom=0
  if(s.title){
   const sz=42*u,txt=lines(s.title,sz,700,w*.86)
+  titleBottom=h*.125+(txt.length-1)*sz*1.18+sz*.65
   g.fillStyle=job.titleColor||'#171e32'
   txt.forEach((line,k)=>g.fillText(line,w/2,h*.125+k*sz*1.18))
  }
  if(s.caption){
   const sz=27*u,txt=lines(s.caption,sz,600,Math.min(w*.82,900*u))
   const tw=Math.max(...txt.map(x=>g.measureText(x).width))+42*u,th=(txt.length*36+26)*u,y=h*.905-th
+  if(tw>w || y<titleBottom+8*u)throw Error('Tiêu đề và phụ đề thiếu chỗ ở cảnh '+(i+1))
   g.fillStyle='rgba(12,20,40,0.87)';g.beginPath();g.roundRect((w-tw)/2,y,tw,th,14*u);g.fill()
   g.fillStyle='white'
   txt.forEach((line,k)=>g.fillText(line,w/2,y+u*(31+36*k)))
@@ -69,15 +72,21 @@ async function run(){
  await page.goto(origin+'/?capture=1&aspect='+j.aspect+'&hud=0')
  if(error)throw error
  await page.waitForFunction(()=>typeof window.render==='function'&&document.querySelector('#film,#explainer-canvas'))
- const frame=async t=>{
+ const {inspectLayout}=require('./layout.cjs')
+ const frame=async (t,audit=false)=>{
+
     await page.evaluate(async t=>{await window.render(t);await document.fonts.ready},t)
     if(error)throw error
+    if(audit){
+       const issues=await page.evaluate(inspectLayout)
+       if(issues.length)throw Error('Kiểm tra chữ tại '+t.toFixed(2)+'s: '+JSON.stringify(issues.slice(0,3)))
+    }
     return Buffer.from(await page.evaluate(compose,t),'base64')
  }
  const output=file=>path.join(j.out,file)
  for(let i=0;i<j.scenes.length;i++){
     const t=(j.scenes[i].start+(j.scenes[i+1]?.start??j.seconds))/2
-    fs.writeFileSync(output('scene-'+(i+1)+'.jpg'),await frame(t))
+    fs.writeFileSync(output('scene-'+(i+1)+'.jpg'),await frame(t,true))
  }
  if(mode==='review')return
  const args=['-nostdin','-n','-v','error','-f','image2pipe','-framerate',String(j.fps),'-vcodec','mjpeg','-i','pipe:0']

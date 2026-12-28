@@ -1,0 +1,56 @@
+{
+  "id": "chemistry-lab",
+  "name": "Chemistry Lab",
+  "group": "Giáo dục",
+  "file": "vidai-chemistry-lab.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 69.11,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#363a3b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#a2f0fa",
+    "swatches": [
+      "#363a3b",
+      "#fffdf7",
+      "#a2f0fa",
+      "#f6f5f2",
+      "#f2f5f0",
+      "#eaf2ed",
+      "#c9d8d6",
+      "#f9f9f6"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -19.1,
+    "referenceQuietRatio": 0.22
+  },
+  "summary": "Dựng video theo mẫu Chemistry Lab của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video bài giảng hóa học, giải thích phản ứng, thí nghiệm, cấu tạo chất và mối liên hệ giữa hiện tượng quan sát được với các hạt và phương trình."
+}

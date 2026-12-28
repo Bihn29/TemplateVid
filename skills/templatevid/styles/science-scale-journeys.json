@@ -1,0 +1,54 @@
+{
+  "id": "science-scale-journeys",
+  "name": "Hành Trình Tỷ Lệ Từ Máy Bay Đến Vũ Trụ 3D",
+  "group": "Khoa học và 3D",
+  "file": "science-scale-journeys.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#cfd4c4",
+    "surface": "#525e69",
+    "text": "#171e32",
+    "accent": "#b1110c",
+    "swatches": [
+      "#cfd4c4",
+      "#525e69",
+      "#f9f6e8",
+      "#b1110c",
+      "#e87f36",
+      "#483c6c",
+      "#3d84b2",
+      "#112732"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Chuyển tỷ lệ liên tục qua vệt lóe sáng từ máy bay nghiên cứu trên biển mây ra vòng plasma Mặt Trời, đĩa thiên hà và vũ trụ khả kiến; hoàn toàn mới."
+}

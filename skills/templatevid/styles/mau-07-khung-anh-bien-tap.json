@@ -1,0 +1,54 @@
+{
+  "id": "mau-07-khung-anh-bien-tap",
+  "name": "Mẫu 07 · Khung ảnh biên tập",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-07-khung-anh-bien-tap.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 40.45,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#221e3b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#6f5afa",
+    "swatches": [
+      "#221e3b",
+      "#fffdf7",
+      "#6f5afa",
+      "#f4f2e8",
+      "#8c9298",
+      "#f4f2e6",
+      "#f2f2ea",
+      "#f6f2ed"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      14.83,
+      22.25,
+      27.07
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -16.1,
+    "referenceQuietRatio": 0.01
+  },
+  "summary": "Dựng video theo mẫu Mẫu 07 · Khung ảnh biên tập của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video bán hàng tối giản, cần ảnh sản phẩm làm tâm điểm cùng thông điệp, lợi ích và lời kêu gọi hành động dễ đọc."
+}

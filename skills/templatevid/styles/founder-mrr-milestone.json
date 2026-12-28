@@ -1,0 +1,51 @@
+{
+  "id": "founder-mrr-milestone",
+  "name": "Cột Mốc Doanh Thu Trên Sổ Sapphire 3D",
+  "group": "Sản phẩm",
+  "file": "founder-mrr-milestone.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#dceaf7",
+    "surface": "#1e4e8c",
+    "text": "#171e32",
+    "accent": "#1e4e8c",
+    "swatches": [
+      "#dceaf7",
+      "#1e4e8c",
+      "#ffffff",
+      "#d4af37",
+      "#0f172a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Kết hợp chồng xu 3D rơi theo nhịp, hộp thư hóa đơn bật khe, đường cong tăng trưởng và vòng cung giữ chân đồng tâm; hoàn toàn mới."
+}

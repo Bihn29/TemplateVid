@@ -1,0 +1,52 @@
+{
+  "id": "cinematic-light",
+  "name": "Cinematic Light",
+  "group": "Nhân sinh - Cuộc đời",
+  "file": "vidai-cinematic-light.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 53.07,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3935",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fadda2",
+    "swatches": [
+      "#3b3935",
+      "#fffdf7",
+      "#fadda2",
+      "#f9ecd0",
+      "#d8cbb3",
+      "#f7eccf",
+      "#f9eccd",
+      "#fbeed2"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      4.8
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "chime",
+      "soft-whoosh"
+    ],
+    "referenceRmsDbfs": -19.7,
+    "referenceQuietRatio": 0.002
+  },
+  "summary": "Dựng video theo mẫu Cinematic Light của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Nội dung về động lực con người, vấn đề nội tâm cuộc sống, triết lý để thành công, phù hợp bán sách."
+}

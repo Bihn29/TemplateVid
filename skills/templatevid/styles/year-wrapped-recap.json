@@ -1,0 +1,50 @@
+{
+  "id": "year-wrapped-recap",
+  "name": "Tổng Kết Năm Phong Cách Wrapped",
+  "group": "Video ngắn",
+  "file": "year-wrapped-recap.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#1e0038",
+    "surface": "#ff007f",
+    "text": "#f8fafc",
+    "accent": "#ccff00",
+    "swatches": [
+      "#1e0038",
+      "#ff007f",
+      "#ccff00",
+      "#00f5d4",
+      "#ff6d00"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Bố cục thẻ neo-brutalist viền đậm, vòm Memphis, đồng hồ số cuộn odometer và thẻ tarot 3D lấp lánh; chưa có trong danh sách mẫu."
+}

@@ -1,0 +1,55 @@
+{
+  "id": "realdata-3d-columns",
+  "name": "So Sánh Chiều Cao Tượng Đài & Tháp Kính 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "realdata-3d-columns.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ddf9fa",
+    "surface": "#899fb2",
+    "text": "#171e32",
+    "accent": "#f9d525",
+    "swatches": [
+      "#ddf9fa",
+      "#899fb2",
+      "#384f77",
+      "#10151d",
+      "#ffffff",
+      "#f9d525",
+      "#dd8d32",
+      "#68a997"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      3.6,
+      9.2,
+      15.2,
+      20.4
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Camera phối cảnh 3D chạy dọc hàng tượng đài ven sông có xe cộ qua lại rồi bay lên tầng mây lướt qua các tháp kính cắm cờ; hoàn toàn mới."
+}

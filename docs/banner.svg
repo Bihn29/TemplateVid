@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="TemplateVid • 239 video styles">
+<defs>
+ <linearGradient id="bg" x2="1" y2=".25"><stop stop-color="#101329"/><stop offset="1" stop-color="#302965"/></linearGradient>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b1aaff" opacity=".24"/></pattern>
+ <clipPath id="crop"><rect width="1200" height="300" rx="22"/></clipPath>
+</defs>
+<g clip-path="url(#crop)">
+ <rect width="1200" height="300" fill="url(#bg)"/><rect width="1200" height="300" fill="url(#dots)"/>
+ <g transform="translate(76 50)" font-family="Arial,sans-serif">
+  <path fill="#94efd4" d="M0 0h8v18H0zm13 0h8v18h-8zm13 0 16 9-16 9z"/>
+  <text x="58" y="15" fill="#94efd4" letter-spacing="4" font-size="16" font-weight="700">VIDEO SKILL</text>
+  <text y="122" x="-5" font-size="100" font-weight="700" letter-spacing="-5" fill="white">Template<tspan fill="#aca0ff">Vid</tspan></text>
+  <text y="185" font-size="23" fill="#d6d8f6">239 styles  /  Canvas + Three.js  /  MP4</text>
+ </g>
+ <g transform="translate(906 152)">
+  <g transform="rotate(-22) translate(-190 -120)"><rect width="168" height="232" rx="16" fill="#9481ff"/><circle cx="62" cy="74" r="38" fill="#e1dcff"/><path fill="#5840b9" d="M0 170 73 105l95 65v46q0 16-16 16H16q-16 0-16-16z"/></g>
+  <g transform="rotate(22) translate(22 -120)"><rect width="168" height="232" rx="16" fill="#a0f4d7"/><path d="M10 202Q25 30 168 35M26 222Q35 61 168 60M55 227Q60 90 168 86" stroke="#32776c" stroke-width="12" fill="none"/></g>
+  <rect x="-95" y="-128" width="190" height="256" rx="18" fill="#ffb07d"/>
+  <circle r="61" fill="#16152d"/><path d="M-16-29 32 0-16 29z" fill="white"/>
+  <path d="M-69 101H69" stroke="#352439" stroke-width="4"/><circle cx="22" cy="101" r="7" fill="white"/>
+ </g>
+</g></svg>

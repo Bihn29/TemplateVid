@@ -1,0 +1,57 @@
+{
+  "id": "nguoi-que",
+  "name": "Người Que",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-nguoi-que.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 76.69,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#e2bd68",
+    "surface": "#adc5d7",
+    "text": "#171e32",
+    "accent": "#e4b878",
+    "swatches": [
+      "#e2bd68",
+      "#adc5d7",
+      "#695249",
+      "#b69c73",
+      "#e4b878",
+      "#f7ebd1"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      7.63,
+      12.91,
+      14.28,
+      15.84,
+      20.34,
+      23.08,
+      24.06,
+      26.01
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -19.7,
+    "referenceQuietRatio": 0.201
+  },
+  "summary": "Dựng video theo mẫu Người Que của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giải thích 'vì sao…', 'điều gì xảy ra nếu…', lịch sử, khoa học, tâm lý và chuyện đời thường hài hước."
+}

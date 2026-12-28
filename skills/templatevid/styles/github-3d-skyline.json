@@ -1,0 +1,51 @@
+{
+  "id": "github-3d-skyline",
+  "name": "Đô Thị Tháp Commit 3D",
+  "group": "Sản phẩm",
+  "file": "github-3d-skyline.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#060d14",
+    "surface": "#10b981",
+    "text": "#f8fafc",
+    "accent": "#facc15",
+    "swatches": [
+      "#060d14",
+      "#10b981",
+      "#34d399",
+      "#facc15",
+      "#e2e8f0"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bố cục lưới cột 3D isometric 16×7 mọc dần theo thời gian với chuyển động camera bay lướt tầm thấp qua các tòa tháp; hoàn toàn mới."
+}

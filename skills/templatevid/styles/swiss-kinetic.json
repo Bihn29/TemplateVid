@@ -1,0 +1,51 @@
+{
+  "id": "swiss-kinetic",
+  "name": "Poster Lưới Chữ Thụy Sĩ Chuyển Động",
+  "group": "Thương hiệu",
+  "file": "swiss-kinetic.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#f4f1ea",
+    "surface": "#0d0d0d",
+    "text": "#171e32",
+    "accent": "#ff3b00",
+    "swatches": [
+      "#f4f1ea",
+      "#0d0d0d",
+      "#ff3b00",
+      "#2563eb",
+      "#78716c",
+      "#070a12"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Giấy mỹ thuật #F4F1EA chia lưới cột đường kẻ đen 3px, mảng khối cam quốc tế/xanh cobalt và các dải chữ sans trượt ngược chiều nhau; hoàn toàn mới."
+}

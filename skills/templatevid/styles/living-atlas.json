@@ -1,0 +1,60 @@
+{
+  "id": "living-atlas",
+  "name": "Living Atlas",
+  "group": "Địa Lý - Chính Trị",
+  "file": "vidai-living-atlas.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 77.43,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#2c3b32",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#060f13",
+    "swatches": [
+      "#2c3b32",
+      "#fffdf7",
+      "#a2fac8",
+      "#1f3026",
+      "#303f33",
+      "#060f13",
+      "#0f1e19",
+      "#172319"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      1.36,
+      2.52,
+      10.85,
+      12.01,
+      24.99,
+      25.77,
+      26.73,
+      27.51
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -21.7,
+    "referenceQuietRatio": 0.198
+  },
+  "summary": "Dựng video theo mẫu Living Atlas của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video chiến dịch lịch sử, địa chính trị, địa lý, hành trình và sự kiện cần bám theo địa hình thật, từ toàn cầu tới từng thành phố."
+}

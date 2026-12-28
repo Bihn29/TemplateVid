@@ -1,0 +1,55 @@
+{
+  "id": "schooloflife-vintage-collage",
+  "name": "Cắt Dán Giấy Cổ Điển Tâm Lý Triết Học",
+  "group": "Khóa học và sách",
+  "file": "schooloflife-vintage-collage.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ce9e54",
+    "surface": "#f8d5b5",
+    "text": "#171e32",
+    "accent": "#f74f0e",
+    "swatches": [
+      "#ce9e54",
+      "#f8d5b5",
+      "#8c4845",
+      "#8a6f42",
+      "#60493b",
+      "#c8acdd",
+      "#f74f0e",
+      "#13e3cb"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.6,
+      9.4,
+      13.8,
+      18.6
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ]
+  },
+  "summary": "Bảng màu vàng mù tạt cổ điển với rối giấy cắt đặt trên ghế sofa, khung cảnh mở hộp, đĩa than nhảy kim và cú cắt khớp hình học; khác collage ảnh tư liệu tcLxITk5w1U."
+}

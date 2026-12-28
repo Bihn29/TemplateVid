@@ -1,0 +1,59 @@
+{
+  "id": "human-healing-editorial",
+  "name": "Human Healing Editorial",
+  "group": "An Nhiên - Thanh Tịnh",
+  "file": "vidai-human-healing-editorial.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 82.25,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b332e",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fac6a2",
+    "swatches": [
+      "#3b332e",
+      "#fffdf7",
+      "#fac6a2",
+      "#0e120f",
+      "#4b443d",
+      "#302a27",
+      "#1f201c",
+      "#70685c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.18,
+      3.47,
+      7.66,
+      14.59,
+      18.05,
+      21.7,
+      26.08,
+      29.91
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "chime",
+      "soft-whoosh"
+    ],
+    "referenceRmsDbfs": -19.5,
+    "referenceQuietRatio": 0.096
+  },
+  "summary": "Dựng video theo mẫu Human Healing Editorial của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tản văn chữa lành, chiêm nghiệm phật pháp, lời nhắn sống an nhiên và nội dung thư giãn cần nhịp kể chậm, tinh tế như một trang sách."
+}

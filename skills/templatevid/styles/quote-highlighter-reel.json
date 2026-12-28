@@ -1,0 +1,51 @@
+{
+  "id": "quote-highlighter-reel",
+  "name": "Gạch Chân Trích Dẫn Trên Sách Vải 3D",
+  "group": "Video ngắn",
+  "file": "quote-highlighter-reel.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 20,
+  "referenceDuration": 20.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#372e2b",
+    "surface": "#d79a35",
+    "text": "#f8fafc",
+    "accent": "#d79a35",
+    "swatches": [
+      "#372e2b",
+      "#d79a35",
+      "#438e73",
+      "#faebcb",
+      "#382b22"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Cuốn sách bìa vải mở phẳng 3D có ngòi bút vát lướt gạch highlight hai màu trên chữ serif và chân dung khắc nét; khác các mẫu review sách rối bóng (iVlaDRYSXp8)."
+}

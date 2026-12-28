@@ -1,0 +1,52 @@
+{
+  "id": "local-vs-cloud-stack",
+  "name": "So Sánh Kiến Trúc Đám Mây & GPU Nội Bộ 3D",
+  "group": "AI và công nghệ",
+  "file": "local-vs-cloud-stack.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 20,
+  "referenceDuration": 20.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f2efe9",
+    "surface": "#ddd7cc",
+    "text": "#171e32",
+    "accent": "#059669",
+    "swatches": [
+      "#f2efe9",
+      "#ddd7cc",
+      "#18181b",
+      "#059669",
+      "#dc2626"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Cùng một luồng gói tin chạy trên bus chung từ hàng đợi đám mây sang vỏ nhôm GPU 3D và in biên lai token; khác hoàn toàn nhóm so-sanh 2D."
+}

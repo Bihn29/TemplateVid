@@ -1,0 +1,60 @@
+{
+  "id": "giay-bat-lat-keo",
+  "name": "Giấy Bật Lật Kèo",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-giay-bat-lat-keo.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 39.19,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#3b2420",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#933c2a",
+    "swatches": [
+      "#3b2420",
+      "#fffdf7",
+      "#fa7c63",
+      "#4b3324",
+      "#bd9f6b",
+      "#a88559",
+      "#a35f39",
+      "#933c2a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.44,
+      5.74,
+      7.66,
+      9.57,
+      11.87,
+      13.78,
+      16.84,
+      22.97
+    ],
+    "sceneCount": 6,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "whoosh"
+    ],
+    "referenceRmsDbfs": -20.1,
+    "referenceQuietRatio": 0.09
+  },
+  "summary": "Dựng video theo mẫu Giấy Bật Lật Kèo của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Chuyện lịch sử lạ có thật, sự thật ít người biết, chuyện kinh doanh, tâm lý và câu chuyện có cái kết bất ngờ."
+}

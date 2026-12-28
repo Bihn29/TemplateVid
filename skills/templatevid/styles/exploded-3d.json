@@ -1,0 +1,54 @@
+{
+  "id": "exploded-3d",
+  "name": "Phẫu Thuật Nút Tính Toán Tản Nhiệt Lỏng 3D",
+  "group": "Khoa học và 3D",
+  "file": "exploded-3d.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#101c29",
+    "surface": "#c7d4de",
+    "text": "#f8fafc",
+    "accent": "#42d7ff",
+    "swatches": [
+      "#101c29",
+      "#c7d4de",
+      "#e58649",
+      "#42d7ff",
+      "#63f5bd",
+      "#ffc266",
+      "#ff9957",
+      "#9bd6fe"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Mô hình phần cứng 3D PBR tách lớp cụm quạt, khối đồng dẫn chất lỏng shader dòng chảy và chồng chip silicon HBM; hoàn toàn mới."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "cosmos-ambient-odyssey",
+  "name": "Du Hành Thiên Hà Xoắn Ốc & Mạng Vũ Trụ 3D",
+  "group": "Khoa học và 3D",
+  "file": "cosmos-ambient-odyssey.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#02040c",
+    "surface": "#235796",
+    "text": "#f8fafc",
+    "accent": "#235796",
+    "swatches": [
+      "#02040c",
+      "#235796",
+      "#91dfff",
+      "#856acd",
+      "#fe948e",
+      "#fff6e9"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.5,
+      13.0,
+      20.0
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Camera 3D trôi qua trường hạt sao lấp lánh, nhánh xoắn ốc thiên hà, sợi tơ vũ trụ quanh khoảng trống và thước đo đường kính vũ trụ; hoàn toàn mới."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "whiteboard-hand",
+  "name": "Whiteboard Hand",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-whiteboard-hand.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 68.01,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#f6eede",
+    "surface": "#d4caba",
+    "text": "#171e32",
+    "accent": "#faeed9",
+    "swatches": [
+      "#f6eede",
+      "#d4caba",
+      "#f8f1e3",
+      "#f4eee0",
+      "#faeed9",
+      "#f9eede"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ],
+    "referenceRmsDbfs": -17.3,
+    "referenceQuietRatio": 0.259
+  },
+  "summary": "Dựng video theo mẫu Whiteboard Hand của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video giải thích kiến thức, kể chuyện, trình bày quy trình và bài học cần cảm giác được vẽ trực tiếp trên bảng trắng."
+}

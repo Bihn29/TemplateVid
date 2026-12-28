@@ -1,0 +1,55 @@
+{
+  "id": "cgpgrey-stick-logic",
+  "name": "Người Que Đầu Xám Giải Thích Logic & Bầu Cử",
+  "group": "Khóa học và sách",
+  "file": "cgpgrey-stick-logic.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#050505",
+    "surface": "#d4d4d4",
+    "text": "#f8fafc",
+    "accent": "#087458",
+    "swatches": [
+      "#050505",
+      "#d4d4d4",
+      "#b4b4b4",
+      "#393f49",
+      "#487ea4",
+      "#6c8f59",
+      "#183998",
+      "#c21223"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.5,
+      9.0,
+      14.0,
+      19.0
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "chime"
+    ]
+  },
+  "summary": "Nhân vật người que đầu bầu dục xám #D4D4D4 viền đen dày đeo dải ký hiệu di chuyển qua boong tàu và bãi cỏ kiểm phiếu với các cú cắt nhanh; khác người que đầu trắng 1iwKgzr_9Jc."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "astrum-space-odyssey",
+  "name": "Phiêu Lưu Hành Tinh Không Gian Sâu 3D",
+  "group": "Khoa học và 3D",
+  "file": "astrum-space-odyssey.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#04060a",
+    "surface": "#141c35",
+    "text": "#f8fafc",
+    "accent": "#141c35",
+    "swatches": [
+      "#04060a",
+      "#141c35",
+      "#404a57",
+      "#828377",
+      "#d5eefd",
+      "#563a3c",
+      "#f5fcfd"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      19.5
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Cảnh quan hành tinh GLSL với bóng mặt trăng lướt trên Sao Mộc, vành đai Sao Thổ, tàu Voyager 1 phát sóng vô tuyến trong không gian sâu; hoàn toàn mới."
+}

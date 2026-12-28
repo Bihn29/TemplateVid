@@ -1,0 +1,50 @@
+{
+  "id": "receipt-expose-scroll",
+  "name": "Cuộn Hóa Đơn Tính Tiền Khoanh Đỏ",
+  "group": "Video ngắn",
+  "file": "receipt-expose-scroll.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#211d22",
+    "surface": "#ff5c68",
+    "text": "#f8fafc",
+    "accent": "#ff5c68",
+    "swatches": [
+      "#211d22",
+      "#ff5c68",
+      "#eabb84",
+      "#fff0ce",
+      "#75696c"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Cuộn giấy nhiệt chạy qua máy cộng theo góc phối cảnh kèm nét bút đỏ khoanh từng khoản phí và thước cộng dồn; chưa có trong danh sách mẫu."
+}

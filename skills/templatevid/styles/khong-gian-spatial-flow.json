@@ -1,0 +1,56 @@
+{
+  "id": "khong-gian-spatial-flow",
+  "name": "Không gian spatial flow",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-khong-gian-spatial-flow.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 96.79,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#252a3b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#040613",
+    "swatches": [
+      "#252a3b",
+      "#fffdf7",
+      "#819efa",
+      "#060615",
+      "#0f1323",
+      "#0a0d1b",
+      "#090817",
+      "#040613"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -19.5,
+    "referenceQuietRatio": 0.068
+  },
+  "summary": "Dựng video theo mẫu Không gian spatial flow của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video social sáng tạo đa phong cách, cần cảm giác sống động, đường đi mượt mà, 3d không gian, có nhịp chuyển cảnh và âm thanh hỗ trợ."
+}

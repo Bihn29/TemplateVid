@@ -1,0 +1,53 @@
+{
+  "id": "heritage-architecture-walk",
+  "name": "Dạo Bước Quần Thể Kiến Trúc La Mã 3D",
+  "group": "Khoa học và 3D",
+  "file": "heritage-architecture-walk.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#f0e3cb",
+    "surface": "#cbb494",
+    "text": "#171e32",
+    "accent": "#aa5032",
+    "swatches": [
+      "#f0e3cb",
+      "#cbb494",
+      "#aa5032",
+      "#762f2b",
+      "#c99c51",
+      "#394638",
+      "#342924"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Camera bay từ mái ngói xuống hàng cột đá cẩm thạch, xuyên qua vòm trần và dựng từng vì kèo mái gỗ theo nhịp 3D; khác các mẫu ảnh BĐS."
+}

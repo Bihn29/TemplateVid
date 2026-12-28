@@ -1,0 +1,21 @@
+{
+  "name": "templatevid",
+  "displayName": "TemplateVid",
+  "logo": "docs/logo.svg",
+  "version": "0.2.0",
+  "description": "Vietnamese video creation skill with 239 style guides, storyboard review and local MP4 rendering.",
+  "suggestedPrompts": [
+    "Kể chuyện chiếc lá đi tìm mùa xuân trong 30 giây theo mẫu Sân Khấu Giấy --review",
+    "Tìm mẫu video 3D phù hợp để giới thiệu sản phẩm công nghệ mới",
+    "Dựng video ngắn 9:16 giải thích cách hoạt động của trí tuệ nhân tạo --review"
+  ],
+  "author": {
+    "name": "Bihn29",
+    "url": "https://github.com/Bihn29"
+  },
+  "homepage": "https://bihn29.github.io/TemplateVid/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bihn29/TemplateVid.git"
+  }
+}

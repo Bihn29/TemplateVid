@@ -1,0 +1,54 @@
+{
+  "id": "globaldata-3d-scale",
+  "name": "Sân Khấu Đen Phản Chiếu So Sánh Thiên Thể 3D",
+  "group": "Khoa học và 3D",
+  "file": "globaldata-3d-scale.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#000000",
+    "surface": "#545454",
+    "text": "#f8fafc",
+    "accent": "#c3b09c",
+    "swatches": [
+      "#000000",
+      "#545454",
+      "#343434",
+      "#c0b9b3",
+      "#babdc4",
+      "#c3b09c",
+      "#f4f4f4",
+      "#dadada"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Phòng tối nền đen #000000 sàn xám phản chiếu phẳng, camera chạy ngang hàng mặt trăng và hành tinh 3D xếp tăng dần kích thước kèm số đường kính lơ lửng; hoàn toàn mới."
+}

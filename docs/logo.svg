@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="TemplateVid">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#151519"/>
+  <rect x="5" y="5" width="54" height="54" rx="11" stroke="#2D2D36" stroke-width="1.5"/>
+  <!-- Corner cinema registration ticks -->
+  <path d="M13 18V13H18M46 13H51V18M51 46V51H46M18 51H13V46" stroke="#E8E2D5" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Layered paper/storyboard plates -->
+  <rect x="16" y="19" width="24" height="26" rx="3.5" fill="#23232C" stroke="#E8E2D5" stroke-opacity="0.22" stroke-width="1.2"/>
+  <rect x="20" y="16" width="28" height="32" rx="4" fill="#F6F2E9"/>
+  <!-- Editorial vermilion motion prism -->
+  <path d="M29 24.2L42.5 32L29 39.8V24.2Z" fill="#D9381E"/>
+  <!-- Subtle gold accent bar representing template frame index -->
+  <rect x="24" y="23" width="2.4" height="18" rx="1.2" fill="#D4962A"/>
+  <!-- Top aperture dot -->
+  <circle cx="44" cy="20" r="1.8" fill="#151519"/>
+</svg>

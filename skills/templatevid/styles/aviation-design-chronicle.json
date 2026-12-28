@@ -1,0 +1,51 @@
+{
+  "id": "aviation-design-chronicle",
+  "name": "Mặt Cắt Máy Bay Vùng Cực 3D",
+  "group": "Phim tài liệu",
+  "file": "aviation-design-chronicle.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#141426",
+    "surface": "#144555",
+    "text": "#f8fafc",
+    "accent": "#cd502b",
+    "swatches": [
+      "#141426",
+      "#144555",
+      "#77cec7",
+      "#f6fbf3",
+      "#ffc662",
+      "#cd502b"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Máy bay 3D lột vỏ lộ sườn khoang giữa bầu trời vùng cực, đối chiếu bản vẽ sải cánh trực giao và biểu đồ đường bay Bắc Cực; hoàn toàn mới."
+}

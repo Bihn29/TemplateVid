@@ -1,0 +1,59 @@
+{
+  "id": "modern-news-canvas",
+  "name": "Modern News Canvas",
+  "group": "Thời sự",
+  "file": "vidai-modern-news-canvas.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 69.09,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3837",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fabaa2",
+    "swatches": [
+      "#3b3837",
+      "#fffdf7",
+      "#fabaa2",
+      "#f6f3ed",
+      "#2f2a27",
+      "#837c72",
+      "#fbf9f8",
+      "#e7e2db"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.47,
+      7.82,
+      10.2,
+      12.16,
+      16.72,
+      21.06,
+      24.53,
+      29.74
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -17.6,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Modern News Canvas của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin chính sách, giao thông, an sinh, cảnh báo xã hội và các chủ đề cần sắc thái nghiêm trang."
+}

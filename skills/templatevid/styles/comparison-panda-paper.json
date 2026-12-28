@@ -1,0 +1,59 @@
+{
+  "id": "comparison-panda-paper",
+  "name": "Comparison Panda Paper",
+  "group": "So Sánh",
+  "file": "vidai-comparison-panda-paper.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 92.51,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3634",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fac3a2",
+    "swatches": [
+      "#3b3634",
+      "#fffdf7",
+      "#fac3a2",
+      "#fafafa",
+      "#f7f7f5",
+      "#f4f1f2",
+      "#f7f7f7",
+      "#b4a99a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.81,
+      1.95,
+      2.92,
+      4.05,
+      6.32,
+      7.95,
+      10.22
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -16.7,
+    "referenceQuietRatio": 0.25
+  },
+  "summary": "Dựng video theo mẫu Comparison Panda Paper của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video so sánh sản phẩm, thói quen, lựa chọn học tập hoặc nội dung giải thích cần tông thân thiện, mềm mại trên nền giấy với nhân vật gấu trúc."
+}

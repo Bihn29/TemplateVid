@@ -1,0 +1,55 @@
+{
+  "id": "oversimplified-history-stage",
+  "name": "Kịch Hài Nhân Vật Chibi & Bản Đồ Chiến Tranh",
+  "group": "Tài chính và bản đồ",
+  "file": "oversimplified-history-stage.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#faf0e7",
+    "surface": "#393536",
+    "text": "#171e32",
+    "accent": "#c31136",
+    "swatches": [
+      "#faf0e7",
+      "#393536",
+      "#538b34",
+      "#5daa2a",
+      "#646043",
+      "#3b51b7",
+      "#c31136",
+      "#bc682a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.5,
+      9.5,
+      14.0,
+      18.5
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Các màn diễn hài nhân vật chibi đầu tròn trong phòng/làng cắt chuyển sang bản đồ phẳng nhìn từ trên có mũi tên mặt trận cong và zoom biểu cảm; hoàn toàn mới."
+}

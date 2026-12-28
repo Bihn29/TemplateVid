@@ -1,0 +1,53 @@
+{
+  "id": "system-arch-iso",
+  "name": "Sơ Đồ Kiến Trúc Đám Mây Isometric",
+  "group": "AI và công nghệ",
+  "file": "system-arch-iso.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#ffffff",
+    "surface": "#050505",
+    "text": "#171e32",
+    "accent": "#dc362e",
+    "swatches": [
+      "#ffffff",
+      "#050505",
+      "#71e1be",
+      "#80cbff",
+      "#eed48b",
+      "#dc362e"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      9.0,
+      14.0,
+      19.0
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bảng trắng kỹ thuật dựng cụm máy chủ, Redis, PostgreSQL chiếu trực giao 3D với các gói tin chạy dọc đường dẫn; chưa có trong danh sách mẫu."
+}

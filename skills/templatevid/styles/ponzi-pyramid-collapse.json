@@ -1,0 +1,53 @@
+{
+  "id": "ponzi-pyramid-collapse",
+  "name": "Kim Tự Tháp Kính Đa Cấp Sụp Đổ 3D",
+  "group": "Phim tài liệu",
+  "file": "ponzi-pyramid-collapse.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#bc2026",
+    "surface": "#ffffff",
+    "text": "#f8fafc",
+    "accent": "#28a6d9",
+    "swatches": [
+      "#bc2026",
+      "#ffffff",
+      "#090909",
+      "#ed554c",
+      "#28a6d9",
+      "#aaca35",
+      "#ffd450",
+      "#d49b33"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Kim tự tháp kính 4 tầng viền vàng 3D có cọc tiền bay giữa nhân vật minh họa rồi nứt vỡ sụp đổ phần đáy; khác các mẫu tài chính 2D (zPK7aKkKjfk)."
+}

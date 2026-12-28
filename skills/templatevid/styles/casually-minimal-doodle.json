@@ -1,0 +1,53 @@
+{
+  "id": "casually-minimal-doodle",
+  "name": "Người Que Nguệch Ngoạc Mặt Lạnh",
+  "group": "Video ngắn",
+  "file": "casually-minimal-doodle.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#ffffff",
+    "surface": "#000000",
+    "text": "#171e32",
+    "accent": "#d5000c",
+    "swatches": [
+      "#ffffff",
+      "#000000",
+      "#79c9ff",
+      "#f40000",
+      "#f7ba61",
+      "#c5ecfd",
+      "#faff0c",
+      "#bb3ee0"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Giữ nét mực thô, gương mặt tỉnh và cú đổi tư thế để tạo tiếng cười. Biến thể tối giản lược cảnh nền, trong khi video Người Que có trời xanh, cỏ vàng và cận cảnh con vật."
+}

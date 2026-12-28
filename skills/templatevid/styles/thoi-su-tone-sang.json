@@ -1,0 +1,55 @@
+{
+  "id": "thoi-su-tone-sang",
+  "name": "Thời sự tone sáng",
+  "group": "Thời sự",
+  "file": "vidai-thoi-su-tone-sang.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 54.33,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3937",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#fad3a2",
+    "swatches": [
+      "#3b3937",
+      "#fffdf7",
+      "#fad3a2",
+      "#ede3d5",
+      "#f3ede1",
+      "#f1e8da",
+      "#988e83",
+      "#f8f3ec"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      5.52,
+      11.32,
+      17.39,
+      22.92
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -21.8,
+    "referenceQuietRatio": 0.107
+  },
+  "summary": "Dựng video theo mẫu Thời sự tone sáng của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin thời sự hằng ngày, chính sách mới, dân sinh và các biến động xã hội cần trình bày rõ."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "phong-cach-pixel",
+  "name": "Phong Cách Pixel",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-phong-cach-pixel.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 82.89,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#22283b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#051321",
+    "swatches": [
+      "#22283b",
+      "#fffdf7",
+      "#7092fa",
+      "#091321",
+      "#0a1422",
+      "#323d41",
+      "#0b1324",
+      "#091120"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ],
+    "referenceRmsDbfs": -19.1,
+    "referenceQuietRatio": 0.031
+  },
+  "summary": "Dựng video theo mẫu Phong Cách Pixel của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Series ngắn có tính giải trí, review tool, trend công nghệ và nội dung visual mạnh."
+}

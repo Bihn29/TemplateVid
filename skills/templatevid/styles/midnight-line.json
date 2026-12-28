@@ -1,0 +1,56 @@
+{
+  "id": "midnight-line",
+  "name": "Midnight Line",
+  "group": "Thời sự",
+  "file": "vidai-midnight-line.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 86.73,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3a3b2e",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#051119",
+    "swatches": [
+      "#3a3b2e",
+      "#fffdf7",
+      "#f3faa2",
+      "#051119",
+      "#3c4a40",
+      "#1a2c2f",
+      "#60716e",
+      "#9faca7"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.46,
+      6.4,
+      14.53,
+      19.54,
+      24.39
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -21.1,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Midnight Line của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin chính sách, kinh tế và sự kiện cần cách trình bày điềm tĩnh, rõ nguồn và dễ theo dõi trên điện thoại."
+}

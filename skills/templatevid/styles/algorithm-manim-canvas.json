@@ -1,0 +1,53 @@
+{
+  "id": "algorithm-manim-canvas",
+  "name": "Trực Quan Hóa Sóng Tìm Đường Thuật Toán",
+  "group": "AI và công nghệ",
+  "file": "algorithm-manim-canvas.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#100d25",
+    "surface": "#361080",
+    "text": "#f8fafc",
+    "accent": "#361080",
+    "swatches": [
+      "#100d25",
+      "#361080",
+      "#7b32e3",
+      "#d9c6ff",
+      "#a7c5ff",
+      "#fff568",
+      "#fffbff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bản đồ đường phố nền tím phát sóng lan truyền đồng mức (marching squares) cho Dijkstra/A* cùng công thức toán; khác mẫu dạy toán SVG O26n-kAx8F0."
+}

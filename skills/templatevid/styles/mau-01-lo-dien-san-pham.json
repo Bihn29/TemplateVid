@@ -1,0 +1,56 @@
+{
+  "id": "mau-01-lo-dien-san-pham",
+  "name": "Mẫu 01 · Lộ diện sản phẩm",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-01-lo-dien-san-pham.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 41.79,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3434",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#faa8a2",
+    "swatches": [
+      "#3b3434",
+      "#fffdf7",
+      "#faa8a2",
+      "#fdeff4",
+      "#f8e4e5",
+      "#d59fa6",
+      "#fdf2f6",
+      "#fcf1e7"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      6.46,
+      11.13,
+      13.28,
+      23.33
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "paper",
+      "pop",
+      "whoosh"
+    ],
+    "referenceRmsDbfs": -22.7,
+    "referenceQuietRatio": 0.007
+  },
+  "summary": "Dựng video theo mẫu Mẫu 01 · Lộ diện sản phẩm của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video ra mắt sản phẩm, quảng bá ưu đãi hoặc giới thiệu nhanh một món hàng bằng ảnh thật, thông tin đáng tin cậy và lời kêu gọi mua hàng."
+}

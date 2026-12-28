@@ -1,0 +1,56 @@
+{
+  "id": "crypto-signal-lab",
+  "name": "Crypto Signal Lab",
+  "group": "Tài chính",
+  "file": "vidai-crypto-signal-lab.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 81.69,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b2029",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#000202",
+    "swatches": [
+      "#3b2029",
+      "#fffdf7",
+      "#fa6696",
+      "#07090b",
+      "#070808",
+      "#000202",
+      "#030405",
+      "#000000"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ],
+    "referenceRmsDbfs": -18.9,
+    "referenceQuietRatio": 0.042
+  },
+  "summary": "Dựng video theo mẫu Crypto Signal Lab của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Video phân tích tín hiệu và cấu trúc thị trường Crypto qua dữ liệu phái sinh, thanh khoản, dòng tiền on-chain và tokenomics."
+}

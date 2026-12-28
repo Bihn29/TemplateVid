@@ -1,0 +1,59 @@
+{
+  "id": "phu-thuy-clawd",
+  "name": "Phù Thủy Clawd",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-phu-thuy-clawd.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 119.19,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#303b2a",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#b5866a",
+    "swatches": [
+      "#303b2a",
+      "#fffdf7",
+      "#c0fa9a",
+      "#b5866a",
+      "#c6dde6",
+      "#87675c",
+      "#868965",
+      "#a0d1e9"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      5.03,
+      6.42,
+      14.35,
+      15.35,
+      21.27,
+      22.9,
+      26.3,
+      28.19
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -19.8,
+    "referenceQuietRatio": 0.196
+  },
+  "summary": "Dựng video theo mẫu Phù Thủy Clawd của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Giải thích lịch sử, công trình, địa danh và cách mọi thứ được làm ra theo kiểu phim hoạt hình phép thuật: cây cầu, con đường, công trình nổi tiếng, sự kiện lịch sử."
+}

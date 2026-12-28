@@ -1,0 +1,52 @@
+{
+  "id": "tool-stack-blueprint",
+  "name": "Bản Vẽ Tách Lớp 4 Tấm Kính Axonometric",
+  "group": "AI và công nghệ",
+  "file": "tool-stack-blueprint.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 20,
+  "referenceDuration": 20.0,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#0b1832",
+    "surface": "#7de7ff",
+    "text": "#f8fafc",
+    "accent": "#c8ff7a",
+    "swatches": [
+      "#0b1832",
+      "#7de7ff",
+      "#c8ff7a",
+      "#eff7fc",
+      "#ac9fff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0
+    ],
+    "sceneCount": 5,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bố cục 4 tấm kính chiếu trục đo tách tầng trượt ngang từng lớp kết nối bằng tia sáng xuyên tầng; hoàn toàn mới."
+}

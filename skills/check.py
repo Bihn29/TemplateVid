@@ -14,6 +14,8 @@ with zipfile.ZipFile(io.BytesIO(data)) as z:
     for f in ['install.py','SKILL.md','templates.json','Cai-TemplateVid.cmd','scripts/run.py','scripts/render.cjs','scripts/examples/titan.html','scripts/core/LICENSE']:
         assert 'templatevid/'+f in z.namelist()
     for r in meta:
+        style=json.loads(z.read('templatevid/styles/'+r['id']+'.json'))
+        assert style['id']==r['id'] and style['file']==r['file']
         assert z.read('templatevid/references/'+r['file'])
         assert r['id'] in r['file']
     assert not any('node_modules/' in f for f in z.namelist())

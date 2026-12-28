@@ -1,0 +1,53 @@
+{
+  "id": "thoi-su-tone-toi",
+  "name": "Thời sự tone tối",
+  "group": "Thời sự",
+  "file": "vidai-thoi-su-tone-toi.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 53.07,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#3b3a2f",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#030913",
+    "swatches": [
+      "#3b3a2f",
+      "#fffdf7",
+      "#faf6a2",
+      "#111a21",
+      "#060c18",
+      "#1f272a",
+      "#030913",
+      "#040a14"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      13.28,
+      18.37
+    ],
+    "sceneCount": 3,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -23.1,
+    "referenceQuietRatio": 0.1
+  },
+  "summary": "Dựng video theo mẫu Thời sự tone tối của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin chính sách, giao thông, an sinh, cảnh báo xã hội và các chủ đề cần sắc thái nghiêm trang."
+}

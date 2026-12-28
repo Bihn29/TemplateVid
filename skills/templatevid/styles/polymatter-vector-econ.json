@@ -1,0 +1,54 @@
+{
+  "id": "polymatter-vector-econ",
+  "name": "Đồ Họa Kinh Tế Vector Pastel & Cắt Khớp Bánh Xe",
+  "group": "Tài chính và bản đồ",
+  "file": "polymatter-vector-econ.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#191f18",
+    "surface": "#f0f7ef",
+    "text": "#f8fafc",
+    "accent": "#13359d",
+    "swatches": [
+      "#191f18",
+      "#f0f7ef",
+      "#13359d",
+      "#f9f4e8",
+      "#d56242",
+      "#64aea5",
+      "#192d49",
+      "#64c66a"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Ảnh không gian cắt dán gói hàng trên mái siêu thị chuyển sang bản đồ địa hình chia đôi giá, lộ trình xe tải và cú cắt khớp bánh xe thành đồng xu; hoàn toàn mới."
+}

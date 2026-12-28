@@ -1,0 +1,59 @@
+{
+  "id": "plex-light-kien-truc",
+  "name": "Plex light kiến trúc",
+  "group": "Bất động sản",
+  "file": "vidai-plex-light-kien-truc.md",
+  "source": "vidai",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": 81.69,
+  "renderer": "canvas2d",
+  "palette": {
+    "background": "#37393b",
+    "surface": "#fffdf7",
+    "text": "#f8fafc",
+    "accent": "#a2c4fa",
+    "swatches": [
+      "#37393b",
+      "#fffdf7",
+      "#a2c4fa",
+      "#f6f8fe",
+      "#fbfcfd",
+      "#f9fbfe",
+      "#5f6367",
+      "#e6ecf8"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      3.31,
+      7.9,
+      10.83,
+      15.61,
+      18.36,
+      19.1,
+      22.03,
+      25.71
+    ],
+    "sceneCount": 6,
+    "transition": "smooth"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ],
+    "referenceRmsDbfs": -22.9,
+    "referenceQuietRatio": 0.001
+  },
+  "summary": "Dựng video theo mẫu Plex light kiến trúc của VidAI. Chọn khi người dùng gọi đúng mẫu hoặc yêu cầu phong cách này. Tin quy hoạch, nhà ở xã hội, dự án đô thị, hạ tầng và câu chuyện dân sinh. Nhà ở kiến trúc độc đáo, nội thất, thiết kế."
+}

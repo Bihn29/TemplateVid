@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thư viện phong cách video TemplateVid — khám phá, lọc, xem chi tiết và sao chép lệnh tạo video theo mẫu.">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>TemplateVid — Thư Viện Phong Cách Video</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#gallery-section" data-i18n="skipToGallery">Chuyển tới thư viện mẫu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="TemplateVid">
+        <img class="brand-logo" src="./logo.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">TemplateVid</span>
+          <span class="brand-sub" data-i18n="brandSub">Thư viện phong cách</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="./demo.html" data-i18n="navDemo">Bản demo</a>
+        <a class="nav-link nav-link-github" href="https://github.com/Bihn29/TemplateVid" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ giao diện">
+          <button type="button" class="lang-btn" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">Thư viện mẫu video AI</span>
+          </p>
+          <h1 id="hero-title" class="hero-title" data-i18n="heroTitle">Bạn muốn kể chuyện theo phong cách nào?</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Chọn mẫu, sao chép lệnh và thêm chủ đề của bạn khi gửi cho AI. Ảnh trên thẻ minh họa phong cách của từng nhóm.
+          </p>
+          <div class="hero-actions">
+            <div class="command-pill" aria-label="Cú pháp lệnh mẫu">
+              <span class="command-prefix" aria-hidden="true">$</span>
+              <code id="hero-command">templatevid --template &lt;id&gt; --review</code>
+            </div>
+            <a class="btn btn-secondary" href="./demo.html" data-i18n="heroDemoCta">Xem trang demo</a>
+            <a class="btn btn-ghost" href="https://github.com/Bihn29/TemplateVid" target="_blank" rel="noopener noreferrer" data-i18n="heroRepoCta">Kho mã nguồn</a>
+          </div>
+        </div>
+
+        <aside class="hero-metrics" aria-label="Thống kê thư viện">
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="statTotal">Tổng số mẫu</span>
+            <strong class="metric-value" id="stat-total">—</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="statGroups">Nhóm chủ đề</span>
+            <strong class="metric-value" id="stat-groups">—</strong>
+          </div>
+          <div class="metric-card metric-card-accent">
+            <span class="metric-label" data-i18n="statShowing">Đang hiển thị</span>
+            <strong class="metric-value" id="stat-showing">—</strong>
+          </div>
+          <p class="metric-note" data-i18n="heroReviewNote">
+            Cờ <code>--review</code> giúp tác nhân dừng ở bản duyệt để bạn xem và chỉnh trước khi xuất MP4.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="controls-section" aria-label="Bộ lọc và tìm kiếm">
+      <div class="container">
+        <div class="controls-bar">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M13.8 13.8L17.5 17.5M15.2 9.1a6.1 6.1 0 1 1-12.2 0 6.1 6.1 0 0 1 12.2 0Z"/>
+            </svg>
+            <label class="sr-only" for="search-input" data-i18n="searchLabel">Tìm kiếm mẫu theo tên, mã hoặc nhóm</label>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Tìm theo tên, mã mẫu, nhóm... (nhấn /)"
+            >
+            <button type="button" id="search-clear" class="search-clear" hidden aria-label="Xóa từ khóa">×</button>
+          </div>
+
+          <div class="select-wrap">
+            <label class="sr-only" for="group-select" data-i18n="groupSelectLabel">Chọn nhóm phong cách</label>
+            <select id="group-select" class="control-select"></select>
+          </div>
+
+          <div class="select-wrap">
+            <label class="sr-only" for="sort-select" data-i18n="sortSelectLabel">Sắp xếp danh sách</label>
+            <select id="sort-select" class="control-select">
+              <option value="catalog" data-i18n="sortCatalog">Thứ tự thư viện</option>
+              <option value="name" data-i18n="sortName">Tên mẫu (A–Z)</option>
+              <option value="group" data-i18n="sortGroup">Nhóm chủ đề (A–Z)</option>
+            </select>
+          </div>
+
+          <button type="button" id="reset-filters" class="btn btn-reset" hidden data-i18n="resetFilters">Đặt lại</button>
+        </div>
+
+        <div class="pills-strip-wrap">
+          <div id="group-pills" class="group-pills" role="group" aria-label="Lọc nhanh theo nhóm"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery-section" class="gallery-section" aria-labelledby="results-summary">
+      <div class="container">
+        <div class="results-bar">
+          <p id="results-summary" class="results-summary" aria-live="polite" data-i18n="loadingState">Đang tải danh mục mẫu…</p>
+          <p class="results-hint" data-i18n="specimenDisclaimer">Bìa đồ họa tĩnh theo từng nhóm phong cách — không phải khung hình video dựng sẵn.</p>
+        </div>
+
+        <div id="gallery-state" class="gallery-state" hidden></div>
+        <div id="gallery-grid" class="gallery-grid" aria-busy="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./logo.svg" alt="" width="26" height="26">
+        <span>TemplateVid</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span data-i18n="footerTagline">Thư viện phong cách video mở cho tác nhân AI</span>
+      </div>
+      <div class="footer-links">
+        <a href="./demo.html" data-i18n="navDemo">Bản demo</a>
+        <a href="./templates.json" target="_blank" rel="noopener noreferrer">templates.json</a>
+        <a href="https://github.com/Bihn29/TemplateVid" target="_blank" rel="noopener noreferrer">github.com/Bihn29/TemplateVid</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-id">
+    <div class="dialog-shell">
+      <div class="dialog-top">
+        <div id="dialog-artwork" class="dialog-artwork" aria-hidden="true"></div>
+        <button type="button" id="dialog-close" class="dialog-close" aria-label="Đóng chi tiết">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="dialog-head">
+        <div class="dialog-badges">
+          <span id="dialog-group" class="badge badge-group"></span>
+          <span id="dialog-index" class="badge badge-index"></span>
+        </div>
+        <h2 id="dialog-title" class="dialog-title"></h2>
+        <p id="dialog-id" class="dialog-id"></p>
+
+        <div class="dialog-command-box">
+          <code id="dialog-command" class="dialog-command"></code>
+          <button type="button" id="dialog-copy" class="btn btn-primary" data-i18n="copyPrompt">Sao chép lệnh</button>
+        </div>
+
+        <div class="dialog-links">
+          <a id="dialog-raw-link" class="inline-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openRawRef">Mở tệp đặc tả gốc</a>
+          <a class="inline-link" href="./demo.html" data-i18n="navDemo">Bản demo</a>
+          <a class="inline-link" href="https://github.com/Bihn29/TemplateVid" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="dialog-body">
+        <h3 class="dialog-section-label" data-i18n="referenceHeading">Đặc tả phong cách</h3>
+        <div id="dialog-doc" class="doc-content" tabindex="0"></div>
+      </div>
+
+      <div class="dialog-footer">
+        <div class="dialog-nav-group">
+          <button type="button" id="dialog-prev" class="btn btn-secondary" data-i18n="prevTemplate">← Mẫu trước</button>
+          <button type="button" id="dialog-next" class="btn btn-secondary" data-i18n="nextTemplate">Mẫu tiếp →</button>
+        </div>
+        <button type="button" id="dialog-close-footer" class="btn btn-ghost" data-i18n="closeLabel">Đóng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

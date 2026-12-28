@@ -1,0 +1,54 @@
+{
+  "id": "dopamine-brain-spike",
+  "name": "Khớp Thần Kinh Dopamine & Đường Cong Phản Ứng 3D",
+  "group": "Khoa học và 3D",
+  "file": "dopamine-brain-spike.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#000000",
+    "surface": "#081478",
+    "text": "#f8fafc",
+    "accent": "#081478",
+    "swatches": [
+      "#000000",
+      "#081478",
+      "#244bff",
+      "#fff576",
+      "#48c474",
+      "#ffa36d",
+      "#81e6ca",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Mặt cắt synapse 3D trong suốt mô phỏng túi phóng thích phân tử qua khe thần kinh kết hợp hai đường cong phản ứng đối chiếu; chưa có trong danh sách."
+}

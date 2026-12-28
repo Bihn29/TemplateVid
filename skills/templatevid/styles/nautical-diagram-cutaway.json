@@ -1,0 +1,53 @@
+{
+  "id": "nautical-diagram-cutaway",
+  "name": "Mặt Cắt Tàu Ba Thân & Lực Đẩy Ác-si-mét 3D",
+  "group": "Khoa học và 3D",
+  "file": "nautical-diagram-cutaway.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#04224a",
+    "surface": "#007ace",
+    "text": "#f8fafc",
+    "accent": "#007ace",
+    "swatches": [
+      "#04224a",
+      "#007ace",
+      "#67e5ff",
+      "#f6fbff",
+      "#ff9827",
+      "#ff303a",
+      "#b5ff32"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Trên nền lưới biển xanh đậm, tàu ba thân chiếu trực giao cắt mặt cắt ngang khoang máy nghiêng mạn so sánh vector lực nổi và trọng lực; hoàn toàn mới."
+}

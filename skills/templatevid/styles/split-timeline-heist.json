@@ -1,0 +1,52 @@
+{
+  "id": "split-timeline-heist",
+  "name": "Tái Hiện Vụ Vượt Ngục Hai Luồng Đồng Bộ 3D",
+  "group": "Phim tài liệu",
+  "file": "split-timeline-heist.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#c5b8a4",
+    "surface": "#f5ebd6",
+    "text": "#171e32",
+    "accent": "#f32809",
+    "swatches": [
+      "#c5b8a4",
+      "#f5ebd6",
+      "#17232b",
+      "#eab565",
+      "#ff560b",
+      "#f32809",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "pop"
+    ]
+  },
+  "summary": "Hai camera trực giao 3D chạy song song cùng đồng hồ đếm giây theo dõi nhân vật cam và xe cổ ngoài phố tới điểm giao nhau; chưa có trong danh sách."
+}

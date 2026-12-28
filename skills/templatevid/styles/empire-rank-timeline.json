@@ -1,0 +1,54 @@
+{
+  "id": "empire-rank-timeline",
+  "name": "Bản Đồ Kết Hợp Thanh Xếp Hạng Diện Tích Đế Quốc",
+  "group": "Tài chính và bản đồ",
+  "file": "empire-rank-timeline.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#393e41",
+    "surface": "#5cabcb",
+    "text": "#f8fafc",
+    "accent": "#f5b840",
+    "swatches": [
+      "#393e41",
+      "#5cabcb",
+      "#ebebeb",
+      "#ff8083",
+      "#f5b840",
+      "#389672",
+      "#9369ba",
+      "#e94c58"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Chia khung bản đồ trực giao song song bảng thanh ngang xếp hạng diện tích cực đại và thanh trượt mốc năm phía dưới; chưa có mẫu kết hợp này."
+}

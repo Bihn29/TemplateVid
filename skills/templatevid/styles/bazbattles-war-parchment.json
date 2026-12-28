@@ -1,0 +1,54 @@
+{
+  "id": "bazbattles-war-parchment",
+  "name": "Bản Đồ Giấy Da Đỏ Tía & Tượng Bán Thân Chiến Trận",
+  "group": "Tài chính và bản đồ",
+  "file": "bazbattles-war-parchment.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#681b20",
+    "surface": "#44151b",
+    "text": "#f8fafc",
+    "accent": "#44151b",
+    "swatches": [
+      "#681b20",
+      "#44151b",
+      "#485d5b",
+      "#181509",
+      "#375328",
+      "#c8b8a9",
+      "#fffcd7"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      4.6,
+      9.4,
+      14.2,
+      19.4
+    ],
+    "sceneCount": 5,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Bản đồ địa hình đỏ tía-xám chiếu thẳng đứng kết hợp tượng bán thân ngà voi trên khối năm cạnh, cờ hiệu mạ vàng và các khối quân giao chiến; hoàn toàn mới."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "geopolitics-chokepoint",
+  "name": "Địa Cầu Giấy Nổi & Eo Biển Hàng Hải 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "geopolitics-chokepoint.md",
+  "source": "explainer-video",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 24,
+  "referenceDuration": 24.0,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#0b2531",
+    "surface": "#dbc39a",
+    "text": "#f8fafc",
+    "accent": "#ff4a32",
+    "swatches": [
+      "#0b2531",
+      "#dbc39a",
+      "#f4ebd4",
+      "#ffda36",
+      "#71e9ed",
+      "#ff4a32"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      5.0,
+      11.5,
+      17.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "tick",
+      "whoosh",
+      "chime"
+    ]
+  },
+  "summary": "Địa cầu giấy màu đất son nổi khối 3D lặn xuống eo biển có 44 tàu dầu 3D, thước kẹp đo chiều rộng và mảnh giấy ghi chú; khác bản đồ vệ tinh duỗi phẳng của LcxaUR-DGjk."
+}

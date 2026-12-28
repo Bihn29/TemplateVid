@@ -1,0 +1,54 @@
+{
+  "id": "cellular-bio-3d",
+  "name": "Thế Giới Vi Mô Tế Bào & Động Cơ ATP Phát Sáng 3D",
+  "group": "Khoa học và 3D",
+  "file": "cellular-bio-3d.md",
+  "source": "explainer-video",
+  "aspect": "9:16",
+  "fps": 30,
+  "duration": 30,
+  "referenceDuration": null,
+  "renderer": "threejs",
+  "palette": {
+    "background": "#4f0a1e",
+    "surface": "#e7c1c3",
+    "text": "#f8fafc",
+    "accent": "#032b34",
+    "swatches": [
+      "#4f0a1e",
+      "#e7c1c3",
+      "#032b34",
+      "#176864",
+      "#95c9c2",
+      "#c8ecf4",
+      "#29424e",
+      "#628997"
+    ]
+  },
+  "typography": {
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif",
+    "titleWeight": 700,
+    "captionWeight": 600,
+    "maxLines": 2
+  },
+  "pacing": {
+    "beats": [
+      0.0,
+      7.5,
+      15.0,
+      22.5
+    ],
+    "sceneCount": 4,
+    "transition": "morph"
+  },
+  "audio": {
+    "defaultMusic": false,
+    "voiceSync": true,
+    "sfx": [
+      "whoosh",
+      "click",
+      "rise"
+    ]
+  },
+  "summary": "Bay dọc mao mạch đỏ qua màng tế bào trong suốt vào ty thể phát quang sinh học tới phức hợp enzyme quay ba nhịp 3D; hoàn toàn mới."
+}
