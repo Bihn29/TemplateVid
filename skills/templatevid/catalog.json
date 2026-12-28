@@ -1,0 +1,2313 @@
+[
+  {
+    "slug": "macbook-3d-showcase",
+    "title_vi": "Mở Hộp Laptop Titan 3D",
+    "match": null,
+    "reason": "Bố cục bệ xoay 3D Three.js với máy tính mở nắp và camera bay quanh màn hình động; khác hoàn toàn mẫu demo website 2D phẳng (LbLoDFJ2HWY).",
+    "group": "Sản phẩm",
+    "colors": [
+      "#FBF9F5",
+      "#D4D4D8",
+      "#18181B",
+      "#2563EB",
+      "#52525B"
+    ],
+    "base": "",
+    "en": "Titanium Laptop Reveal"
+  },
+  {
+    "slug": "saas-spatial-tour",
+    "title_vi": "Tham Quan Giao Diện Kính Mờ 3D",
+    "match": null,
+    "reason": "Bố cục cửa sổ SaaS kính mờ nghiêng góc 3D kèm con trỏ bấm sóng xung kích, hộp lệnh ⌘K nổi trục Z và cắt cảnh flash; không bay xuyên không gian liên tục như jrm2kktPfdk.",
+    "group": "Sản phẩm",
+    "colors": [
+      "#FBF9F5",
+      "#EAE5DC",
+      "#2563EB",
+      "#93C5FD",
+      "#14161C"
+    ],
+    "base": "",
+    "en": "Spatial Glass Walkthrough"
+  },
+  {
+    "slug": "iphone-spatial-reel",
+    "title_vi": "Phòng Chụp Điện Thoại 3D",
+    "match": null,
+    "reason": "Bố cục studio cyclorama sáng với mô hình điện thoại 3D xoay trục, Dynamic Island co giãn và thẻ vuốt trực tiếp trên màn hình 60fps; chưa có trong danh sách mẫu.",
+    "group": "Sản phẩm",
+    "colors": [
+      "#F5EFE6",
+      "#111827",
+      "#2563EB",
+      "#EC4899",
+      "#10B981"
+    ],
+    "base": "",
+    "en": "Mobile Studio Reel"
+  },
+  {
+    "slug": "spatial-command-k",
+    "title_vi": "Thanh Tìm Kiếm Lệnh ⌘K Phát Sáng",
+    "match": null,
+    "reason": "Kết hợp shader cực quang, thanh tìm kiếm kính mờ gõ phím thời gian thực và phím bấm gốm 3D; không trùng bố cục với các mẫu demo màn hình hiện có.",
+    "group": "Sản phẩm",
+    "colors": [
+      "#F2EFE9",
+      "#DDD7CC",
+      "#18181B",
+      "#D97706",
+      "#2563EB"
+    ],
+    "base": "",
+    "en": "Command-K Spotlight"
+  },
+  {
+    "slug": "github-3d-skyline",
+    "title_vi": "Đô Thị Tháp Commit 3D",
+    "match": null,
+    "reason": "Bố cục lưới cột 3D isometric 16×7 mọc dần theo thời gian với chuyển động camera bay lướt tầm thấp qua các tòa tháp; hoàn toàn mới.",
+    "group": "Sản phẩm",
+    "colors": [
+      "#060D14",
+      "#10B981",
+      "#34D399",
+      "#FACC15",
+      "#E2E8F0"
+    ],
+    "base": "",
+    "en": "Commit Skyline"
+  },
+  {
+    "slug": "bento-keynote",
+    "title_vi": "Lưới Bento Keynote Ban Ngày",
+    "match": null,
+    "reason": "Bố cục khay Bento 6 ô nổi khối sáng và chuyển động camera zoom macro 2.3× vào mô hình chip 3D; khác hẳn các mẫu showcase sản phẩm tĩnh hoặc 2D.",
+    "group": "Sản phẩm",
+    "colors": [
+      "#FBF9F5",
+      "#E5E0D5",
+      "#18181B",
+      "#D4AF37",
+      "#2563EB"
+    ],
+    "base": "",
+    "en": "Keynote Bento Grid"
+  },
+  {
+    "slug": "product-hunt-teaser",
+    "title_vi": "Giới Thiệu Ra Mắt Sản Phẩm Mới",
+    "match": null,
+    "reason": "Bố cục thẻ lật số cơ khí split-flap, đồng xu vote bay theo quỹ đạo đạn đạo và cúp 3D nâng nổi; khác các mẫu affiliate dùng ảnh thật (g-XiwqhwArw).",
+    "group": "Sản phẩm",
+    "colors": [
+      "#F2EFE9",
+      "#DDD7CC",
+      "#EA580C",
+      "#D4AF37",
+      "#18181B"
+    ],
+    "base": "",
+    "en": "Launch Day Reel"
+  },
+  {
+    "slug": "before-after-ux-slider",
+    "title_vi": "Thanh Trượt So Sánh Giao Diện Trước/Sau",
+    "match": null,
+    "reason": "Bố cục một khung giao diện cố định có thanh laser quét ngang qua lại để lộ bản cũ/mới; khác kiểu chia đôi khung kèm nhân vật phản ứng của nhóm so-sanh.",
+    "group": "Sản phẩm",
+    "colors": [
+      "#FBF9F5",
+      "#EAE5DC",
+      "#2563EB",
+      "#94A3B8",
+      "#14161C"
+    ],
+    "base": "",
+    "en": "Before & After Split Wipe"
+  },
+  {
+    "slug": "pricing-tier-magnet",
+    "title_vi": "Bệ Trình Diễn Bảng Giá SaaS 3D",
+    "match": null,
+    "reason": "Ba tấm kính gói cước xoay quanh công tắc gạt 3D trên bệ đá và đường bi bạc hội tụ về gói Pro; chưa có mẫu nào cùng bố cục chuyển động.",
+    "group": "Sản phẩm",
+    "colors": [
+      "#FBF9F5",
+      "#EAE5DC",
+      "#2563EB",
+      "#D4AF37",
+      "#14161C"
+    ],
+    "base": "",
+    "en": "SaaS Pricing & Pro-Tier Spotlight"
+  },
+  {
+    "slug": "founder-mrr-milestone",
+    "title_vi": "Cột Mốc Doanh Thu Trên Sổ Sapphire 3D",
+    "match": null,
+    "reason": "Kết hợp chồng xu 3D rơi theo nhịp, hộp thư hóa đơn bật khe, đường cong tăng trưởng và vòng cung giữ chân đồng tâm; hoàn toàn mới.",
+    "group": "Sản phẩm",
+    "colors": [
+      "#DCEAF7",
+      "#1E4E8C",
+      "#FFFFFF",
+      "#D4AF37",
+      "#0F172A"
+    ],
+    "base": "",
+    "en": "Founder Revenue Milestone"
+  },
+  {
+    "slug": "kinetic-stomp-drums",
+    "title_vi": "Chữ Đập Nhịp Đảo Màu Toàn Màn Hình",
+    "match": null,
+    "reason": "Toàn khung hình đảo màu đột ngột theo nhịp trống và chữ lớn lao vào bằng lực lò xo; khác mẫu sân khấu packshot sản phẩm 3qjtyJdS64s.",
+    "group": "Video ngắn",
+    "colors": [
+      "#BEF264",
+      "#09090B",
+      "#2563EB",
+      "#FB7185",
+      "#FFFFFF"
+    ],
+    "base": "",
+    "en": "Percussion Type Stomp"
+  },
+  {
+    "slug": "social-thread-viral",
+    "title_vi": "Bóc Tách Chuỗi Bài Đăng & Tin Nhắn 3D",
+    "match": null,
+    "reason": "Bố cục chuỗi bài X nghiêng góc 3D, bong bóng chat rò rỉ, zoom hóa đơn 1.35× và nét bút khoanh tay; khác mẫu nền tin bài đọc ảnh 8fDlWTh1Aps.",
+    "group": "Video ngắn",
+    "colors": [
+      "#FBF9F5",
+      "#EAE5DC",
+      "#0284C7",
+      "#F43F5E",
+      "#14161C"
+    ],
+    "base": "",
+    "en": "Thread & Chat Breakdown"
+  },
+  {
+    "slug": "year-wrapped-recap",
+    "title_vi": "Tổng Kết Năm Phong Cách Wrapped",
+    "match": null,
+    "reason": "Bố cục thẻ neo-brutalist viền đậm, vòm Memphis, đồng hồ số cuộn odometer và thẻ tarot 3D lấp lánh; chưa có trong danh sách mẫu.",
+    "group": "Video ngắn",
+    "colors": [
+      "#1E0038",
+      "#FF007F",
+      "#CCFF00",
+      "#00F5D4",
+      "#FF6D00"
+    ],
+    "base": "",
+    "en": "Annual Wrapped Reel"
+  },
+  {
+    "slug": "satire-punch-explainer",
+    "title_vi": "Hài Châm Biếm Người Que & Domino 3D",
+    "match": null,
+    "reason": "Khung đen viền nét cyan kết hợp nhân vật vẽ nét 2D, hàng domino 3D đổ liên hoàn, đồng hồ nhiệt vỡ kính và 4 ô truyện tranh; hoàn toàn mới.",
+    "group": "Video ngắn",
+    "colors": [
+      "#020202",
+      "#5DDDE5",
+      "#F8F8F4",
+      "#FF3D41",
+      "#4DE983",
+      "#62A6FF",
+      "#FF863D",
+      "#FFD454"
+    ],
+    "base": "",
+    "en": "Satire Punch Explainer"
+  },
+  {
+    "slug": "quiz-countdown-hook",
+    "title_vi": "Câu Đố Đếm Ngược 5 Giây Gấp Giấy 3D",
+    "match": null,
+    "reason": "Mô hình giấy gấp 3D đối xứng cùng máy đếm nhịp đồng thau và bình gốm chứa đáp án; chưa có mẫu đố vui tương tác nào tương tự.",
+    "group": "Video ngắn",
+    "colors": [
+      "#FBF9F5",
+      "#EAE5DC",
+      "#2563EB",
+      "#D97706",
+      "#14161C"
+    ],
+    "base": "",
+    "en": "5-Second Brain-Teaser Quiz Reel"
+  },
+  {
+    "slug": "receipt-expose-scroll",
+    "title_vi": "Cuộn Hóa Đơn Tính Tiền Khoanh Đỏ",
+    "match": null,
+    "reason": "Cuộn giấy nhiệt chạy qua máy cộng theo góc phối cảnh kèm nét bút đỏ khoanh từng khoản phí và thước cộng dồn; chưa có trong danh sách mẫu.",
+    "group": "Video ngắn",
+    "colors": [
+      "#211D22",
+      "#FF5C68",
+      "#EABB84",
+      "#FFF0CE",
+      "#75696C"
+    ],
+    "base": "",
+    "en": "Itemized Cost Receipt Unroll"
+  },
+  {
+    "slug": "day30-challenge-tracker",
+    "title_vi": "Bảng Điểm Thử Thách 30 Ngày Lật Ô Gỗ",
+    "match": null,
+    "reason": "Khung sồi 6×5 gắn trục đồng thau lật từng ô số 3D song song biểu đồ doanh thu; khác hẳn các mẫu lịch trình hay nhật ký thông thường.",
+    "group": "Video ngắn",
+    "colors": [
+      "#F2EFE9",
+      "#DDD7CC",
+      "#D97706",
+      "#059669",
+      "#18181B"
+    ],
+    "base": "",
+    "en": "30-Day Experiment Scoreboard"
+  },
+  {
+    "slug": "quote-highlighter-reel",
+    "title_vi": "Gạch Chân Trích Dẫn Trên Sách Vải 3D",
+    "match": null,
+    "reason": "Cuốn sách bìa vải mở phẳng 3D có ngòi bút vát lướt gạch highlight hai màu trên chữ serif và chân dung khắc nét; khác các mẫu review sách rối bóng (iVlaDRYSXp8).",
+    "group": "Video ngắn",
+    "colors": [
+      "#372E2B",
+      "#D79A35",
+      "#438E73",
+      "#FAEBCB",
+      "#382B22"
+    ],
+    "base": "",
+    "en": "Editorial Book Quote Highlighter"
+  },
+  {
+    "slug": "viral-retention-hook",
+    "title_vi": "Giọt Nước Tua Ngược & Biểu Đồ Giữ Chân",
+    "match": null,
+    "reason": "Cảnh mô phỏng ống nhỏ giọt tua ngược 3D trên mặt cắt đá kết hợp đồng hồ tò mò và đường cong giữ chân khán giả; hoàn toàn mới.",
+    "group": "Video ngắn",
+    "colors": [
+      "#FBF9F5",
+      "#EAE5DC",
+      "#E11D48",
+      "#2563EB",
+      "#14161C"
+    ],
+    "base": "",
+    "en": "3-Second Pattern-Interrupt Hook"
+  },
+  {
+    "slug": "casually-minimal-doodle",
+    "title_vi": "Người Que Nguệch Ngoạc Mặt Lạnh",
+    "match": "1iwKgzr_9Jc",
+    "reason": "Giữ nét mực thô, gương mặt tỉnh và cú đổi tư thế để tạo tiếng cười. Biến thể tối giản lược cảnh nền, trong khi video Người Que có trời xanh, cỏ vàng và cận cảnh con vật.",
+    "group": "Video ngắn",
+    "colors": [
+      "#FFFFFF",
+      "#000000",
+      "#79C9FF",
+      "#F40000",
+      "#F7BA61",
+      "#C5ECFD",
+      "#FAFF0C",
+      "#BB3EE0",
+      "#75FF59"
+    ],
+    "base": "Người Que",
+    "en": "Deadpan Minimalist Stick Doodle"
+  },
+  {
+    "slug": "infographics-flat-motion",
+    "title_vi": "Hoạt Hình Vector Phẳng Đa Cảnh",
+    "match": null,
+    "reason": "Sân khấu vector phẳng màu bão hòa với nhân vật khớp xương cử động tay miệng và camera lia/zoom qua nhiều bối cảnh; khác kiểu mặt cắt vòng lặp của NSPGc9brjcw.",
+    "group": "Video ngắn",
+    "colors": [
+      "#2DC9B3",
+      "#6FE0CC",
+      "#D9A947",
+      "#AD3131",
+      "#6C8782",
+      "#0D0C2B",
+      "#F5F3E7"
+    ],
+    "base": "",
+    "en": "Bold Flat Motion Infographic"
+  },
+  {
+    "slug": "agent-swarm-orch",
+    "title_vi": "Trung Tâm Điều Phối Đa Tác Tử AI",
+    "match": null,
+    "reason": "Bố cục lõi điều phối lục giác trung tâm tỏa tia dữ liệu Bezier tới 6 cửa sổ sandbox và khối đa diện 3D; không trùng với bản tin công nghệ tối WCyljiQUKgs.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#0F1117",
+      "#1B1F2A",
+      "#F59E0B",
+      "#38BDF8",
+      "#F8FAFC"
+    ],
+    "base": "",
+    "en": "Multi-Agent Topology"
+  },
+  {
+    "slug": "cinema-code-diff",
+    "title_vi": "So Sánh Diff Mã Nguồn & Biểu Đồ Lửa",
+    "match": null,
+    "reason": "Trình soạn mã nền tối thu gọn dòng diff -/+ song song biểu đồ flamegraph hạ độ trễ và thanh trượt bi sắt 3D; hoàn toàn mới.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#F2EFE9",
+      "#DDD7CC",
+      "#DC2626",
+      "#059669",
+      "#18181B"
+    ],
+    "base": "",
+    "en": "Code Diff & Flamegraph"
+  },
+  {
+    "slug": "cli-terminal-launch",
+    "title_vi": "Dòng Lệnh Terminal Kính Mờ",
+    "match": null,
+    "reason": "Cửa sổ terminal kính mờ đặt trên nền desktop cực quang gõ lệnh chạy thanh tiến trình song song và màn hình OLED lõm 3D; chưa có trong danh sách mẫu.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#F2EFE9",
+      "#D4D4D8",
+      "#18181B",
+      "#EA580C",
+      "#059669"
+    ],
+    "base": "",
+    "en": "Frosted CLI Walkthrough"
+  },
+  {
+    "slug": "llm-transformer-3d",
+    "title_vi": "Ma Trận Thần Kinh & Toán Học 3D",
+    "match": null,
+    "reason": "Không gian đen tuyệt đối dựng ma trận trọng số 3D, ống dẫn attention và tháp xác suất softmax kiểu 3Blue1Brown; khác bảng bài giảng toán 2D (O26n-kAx8F0).",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#080808",
+      "#FAF9F5",
+      "#58C4DD",
+      "#83C167",
+      "#FC6255",
+      "#FFFF00",
+      "#FFE36A"
+    ],
+    "base": "",
+    "en": "3D Neural & Math Matrix"
+  },
+  {
+    "slug": "system-arch-iso",
+    "title_vi": "Sơ Đồ Kiến Trúc Đám Mây Isometric",
+    "match": null,
+    "reason": "Bảng trắng kỹ thuật dựng cụm máy chủ, Redis, PostgreSQL chiếu trực giao 3D với các gói tin chạy dọc đường dẫn; chưa có trong danh sách mẫu.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#FFFFFF",
+      "#050505",
+      "#71E1BE",
+      "#80CBFF",
+      "#EED48B",
+      "#DC362E"
+    ],
+    "base": "",
+    "en": "Isometric Cloud Diagram"
+  },
+  {
+    "slug": "algorithm-manim-canvas",
+    "title_vi": "Trực Quan Hóa Sóng Tìm Đường Thuật Toán",
+    "match": null,
+    "reason": "Bản đồ đường phố nền tím phát sóng lan truyền đồng mức (marching squares) cho Dijkstra/A* cùng công thức toán; khác mẫu dạy toán SVG O26n-kAx8F0.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#100D25",
+      "#361080",
+      "#7B32E3",
+      "#D9C6FF",
+      "#A7C5FF",
+      "#FFF568",
+      "#FFFBFF"
+    ],
+    "base": "",
+    "en": "Animated Algorithm Visualizer"
+  },
+  {
+    "slug": "intuitive-3d-physics",
+    "title_vi": "Mô Hình Mạch Điện & Vật Lý 3D Nền Đen",
+    "match": null,
+    "reason": "Mô hình mạch và bán dẫn 3D đổ bóng Phong trôi nổi trong không gian đen với mũi tên điện trường 3D; khác bài giảng 2D có đồ thị và công thức của Physics Lab (_60iZXV4yEk).",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#000000",
+      "#FFCA22",
+      "#FF1018",
+      "#173DFF",
+      "#28ED42",
+      "#75E5FF"
+    ],
+    "base": "",
+    "en": "Intuitive 3D Physics"
+  },
+  {
+    "slug": "kinetic-data-poster",
+    "title_vi": "Poster Dữ Liệu Chuyển Động",
+    "match": null,
+    "reason": "Bố cục áp phích nền tím đậm với tiêu đề cô đặc, mô hình nhà máy/địa cầu 3D và chuyển cảnh qua đồ thị cột, đĩa tỷ lệ diện tích, mặt đồng hồ; hoàn toàn mới.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#211E36",
+      "#FFCF49",
+      "#F9F7EF",
+      "#EA2643",
+      "#829BCD",
+      "#100F19"
+    ],
+    "base": "",
+    "en": "Kinetic Data Poster"
+  },
+  {
+    "slug": "stat-chart-race",
+    "title_vi": "Đua Thanh Xếp Hạng Dữ Liệu",
+    "match": null,
+    "reason": "Biểu đồ thanh ngang 10 hạng mục đổi thứ tự vượt nhau theo mốc năm kèm dải diện tích xếp chồng phía dưới; chưa có mẫu bar-chart race nào trong danh sách.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#FFFFFF",
+      "#131D32",
+      "#40B6B3",
+      "#F47358",
+      "#DA407C",
+      "#265AF1",
+      "#FFB734"
+    ],
+    "base": "",
+    "en": "Animated Bar Chart Race"
+  },
+  {
+    "slug": "ai-risk-creature-fable",
+    "title_vi": "Ngụ Ngôn Sinh Vật Thí Nghiệm Tư Tưởng",
+    "match": null,
+    "reason": "Nhân vật khối cắt ép 3D cel-shaded trên nền nêm đỏ áp phích chính trị, thanh năng lực phân đoạn và nhánh lựa chọn; hoàn toàn mới.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#0D0A12",
+      "#FA202C",
+      "#741526",
+      "#FFF0CB",
+      "#FFC34D",
+      "#599F95"
+    ],
+    "base": "",
+    "en": "Illustrated Thought-Experiment Fable"
+  },
+  {
+    "slug": "ai-automation-pipeline",
+    "title_vi": "Cỗ Máy Bi Lăn Quy Trình Tự Động 3D",
+    "match": null,
+    "reason": "Bố cục bàn bê tông nắng tự nhiên với bi lăn qua ba vòng đồng thau, lăng kính thủy tinh và bánh đà 3D; chưa có trong danh sách mẫu.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#F2EFE9",
+      "#D4AF37",
+      "#2563EB",
+      "#18181B",
+      "#DDD7CC"
+    ],
+    "base": "",
+    "en": "Autonomous Content & Lead Pipeline"
+  },
+  {
+    "slug": "old-vs-new-workflow",
+    "title_vi": "Đường Ống Rối vs Ray Thẳng 3D",
+    "match": null,
+    "reason": "So sánh quy trình qua cỗ máy 3D gồm đường ống đỏ 10 khúc uốn đối chiếu thanh ray đồng thau thẳng và hai mặt đồng hồ; khác kiểu nhân vật đối thoại của nhóm so-sanh.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#F2EFE9",
+      "#DDD7CC",
+      "#DC2626",
+      "#2563EB",
+      "#18181B"
+    ],
+    "base": "",
+    "en": "Manual vs. AI Split Comparison"
+  },
+  {
+    "slug": "prompt-to-profit-loop",
+    "title_vi": "Bánh Đà Vòng Lặp Đa Kênh 3D",
+    "match": null,
+    "reason": "Trụ xếp tầng đồng thau gắn vòng bi gimbal trên bệ đá cẩm thạch phóng gói dữ liệu ra 5 biểu tượng kênh vệ tinh rồi quay vòng; hoàn toàn mới.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#FBF9F5",
+      "#EAE5DC",
+      "#D4AF37",
+      "#2563EB",
+      "#14161C"
+    ],
+    "base": "",
+    "en": "Multi-Channel Content Flywheel"
+  },
+  {
+    "slug": "side-hustle-scoreboard",
+    "title_vi": "Bảng Điểm So Sánh Mô Hình ROI",
+    "match": null,
+    "reason": "Ma trận 5 hàng thanh bullet kết hợp chồng xu 3D, lịch chấm 90 ngày, vòng đồng tâm và cột titan thu gọn xếp hạng; chưa có trong danh sách mẫu.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#DCEAF7",
+      "#1E4E8C",
+      "#FFFFFF",
+      "#D4AF37",
+      "#0F172A"
+    ],
+    "base": "",
+    "en": "ROI Tier & Ranking Scoreboard"
+  },
+  {
+    "slug": "api-cost-showdown",
+    "title_vi": "Xé Hóa Đơn SaaS Đối Chiếu Cân Đồng 3D",
+    "match": null,
+    "reason": "Hóa đơn xé răng cưa tách mã vạch rơi rụng kết hợp cơ cấu cân đòn đồng thau 3D và khối tinh thể; chưa có mẫu nào cùng cơ chế chuyển động.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#FBF9F5",
+      "#EAE5DC",
+      "#18181B",
+      "#0284C7",
+      "#E11D48"
+    ],
+    "base": "",
+    "en": "SaaS vs. Open-Source Cost Breakdown"
+  },
+  {
+    "slug": "local-vs-cloud-stack",
+    "title_vi": "So Sánh Kiến Trúc Đám Mây & GPU Nội Bộ 3D",
+    "match": null,
+    "reason": "Cùng một luồng gói tin chạy trên bus chung từ hàng đợi đám mây sang vỏ nhôm GPU 3D và in biên lai token; khác hoàn toàn nhóm so-sanh 2D.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#F2EFE9",
+      "#DDD7CC",
+      "#18181B",
+      "#059669",
+      "#DC2626"
+    ],
+    "base": "",
+    "en": "Cloud vs. Local AI Architecture"
+  },
+  {
+    "slug": "tool-stack-blueprint",
+    "title_vi": "Bản Vẽ Tách Lớp 4 Tấm Kính Axonometric",
+    "match": null,
+    "reason": "Bố cục 4 tấm kính chiếu trục đo tách tầng trượt ngang từng lớp kết nối bằng tia sáng xuyên tầng; hoàn toàn mới.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#0B1832",
+      "#7DE7FF",
+      "#C8FF7A",
+      "#EFF7FC",
+      "#AC9FFF"
+    ],
+    "base": "",
+    "en": "Solo Creator Tech Stack Layers"
+  },
+  {
+    "slug": "branch-hardware-3d",
+    "title_vi": "Phẫu Thuật Bo Mạch & Chip Silicon 3D",
+    "match": null,
+    "reason": "Camera 3D bay từ bo mạch chủ tách lớp vỏ chip, đi xuyên qua đường dẫn đồng/via tới mặt cắt transistor phẳng; không trùng mẫu tin công nghệ WCyljiQUKgs.",
+    "group": "AI và công nghệ",
+    "colors": [
+      "#1E1E1E",
+      "#BEBFBA",
+      "#58615E",
+      "#AAA9A3",
+      "#C77B4E",
+      "#FBEC65",
+      "#30D7F4"
+    ],
+    "base": "",
+    "en": "3D Microchip & Silicon Cutaway"
+  },
+  {
+    "slug": "coldfusion-empire",
+    "title_vi": "Phim Tài Liệu Công Nghệ Đa Chất Liệu",
+    "match": null,
+    "reason": "Chuyển cảnh giữa gói chip 3D đèn chiếu, màn hình CRT giả lập bay, giàn lưới phấn trắng trên nền than chì và kính mờ; khác mẫu đọc ảnh bài viết 8fDlWTh1Aps.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#07111E",
+      "#343438",
+      "#CDCDCE",
+      "#FEFEFE",
+      "#83BDD1",
+      "#FFC728",
+      "#C50035",
+      "#62330D"
+    ],
+    "base": "",
+    "en": "Dark Tech Empire Documentary"
+  },
+  {
+    "slug": "vox-halftone",
+    "title_vi": "Bản Đồ Địa Hình Báo Chí & Phóng Đại Halftone",
+    "match": null,
+    "reason": "Kết hợp địa hình vệ tinh nâng khối, bản đồ in lưới điểm halftone, kính lúp phóng to ảnh báo, tòa nhà 3D và địa cầu đêm; đa chất liệu hơn LcxaUR-DGjk.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#FFDB26",
+      "#FFFDF7",
+      "#131313",
+      "#E9DBBE",
+      "#8FB4B4",
+      "#183953",
+      "#231425"
+    ],
+    "base": "",
+    "en": "Editorial Halftone & Relief Map"
+  },
+  {
+    "slug": "magnates-corkboard",
+    "title_vi": "Bảng Ghim Điều Tra Chỉ Đỏ 3D",
+    "match": null,
+    "reason": "Không gian 3D bảng bần và bàn gỗ sồi dưới ánh đèn tungsten di chuyển, đinh ghim đồng, sợi chỉ đỏ nối tài liệu và nét bút chì khoanh tròn; hoàn toàn mới.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#171213",
+      "#855736",
+      "#E7AC51",
+      "#F32238",
+      "#FFF4DC"
+    ],
+    "base": "",
+    "en": "Investigative Evidence Board"
+  },
+  {
+    "slug": "split-timeline-heist",
+    "title_vi": "Tái Hiện Vụ Vượt Ngục Hai Luồng Đồng Bộ 3D",
+    "match": null,
+    "reason": "Hai camera trực giao 3D chạy song song cùng đồng hồ đếm giây theo dõi nhân vật cam và xe cổ ngoài phố tới điểm giao nhau; chưa có trong danh sách.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#C5B8A4",
+      "#F5EBD6",
+      "#17232B",
+      "#EAB565",
+      "#FF560B",
+      "#F32809",
+      "#FFFFFF"
+    ],
+    "base": "",
+    "en": "Split Timeline Heist"
+  },
+  {
+    "slug": "sunnyv2-rise-fall",
+    "title_vi": "Tài Liệu Thăng Trầm & Nút Vàng Vỡ 3D",
+    "match": null,
+    "reason": "Chân dung vẽ nét mực kèm gạch chân bút chì đỏ, biểu đồ người theo dõi đồng bộ thời gian và nút Play vàng 3D nứt vỡ thành 8 mảnh; hoàn toàn mới.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#000000",
+      "#FFFFFF",
+      "#CC0714",
+      "#F8BE58",
+      "#E9A28A"
+    ],
+    "base": "",
+    "en": "Creator Rise & Fall Documentary"
+  },
+  {
+    "slug": "aviation-blackbox-radar",
+    "title_vi": "Radar Hàng Không & Hộp Đen 3D",
+    "match": null,
+    "reason": "Máy bay 4 động cơ 3D giữa tầng mây chuyển sang màn hình radar ATC quét tia, hộp đen cam 3D và đồ thị sóng âm FDR/CVR; hoàn toàn mới.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#15376E",
+      "#91C0EA",
+      "#FF3436",
+      "#FFFCF2",
+      "#061823",
+      "#65F3BA",
+      "#FFB655"
+    ],
+    "base": "",
+    "en": "Flight Radar & Black-Box Timeline"
+  },
+  {
+    "slug": "fern-3d-crime-room",
+    "title_vi": "Hiện Trường Vụ Án Isometric Tối 3D",
+    "match": null,
+    "reason": "Phòng két sắt 3D noir-maquette với cửa thép mở quay, tia sáng thể tích, nhân vật IK bước đi kèm thước đo mét và bản vẽ mặt bằng; hoàn toàn mới.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#0A1420",
+      "#90A4AF",
+      "#72E6FF",
+      "#FFAA42",
+      "#FF3752",
+      "#F4F4EC"
+    ],
+    "base": "",
+    "en": "3D Isometric Crime Scene"
+  },
+  {
+    "slug": "ponzi-pyramid-collapse",
+    "title_vi": "Kim Tự Tháp Kính Đa Cấp Sụp Đổ 3D",
+    "match": null,
+    "reason": "Kim tự tháp kính 4 tầng viền vàng 3D có cọc tiền bay giữa nhân vật minh họa rồi nứt vỡ sụp đổ phần đáy; khác các mẫu tài chính 2D (zPK7aKkKjfk).",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#BC2026",
+      "#FFFFFF",
+      "#090909",
+      "#ED554C",
+      "#28A6D9",
+      "#AACA35",
+      "#FFD450",
+      "#D49B33"
+    ],
+    "base": "",
+    "en": "3D Ponzi Liquidity Collapse"
+  },
+  {
+    "slug": "dayone-docu-essay",
+    "title_vi": "Tiểu Luận Nét Xám & Điểm Đỏ Đơn Sắc",
+    "match": null,
+    "reason": "Mặt cắt phòng nhìn ngang vẽ bằng nét xám lạnh tối giản trên nền đen mờ, bóng đen nhân vật và duy nhất ánh đỏ đồng hồ/điện thoại; khác a1_Ku9_M-8w.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#0C0C0C",
+      "#040404",
+      "#2B2C3E",
+      "#646470",
+      "#DFDECD",
+      "#EEE9D5",
+      "#CF2D32"
+    ],
+    "base": "",
+    "en": "Monochrome Ink & Crimson Essay"
+  },
+  {
+    "slug": "aviation-design-chronicle",
+    "title_vi": "Mặt Cắt Máy Bay Vùng Cực 3D",
+    "match": null,
+    "reason": "Máy bay 3D lột vỏ lộ sườn khoang giữa bầu trời vùng cực, đối chiếu bản vẽ sải cánh trực giao và biểu đồ đường bay Bắc Cực; hoàn toàn mới.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#141426",
+      "#144555",
+      "#77CEC7",
+      "#F6FBF3",
+      "#FFC662",
+      "#CD502B"
+    ],
+    "base": "",
+    "en": "Cinematic 3D Aviation Cutaway"
+  },
+  {
+    "slug": "kento-bento-blueprint",
+    "title_vi": "Bảng Phân Cảnh Vụ Trộm Nét Mực & Giấy Hạt",
+    "match": null,
+    "reason": "Chân dung vẽ mực có bóng cứng góc cạnh, mặt cắt kiến trúc nhà hát và đường bút chì đỏ lần dấu manh mối trên nền giấy hạt; khác collage ảnh tư liệu tcLxITk5w1U.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#18171F",
+      "#EEB474",
+      "#38452B",
+      "#476C96",
+      "#4E2B4B",
+      "#FAF3ED",
+      "#B53031"
+    ],
+    "base": "",
+    "en": "Paper-Cut Heist Blueprint"
+  },
+  {
+    "slug": "lemmino-noir-dossier",
+    "title_vi": "Hồ Sơ Bí Ẩn Tối Giản & Mô Hình Thạch Cao 3D",
+    "match": null,
+    "reason": "Tranh khắc chân dung trên nền đen #101010 chuyển sang mô hình tòa nhà thạch cao 3D tách tầng với cầu thang ánh đỏ và chữ báo in; hoàn toàn mới.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#101010",
+      "#EAE9E5",
+      "#C9CDD0",
+      "#D83D43",
+      "#98B7BA",
+      "#C7AD79"
+    ],
+    "base": "",
+    "en": "Dark Minimalist Mystery Dossier"
+  },
+  {
+    "slug": "epichistory-3d-campaign",
+    "title_vi": "Chiến Dịch Lịch Sử Biển Bão Cel & 3D",
+    "match": null,
+    "reason": "Chân dung chỉ huy cel-shaded trước mây bão chuyển sang hải đồ độ sâu 3D và cầu cảng cột đá cổ đại; chưa có trong danh sách mẫu.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#DCECF4",
+      "#535660",
+      "#420F45",
+      "#661D26",
+      "#D7AB64",
+      "#1A303C",
+      "#457267",
+      "#F6EEE2"
+    ],
+    "base": "",
+    "en": "Atmospheric 3D Historical Campaign"
+  },
+  {
+    "slug": "macmave-3d-mystery",
+    "title_vi": "Cảnh Đêm Đèn Pha Trực Thăng 3D",
+    "match": null,
+    "reason": "Cảnh 3D hồ núi ban đêm với trực thăng quét luồng đèn pha thể tích trên mặt nước gợn sóng và góc nhìn qua vai nhân chứng; hoàn toàn mới.",
+    "group": "Phim tài liệu",
+    "colors": [
+      "#021627",
+      "#1F3A53",
+      "#3C5E7D",
+      "#82A1B9",
+      "#062024",
+      "#46120C",
+      "#CC8C48",
+      "#E5CF99"
+    ],
+    "base": "",
+    "en": "Noir 3D Night Mystery Scene"
+  },
+  {
+    "slug": "3d-globe-network",
+    "title_vi": "Mạng Cáp Quang Ngầm & Vệ Tinh Địa Cầu 3D",
+    "match": null,
+    "reason": "Địa cầu 3D đại dương GLSL chuyển vào mặt cắt cáp quang xoắn ốc dưới đáy biển và vệ tinh quỹ đạo tầm thấp; không trùng với LcxaUR-DGjk.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#142235",
+      "#344A61",
+      "#ECF2F6",
+      "#1761AB",
+      "#65CEDD",
+      "#FFAD52"
+    ],
+    "base": "",
+    "en": "3D Subsea & Orbital Network"
+  },
+  {
+    "slug": "geopolitics-chokepoint",
+    "title_vi": "Địa Cầu Giấy Nổi & Eo Biển Hàng Hải 3D",
+    "match": null,
+    "reason": "Địa cầu giấy màu đất son nổi khối 3D lặn xuống eo biển có 44 tàu dầu 3D, thước kẹp đo chiều rộng và mảnh giấy ghi chú; khác bản đồ vệ tinh duỗi phẳng của LcxaUR-DGjk.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#0B2531",
+      "#DBC39A",
+      "#F4EBD4",
+      "#FFDA36",
+      "#71E9ED",
+      "#FF4A32"
+    ],
+    "base": "",
+    "en": "3D Geopolitical Map & Globe"
+  },
+  {
+    "slug": "wealth-compounding",
+    "title_vi": "Két Sắt Đồng Thau & Dòng Tiền Sankey 3D",
+    "match": null,
+    "reason": "Tờ tiền giấy xé rách mở vào két sắt đồng thau 3D, dải ruy-băng Sankey chia thu nhập, bánh đà xu và đồ thị lãi kép; không trùng các mẫu tài chính 2D.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#395E3D",
+      "#051B14",
+      "#FFFDF7",
+      "#F6C15A",
+      "#86BBA0"
+    ],
+    "base": "",
+    "en": "Editorial Finance & Compounding"
+  },
+  {
+    "slug": "macro-cycle-clock",
+    "title_vi": "Hệ Bánh Răng Đồng Kinh Tế Vĩ Mô 3D",
+    "match": null,
+    "reason": "Bố cục nền xanh mực #030921 với chuỗi bánh răng đồng thau 3D ăn khớp truyền động và mặt đồng hồ men sứ chỉ báo chu kỳ; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#030921",
+      "#FBF8EE",
+      "#D7BD83",
+      "#9D6230",
+      "#B35132",
+      "#274263"
+    ],
+    "base": "",
+    "en": "Macroeconomic Gear Train"
+  },
+  {
+    "slug": "rich-vs-broke-cashflow",
+    "title_vi": "Dòng Tiền Hai Ngã Đô Thị Song Song 3D",
+    "match": null,
+    "reason": "Hai chân dung đối xứng trước chân trời thành phố parallax kèm máng trượt xu 3D vào xe hơi đối lập bánh xe cổ tức nhà máy; khác mẫu so-sanh 2D.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#60275F",
+      "#FFD51B",
+      "#FFFFFF",
+      "#504B92",
+      "#EB1764",
+      "#14345A",
+      "#27D699"
+    ],
+    "base": "",
+    "en": "Dual-Path Cashflow Diagram"
+  },
+  {
+    "slug": "inflation-basket-shrink",
+    "title_vi": "Giỏ Hàng Siêu Thị & Cân Cơ Học 3D",
+    "match": null,
+    "reason": "Tiêu đề báo xé dán kết hợp giỏ hàng lưới sắt 3D vơi dần thực phẩm, cân đồng hồ đo túi ngũ cốc thu nhỏ và đồ thị CPI; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#FFCF36",
+      "#101116",
+      "#FFF6DE",
+      "#C42021",
+      "#AB732B"
+    ],
+    "base": "",
+    "en": "Purchasing Power & Shrinkflation"
+  },
+  {
+    "slug": "spotlight-map-flyover",
+    "title_vi": "Bản Đồ Địa Hình Đèn Pha Đảo Hải Đảo 3D",
+    "match": null,
+    "reason": "Tàu container và cần trục cảng 3D chuyển sang địa hình núi lửa tối được chiếu rọi bằng quầng đèn pha di chuyển theo tàu kéo; chưa có trong danh sách.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#061827",
+      "#137384",
+      "#55DDD3",
+      "#FFC134",
+      "#FA4939",
+      "#FFFDF6",
+      "#050506"
+    ],
+    "base": "",
+    "en": "Dark Topographic Spotlight Map"
+  },
+  {
+    "slug": "empire-territory-timelapse",
+    "title_vi": "Bản Đồ Mở Rộng Mạng Lưới Kho Vận 3D",
+    "match": null,
+    "reason": "Bãi tàu hỏa liên vận 3D trên nền tối #070707 kết hợp bản đồ địa hình mở rộng vùng phủ sóng màu cam và các cung đường sắt theo năm; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#070707",
+      "#FF8A00",
+      "#FFFFFF",
+      "#FFEA19",
+      "#C99865",
+      "#176575"
+    ],
+    "base": "",
+    "en": "Market Conquest Map Timelapse"
+  },
+  {
+    "slug": "battle-map-tactics",
+    "title_vi": "Bản Đồ Sa Bàn Chiến Thuật Khối Quân 3D",
+    "match": null,
+    "reason": "Bản đồ giấy da khắc đường đồng mức 3D với các khối quân đội thu nhỏ di chuyển thành thế gọng kìm và mũi tên chiến thuật; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#E5CB99",
+      "#9F192C",
+      "#184C98",
+      "#F5C765",
+      "#FFF4D7",
+      "#488F91",
+      "#312016"
+    ],
+    "base": "",
+    "en": "Tactical Battle Maps"
+  },
+  {
+    "slug": "billion-dark-cinema",
+    "title_vi": "Triết Lý Tích Lũy Quân Cờ & Đồng Hồ Cát 3D",
+    "match": null,
+    "reason": "Studio đá obsidian đen với quân tốt đồng thau di chuyển, đồng hồ cát chảy, chồng xu và 5 cột tăng gấp đôi; khác mẫu ảnh AI tối a1_Ku9_M-8w.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#08090B",
+      "#222329",
+      "#895024",
+      "#E7B665",
+      "#FFF3D9"
+    ],
+    "base": "",
+    "en": "Dark Minimalist Wealth Essay"
+  },
+  {
+    "slug": "metro-line-growth",
+    "title_vi": "Bản Đồ Mạng Lưới Tàu Điện Phát Triển Theo Năm",
+    "match": null,
+    "reason": "Bản đồ đường phố 2D nhìn thẳng từ trên xuống vẽ các tuyến spline tàu điện mọc dài nối trạm và nhảy số km theo năm; khác bản đồ bất động sản wRdPxa-q7Oc.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#ACCCDF",
+      "#DEDEDC",
+      "#EC1625",
+      "#1244C7",
+      "#008949",
+      "#E7AA00",
+      "#101216"
+    ],
+    "base": "",
+    "en": "Metro Line Growth"
+  },
+  {
+    "slug": "ops-room-track",
+    "title_vi": "Hải Đồ Phòng Tác Chiến Đêm & Đồng Hồ GMT",
+    "match": null,
+    "reason": "Hải đồ địa hình ven biển ánh trăng #071C29 với vệt sóng tàu/máy bay chạy theo tuyến nét liền-nét đứt và mặt đồng hồ GMT quay liên tục; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#071C29",
+      "#226065",
+      "#81905A",
+      "#64DBFF",
+      "#FF6552",
+      "#FFCF78",
+      "#FFF9E9"
+    ],
+    "base": "",
+    "en": "Tactical Radar & Naval Unit Tracks"
+  },
+  {
+    "slug": "military-toe-cards",
+    "title_vi": "Thẻ Biên Chế & Sơ Đồ Cây Trang Bị Quân Sự",
+    "match": null,
+    "reason": "Bố cục sơ đồ cây tổ chức và thẻ vuông viền phẳng hiển thị hình chiếu trực giao xe quân sự và số lượng kíp lái; chưa có trong danh sách.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#101913",
+      "#F8EBC7",
+      "#697345",
+      "#0B3531",
+      "#F6A435",
+      "#C33922"
+    ],
+    "base": "",
+    "en": "Military TO&E Cards"
+  },
+  {
+    "slug": "siege-fortress-diagram",
+    "title_vi": "Bản Đồ Vây Thành Nghiêng Khối & Mặt Cắt Pháo Đài",
+    "match": null,
+    "reason": "Bản đồ khắc cổ nghiêng góc 3D dựng nổi mái nhà và mặt cắt pháo đài đá kèm vạch kiểm đếm 21 năm; chưa có trong danh sách mẫu.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#209FE4",
+      "#699342",
+      "#F5E3BD",
+      "#91232B",
+      "#201A1C"
+    ],
+    "base": "",
+    "en": "Siege Fortress Diagram"
+  },
+  {
+    "slug": "naval-convoy-chart",
+    "title_vi": "Hải Đồ Đoàn Tàu Hộ Tống & Góc Nhìn Máy Bay",
+    "match": null,
+    "reason": "Mở đầu sau đuôi máy bay trinh sát 3D trên biển bão, chuyển vào hải đồ đường chì thời chiến và hạ xuống ngang mặt boong tàu; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#121725",
+      "#454F65",
+      "#B6B9C2",
+      "#F4EDDA",
+      "#AB3026",
+      "#EBA755"
+    ],
+    "base": "",
+    "en": "Naval Convoy Chart"
+  },
+  {
+    "slug": "polity-year-morph",
+    "title_vi": "Bản Đồ Biên Giới Chính Trị Biến Đổi Từng Năm",
+    "match": null,
+    "reason": "Bản đồ trực giao chính bắc nội suy đường biên giới liên tục qua 90 mốc năm kèm ô kính lúp tròn phóng đại góc nóng; khác kiểu thẻ nổi vùng của XuUJ7mJI6kE.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#151516",
+      "#535355",
+      "#61F345",
+      "#198DE4",
+      "#38D7F5",
+      "#F73E85",
+      "#F29A24",
+      "#E02134"
+    ],
+    "base": "",
+    "en": "Year-by-Year Political Atlas"
+  },
+  {
+    "slug": "empire-rank-timeline",
+    "title_vi": "Bản Đồ Kết Hợp Thanh Xếp Hạng Diện Tích Đế Quốc",
+    "match": null,
+    "reason": "Chia khung bản đồ trực giao song song bảng thanh ngang xếp hạng diện tích cực đại và thanh trượt mốc năm phía dưới; chưa có mẫu kết hợp này.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#393E41",
+      "#5CABCB",
+      "#EBEBEB",
+      "#FF8083",
+      "#F5B840",
+      "#389672",
+      "#9369BA",
+      "#E94C58"
+    ],
+    "base": "",
+    "en": "Empire Rank Timeline"
+  },
+  {
+    "slug": "border-microcartography",
+    "title_vi": "Kính Lúp Vi Địa Lý & So Sánh Hình Dáng Quốc Gia",
+    "match": null,
+    "reason": "Bản đồ thế giới có điểm định vị nhấp nháy nối mũi tên sang ô tròn phóng đại đường biên và đặt cạnh nhau hai hình bóng quốc gia chuẩn hóa diện tích; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#0D304E",
+      "#768445",
+      "#DFCB96",
+      "#D00D30",
+      "#050507",
+      "#FFFFFF"
+    ],
+    "base": "",
+    "en": "Border Microcartography"
+  },
+  {
+    "slug": "geo-puzzle-diagram",
+    "title_vi": "Bản Đồ Đố So Sánh Hai Thời Kỳ & Mặt Cắt Bồi Tụ",
+    "match": null,
+    "reason": "Đặt hai bản đồ cùng tỷ lệ cạnh nhau tìm điểm khác biệt đường bờ biển rồi chuyển vào mặt cắt 3D trầm tích sông bồi tụ; chưa có trong danh sách.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#E4CBA9",
+      "#4866A4",
+      "#548479",
+      "#FFDA16",
+      "#151419",
+      "#DA4328"
+    ],
+    "base": "",
+    "en": "Geography Puzzles"
+  },
+  {
+    "slug": "nation-animated-chronicle",
+    "title_vi": "Sân Khấu Rèm Nhung & Bản Đồ Lịch Sử Nghiêng 3D",
+    "match": null,
+    "reason": "Các nhân vật triều đình cắt giấy đứng hai bên tấm bản đồ nghiêng 3D giữa rèm nhung với biên giới chia cắt đổi màu; khác sân khấu rối có khán giả Y9O-YpKYCRE.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#A32140",
+      "#E6B15B",
+      "#36567B",
+      "#428575",
+      "#EED4A1",
+      "#20151E"
+    ],
+    "base": "",
+    "en": "Nation Animated Chronicle"
+  },
+  {
+    "slug": "rise-fall-map-essay",
+    "title_vi": "Nhân Vật Nét Đậm & Bản Đồ Đổi Màu Lãnh Thổ",
+    "match": null,
+    "reason": "Nhân vật 2D viền đen tròn dày diễn xuất trước nền màu đổi cắt gắt xen kẽ cảnh cảng trục đo và bản đồ đổi màu gắn cờ; khác Atlas Hoạt Hình hP3iQxbT3GM.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#F57783",
+      "#067447",
+      "#F5CD4B",
+      "#010026",
+      "#3CD96C",
+      "#F3B351",
+      "#181419",
+      "#FFF6D9",
+      "#679FA4"
+    ],
+    "base": "",
+    "en": "Bold Flat History Character & Map"
+  },
+  {
+    "slug": "ancient-civ-mapboard",
+    "title_vi": "Bảng Bản Đồ Văn Minh Cổ Đại & Chân Dung Mực",
+    "match": null,
+    "reason": "Mở đầu bằng 5 chân dung vẽ mực trên nền trắng ấm, chuyển sang bản đồ giấy da vẽ hải trình nét đứt, đóng dấu thành bang và bình gốm cận cảnh; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#FCF8EE",
+      "#211711",
+      "#E61710",
+      "#E4BD78",
+      "#87B9BB",
+      "#203D62"
+    ],
+    "base": "",
+    "en": "Ancient Civilization Mapboard"
+  },
+  {
+    "slug": "token-senate-diagram",
+    "title_vi": "Sơ Đồ Quân Cờ Vuông Bỏ Phiếu Viện Nguyên Lão",
+    "match": null,
+    "reason": "Góc nhìn vuông góc từ trên xuống các ô vuông màu di chuyển giữa hai dãy ghế biểu quyết kết nối mặt bằng cảng tàu; chưa có trong danh sách.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#94B2CD",
+      "#DAC169",
+      "#201D19",
+      "#EDE4CF",
+      "#366BA5",
+      "#C14D3E"
+    ],
+    "base": "",
+    "en": "Senate Token Diagram"
+  },
+  {
+    "slug": "flotilla-track-diagram",
+    "title_vi": "Hải Đồ Hải Chiến Nền Xanh Đậm & Vệt Tàu",
+    "match": null,
+    "reason": "Một hải đồ xanh thẫm viền xanh cỏ duy nhất theo dõi đường đi của các tàu và mặt cắt bóng hạm đội hai tỷ lệ kèm đồng hồ đảo ngược thời gian; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#041524",
+      "#FFD21B",
+      "#33CFFA",
+      "#FAFBEE",
+      "#F76410",
+      "#56BC2C"
+    ],
+    "base": "",
+    "en": "Flotilla Track Diagram"
+  },
+  {
+    "slug": "finance-diorama-3d",
+    "title_vi": "Tiểu Cảnh Tài Chính Nhiều Lớp & Chứng Khoán Cổ",
+    "match": null,
+    "reason": "Hoạt hình cel đa lớp trong bối cảnh phòng họp và phố đêm 3D với ánh đèn bàn ấm, bảng giá cổ phiếu và chứng từ đóng dấu đỏ; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#19191F",
+      "#1C2335",
+      "#614136",
+      "#AB7954",
+      "#F9F2D9",
+      "#45635D",
+      "#C95356"
+    ],
+    "base": "",
+    "en": "Stylized Finance History Diorama"
+  },
+  {
+    "slug": "polymatter-vector-econ",
+    "title_vi": "Đồ Họa Kinh Tế Vector Pastel & Cắt Khớp Bánh Xe",
+    "match": null,
+    "reason": "Ảnh không gian cắt dán gói hàng trên mái siêu thị chuyển sang bản đồ địa hình chia đôi giá, lộ trình xe tải và cú cắt khớp bánh xe thành đồng xu; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#191F18",
+      "#F0F7EF",
+      "#13359D",
+      "#F9F4E8",
+      "#D56242",
+      "#64AEA5",
+      "#192D49",
+      "#64C66A"
+    ],
+    "base": "",
+    "en": "Pastel Vector Economics"
+  },
+  {
+    "slug": "realdata-3d-columns",
+    "title_vi": "So Sánh Chiều Cao Tượng Đài & Tháp Kính 3D",
+    "match": null,
+    "reason": "Camera phối cảnh 3D chạy dọc hàng tượng đài ven sông có xe cộ qua lại rồi bay lên tầng mây lướt qua các tháp kính cắm cờ; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#DDF9FA",
+      "#899FB2",
+      "#384F77",
+      "#10151D",
+      "#FFFFFF",
+      "#F9D525",
+      "#DD8D32",
+      "#68A997"
+    ],
+    "base": "",
+    "en": "3D Monument Scale Comparison"
+  },
+  {
+    "slug": "bazbattles-war-parchment",
+    "title_vi": "Bản Đồ Giấy Da Đỏ Tía & Tượng Bán Thân Chiến Trận",
+    "match": null,
+    "reason": "Bản đồ địa hình đỏ tía-xám chiếu thẳng đứng kết hợp tượng bán thân ngà voi trên khối năm cạnh, cờ hiệu mạ vàng và các khối quân giao chiến; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#681B20",
+      "#44151B",
+      "#485D5B",
+      "#181509",
+      "#375328",
+      "#C8B8A9",
+      "#FFFCD7"
+    ],
+    "base": "",
+    "en": "Parchment Heraldry Battle Map"
+  },
+  {
+    "slug": "eastory-frontline-map",
+    "title_vi": "Bản Đồ Chiến Tuyến Di Chuyển Theo Ngày",
+    "match": null,
+    "reason": "Bản đồ chiến trường in màu ô-liu/nâu nung có đường chiến tuyến biến dạng từng ngày, mũi tên cong và quân hiệu nổi khối; chi tiết hơn NTcgg_5owFk.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#736E5B",
+      "#B56548",
+      "#E9EDED",
+      "#557093",
+      "#D3675E",
+      "#E8B598",
+      "#742F28",
+      "#F3DF69"
+    ],
+    "base": "",
+    "en": "Animated Frontline War Map"
+  },
+  {
+    "slug": "geohistory-map-chronicle",
+    "title_vi": "Bản Đồ Phẳng Diễn Biến Biên Giới & Thẻ Sự Kiện",
+    "match": "XuUJ7mJI6kE",
+    "reason": "Cùng dùng bản đồ phẳng tràn khung và thẻ dữ kiện. Biến thể tập trung vào biên giới thay đổi theo thời gian, còn mẫu gốc dùng mảng màu tối và đường nối để giải thích vị trí.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#1585AB",
+      "#F2F2F2",
+      "#F55464",
+      "#8EA2F9",
+      "#F690F6",
+      "#FFDE14"
+    ],
+    "base": "Fullscreen Geopolitical Map",
+    "en": "Flat Atlas & Border Timelapse"
+  },
+  {
+    "slug": "oversimplified-history-stage",
+    "title_vi": "Kịch Hài Nhân Vật Chibi & Bản Đồ Chiến Tranh",
+    "match": null,
+    "reason": "Các màn diễn hài nhân vật chibi đầu tròn trong phòng/làng cắt chuyển sang bản đồ phẳng nhìn từ trên có mũi tên mặt trận cong và zoom biểu cảm; hoàn toàn mới.",
+    "group": "Tài chính và bản đồ",
+    "colors": [
+      "#FAF0E7",
+      "#393536",
+      "#538B34",
+      "#5DAA2A",
+      "#646043",
+      "#3B51B7",
+      "#C31136",
+      "#BC682A"
+    ],
+    "base": "",
+    "en": "Comic Character & Map History"
+  },
+  {
+    "slug": "blackhole-glsl",
+    "title_vi": "Hố Đen Tương Đối Tính GLSL",
+    "match": null,
+    "reason": "Góc nhìn rơi tự do theo phi hành gia vào hố đen dựng bằng shader dò tia Schwarzschild và hiệu ứng dịch chuyển Doppler; chưa có trong danh sách.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#090519",
+      "#56245E",
+      "#FF5321",
+      "#FFBF52",
+      "#3865FC",
+      "#8EEBFF",
+      "#FFFDEB",
+      "#FF1015"
+    ],
+    "base": "",
+    "en": "Relativistic Black Hole"
+  },
+  {
+    "slug": "exploded-3d",
+    "title_vi": "Phẫu Thuật Nút Tính Toán Tản Nhiệt Lỏng 3D",
+    "match": null,
+    "reason": "Mô hình phần cứng 3D PBR tách lớp cụm quạt, khối đồng dẫn chất lỏng shader dòng chảy và chồng chip silicon HBM; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#101C29",
+      "#C7D4DE",
+      "#E58649",
+      "#42D7FF",
+      "#63F5BD",
+      "#FFC266"
+    ],
+    "base": "",
+    "en": "3D Compute Node Cutaway"
+  },
+  {
+    "slug": "kurzgesagt-cosmos",
+    "title_vi": "Khoa Học Vector Phẳng Rực Rỡ Kurzgesagt",
+    "match": null,
+    "reason": "Hoạt hình vector 2D hình khối bo tròn màu rực rỡ với phi công và robot thử nghiệm lăng kính, tia sáng cầu vồng và hành tinh vân đá; chưa có mẫu nào tương đương.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#78EBF9",
+      "#56FFE8",
+      "#153E32",
+      "#3D1662",
+      "#FF5770",
+      "#ED278F",
+      "#FFD349",
+      "#F2FFFA"
+    ],
+    "base": "",
+    "en": "Flat Vector Science Cosmos"
+  },
+  {
+    "slug": "bio-cellular-micro",
+    "title_vi": "Giải Phẫu Nội Tạng & Tế Bào Tuyến Tụy 3D",
+    "match": null,
+    "reason": "Bề mặt cơ quan 3D bóng ẩm chuyển từ gan-dạ dày vào mặt cắt cụm tế bào nang và ống dẫn dịch tụy với nhãn chỉ dẫn; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#CDE7FA",
+      "#9F4225",
+      "#F2ACA3",
+      "#EBC184",
+      "#922E48",
+      "#414990"
+    ],
+    "base": "",
+    "en": "Clinical Anatomy & Cellular Cutaways"
+  },
+  {
+    "slug": "wealth-scale-skyscraper",
+    "title_vi": "So Sánh Khối Tiền Tỷ Đô Quy Mô Đô Thị 3D",
+    "match": null,
+    "reason": "Khối vàng 1 triệu USD đặt cạnh người quan sát rồi nhân lên 1.000 khối cao 25 tầng giữa khu phố nổi trên quỹ đạo Trái Đất; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#040710",
+      "#1467D3",
+      "#FFEA19",
+      "#FF2010",
+      "#FAFCFF",
+      "#E8A62C"
+    ],
+    "base": "",
+    "en": "3D City-Scale Size Comparison"
+  },
+  {
+    "slug": "dopamine-brain-spike",
+    "title_vi": "Khớp Thần Kinh Dopamine & Đường Cong Phản Ứng 3D",
+    "match": null,
+    "reason": "Mặt cắt synapse 3D trong suốt mô phỏng túi phóng thích phân tử qua khe thần kinh kết hợp hai đường cong phản ứng đối chiếu; chưa có trong danh sách.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#000000",
+      "#081478",
+      "#244BFF",
+      "#FFF576",
+      "#48C474",
+      "#FFA36D",
+      "#81E6CA",
+      "#FFFFFF"
+    ],
+    "base": "",
+    "en": "Neural Pathway Medical Diagram"
+  },
+  {
+    "slug": "clean-vector-explainer",
+    "title_vi": "Vector Tối Giản Nhân Vật Chạy & Công Tắc Lò Xo",
+    "match": null,
+    "reason": "Nhân vật cắt dán 2D dùng IK đẩy công tắc khổng lồ trước nền núi hồ đa lớp và thẻ thói quen nối mạch Bezier; khác kiểu biến hình toàn màn hình của f2f268I6wgw/RuQQFCZdqWU.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#B9E6F7",
+      "#162A45",
+      "#FF7848",
+      "#3677F6",
+      "#16B994",
+      "#FFF8E6"
+    ],
+    "base": "",
+    "en": "Clean Vector Explainer"
+  },
+  {
+    "slug": "motorsport-crash-replay",
+    "title_vi": "Tái Hiện Va Chạm Xe Đua 3D & Dải Khí Động",
+    "match": null,
+    "reason": "Hai xe đua 3D chạy trên khúc cua nghiêng kèm dải xoáy khí động, đóng băng khung hình xoay quanh bánh chạm nhau và bắn tia lửa; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#E71024",
+      "#1353C7",
+      "#FFC328",
+      "#58595D",
+      "#0B1018",
+      "#F7FAFF"
+    ],
+    "base": "",
+    "en": "Motorsport Crash Replay"
+  },
+  {
+    "slug": "heritage-architecture-walk",
+    "title_vi": "Dạo Bước Quần Thể Kiến Trúc La Mã 3D",
+    "match": null,
+    "reason": "Camera bay từ mái ngói xuống hàng cột đá cẩm thạch, xuyên qua vòm trần và dựng từng vì kèo mái gỗ theo nhịp 3D; khác các mẫu ảnh BĐS.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#F0E3CB",
+      "#CBB494",
+      "#AA5032",
+      "#762F2B",
+      "#C99C51",
+      "#394638",
+      "#342924"
+    ],
+    "base": "",
+    "en": "Heritage Architecture Walk"
+  },
+  {
+    "slug": "amerra-medical-3d",
+    "title_vi": "Mặt Cắt Mô Y Tế & Hạt Phun Mũi 3D",
+    "match": null,
+    "reason": "Mặt cắt dọc đường mũi họng 3D trong suốt theo dõi lọ xịt phun hạt sương mịn đáp xuống lớp lông chuyển và mạch máu vi mô; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#E4FFF6",
+      "#81C8B8",
+      "#204C3D",
+      "#FDD0C5",
+      "#FBD4DA",
+      "#FBEF56",
+      "#A7364F",
+      "#502628",
+      "#BBDFE6",
+      "#745F5E"
+    ],
+    "base": "",
+    "en": "Clinical 3D Tissue Cutaway"
+  },
+  {
+    "slug": "ancient-athens-3d",
+    "title_vi": "Tái Dựng Đền Parthenon Cổ Đại 3D",
+    "match": null,
+    "reason": "Kiến trúc đền đài Hy Lạp 3D thuần túy lướt qua mái đá cẩm thạch, trán tường sơn màu, đại sảnh tối và cổng thành ngoài trời; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#EEF2F5",
+      "#C4DBF2",
+      "#9094C0",
+      "#9D8F75",
+      "#312429",
+      "#3E2512",
+      "#483B46"
+    ],
+    "base": "",
+    "en": "3D Classical Temple Reconstruction"
+  },
+  {
+    "slug": "astrum-space-odyssey",
+    "title_vi": "Phiêu Lưu Hành Tinh Không Gian Sâu 3D",
+    "match": null,
+    "reason": "Cảnh quan hành tinh GLSL với bóng mặt trăng lướt trên Sao Mộc, vành đai Sao Thổ, tàu Voyager 1 phát sóng vô tuyến trong không gian sâu; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#04060A",
+      "#141C35",
+      "#404A57",
+      "#828377",
+      "#D5EEFD",
+      "#563A3C",
+      "#F5FCFD"
+    ],
+    "base": "",
+    "en": "Deep Space Planetary Flyby"
+  },
+  {
+    "slug": "cellular-bio-3d",
+    "title_vi": "Thế Giới Vi Mô Tế Bào & Động Cơ ATP Phát Sáng 3D",
+    "match": null,
+    "reason": "Bay dọc mao mạch đỏ qua màng tế bào trong suốt vào ty thể phát quang sinh học tới phức hợp enzyme quay ba nhịp 3D; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#4F0A1E",
+      "#E7C1C3",
+      "#032B34",
+      "#176864",
+      "#95C9C2",
+      "#C8ECF4",
+      "#29424E",
+      "#628997",
+      "#183643"
+    ],
+    "base": "",
+    "en": "Bioluminescent Microscopic 3D Biology"
+  },
+  {
+    "slug": "crash-physics-3d",
+    "title_vi": "Mô Phỏng Quỹ Đạo & Va Chạm Xe Trong Hầm 3D",
+    "match": null,
+    "reason": "Camera bám sát gầm xe coupe vàng lao vào đường hầm va chạm vách tường kèm dải quỹ đạo 3D và vector phản lực tiếp xúc; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#D8E233",
+      "#A8D3EA",
+      "#C4BDB7",
+      "#24272B",
+      "#5A181F",
+      "#FBF3B7",
+      "#A0E9CF"
+    ],
+    "base": "",
+    "en": "3D Vehicle Trajectory & Impact Physics"
+  },
+  {
+    "slug": "evolution-agent-blobs",
+    "title_vi": "Mô Phỏng Tiến Hóa Sinh Vật Giọt Nước 3D",
+    "match": null,
+    "reason": "Các nhân vật giọt nước 3D tranh thức ăn trên đấu trường màu ngà mô phỏng lý thuyết trò chơi qua 50 thế hệ cùng biểu đồ dân số; khác ilneRYj7wfI.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#1B1C1E",
+      "#F6F3EB",
+      "#F4EC66",
+      "#4799BF",
+      "#EF705B",
+      "#FFBD29"
+    ],
+    "base": "",
+    "en": "Evolutionary Blob Agents"
+  },
+  {
+    "slug": "hoog-3d-monolith",
+    "title_vi": "Công Trình Cầu Nâng Thủy Lực Phong Cách Hoog 3D",
+    "match": null,
+    "reason": "Mô hình 3D tối giản ánh sáng điện ảnh theo dõi tàu hàng tiếp cận cầu nâng đứng, ròng rọc cáp và khối đối trọng hạ xuống khi mặt cầu nâng lên; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#DEDBCD",
+      "#944347",
+      "#C98A37",
+      "#12181E",
+      "#1F2520",
+      "#F3F6F5"
+    ],
+    "base": "",
+    "en": "Stylized 3D Civil Engineering"
+  },
+  {
+    "slug": "lesics-engineering-3d",
+    "title_vi": "Mổ Xẻ Động Cơ Không Chổi Than & Từ Trường 3D",
+    "match": null,
+    "reason": "Tách vỏ chuông mô-tơ 3D lộ cuộn dây đồng ba pha đổi màu dòng điện, từ trường và trục quạt quay trong studio xám sáng; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#F2F2F2",
+      "#9E9E9E",
+      "#29292C",
+      "#BFC1C3",
+      "#CB733B",
+      "#00F2FA",
+      "#F4AC19",
+      "#00C848",
+      "#FFED16"
+    ],
+    "base": "",
+    "en": "3D Electromechanical Cutaway"
+  },
+  {
+    "slug": "science-scale-journeys",
+    "title_vi": "Hành Trình Tỷ Lệ Từ Máy Bay Đến Vũ Trụ 3D",
+    "match": null,
+    "reason": "Chuyển tỷ lệ liên tục qua vệt lóe sáng từ máy bay nghiên cứu trên biển mây ra vòng plasma Mặt Trời, đĩa thiên hà và vũ trụ khả kiến; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#CFD4C4",
+      "#525E69",
+      "#F9F6E8",
+      "#B1110C",
+      "#E87F36",
+      "#483C6C",
+      "#3D84B2",
+      "#112732",
+      "#000000"
+    ],
+    "base": "",
+    "en": "3D Aerospace & Cosmic Scale"
+  },
+  {
+    "slug": "pharma-moa-whiteboard",
+    "title_vi": "Bảng Trắng Bàn Tay Vẽ Cơ Chế Dược Lý",
+    "match": "vlkO_hmn1PY",
+    "reason": "Cả hai dùng bàn tay đi theo đầu nét vẽ. Bản gốc dùng giấy kem và sơ đồ phẳng. Biến thể chuyển sang bảng sáng, bút dạ và hình cắt lớp cho bài giảng cơ chế.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#FFFFFF",
+      "#131315",
+      "#39B7F6",
+      "#F3B4A7",
+      "#247E55",
+      "#8346B5",
+      "#C82B39"
+    ],
+    "base": "Whiteboard Hand",
+    "en": "Pharmacology MOA Whiteboard"
+  },
+  {
+    "slug": "machine-cutaway-3d",
+    "title_vi": "Mặt Cắt Máy Ủi & Xi-Lanh Thủy Lực 3D",
+    "match": null,
+    "reason": "Mô hình máy ủi 3D làm mờ nửa vỏ xi-lanh thủy lực, tách rời pít-tông và đổi chiều dòng dầu đỏ-xanh đẩy lưỡi ben; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#090A0C",
+      "#F4B633",
+      "#C6CDD2",
+      "#40C363",
+      "#169BFF",
+      "#FF5627"
+    ],
+    "base": "",
+    "en": "3D Engineering Cutaway"
+  },
+  {
+    "slug": "engineering-force-diagram",
+    "title_vi": "Biểu Đồ Lực & Phương Trình Dòng Chảy Ống 3D",
+    "match": null,
+    "reason": "Nền xanh dương đậm với ống thắt cổ chai chiếu trực giao 3D, mũi tên áp suất mặt cắt và phương trình Bernoulli; khác bài giảng 2D của _60iZXV4yEk.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#073782",
+      "#080F28",
+      "#900037",
+      "#49DEFF",
+      "#FFD458",
+      "#FAFCFF"
+    ],
+    "base": "",
+    "en": "Engineering Force Diagram"
+  },
+  {
+    "slug": "civic-infra-exploded",
+    "title_vi": "Tách Lớp Hạ Tầng Phố Thị & Cáp Biển 3D",
+    "match": null,
+    "reason": "Cảnh cắt lớp khu phố ven biển 3D nhấc mặt đường lộ cáp quang ngầm, rút lồng từng lớp vỏ cáp dọc trục và theo xung sáng xuyên Đại Tây Dương; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#041626",
+      "#126479",
+      "#73DDE8",
+      "#FF9845",
+      "#FFE0A1",
+      "#F6FAFF"
+    ],
+    "base": "",
+    "en": "Civic Infrastructure Exploded"
+  },
+  {
+    "slug": "structural-load-sketch",
+    "title_vi": "Giấy Kẻ Ô Kỹ Thuật & Mặt Cắt Tường Chắn 3D",
+    "match": null,
+    "reason": "Giấy kẻ ô cyan trên nền xanh biển kết hợp mặt cắt tường chắn bê tông xoay 3D, mũi tên áp lực đất và biểu đồ lực cắt-mô men; khác _60iZXV4yEk.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#0B4067",
+      "#1C618D",
+      "#A6592E",
+      "#D3D6D8",
+      "#FF493C",
+      "#FFE451",
+      "#79F591"
+    ],
+    "base": "",
+    "en": "Structural Load Sketches"
+  },
+  {
+    "slug": "industrial-flow-cutaway",
+    "title_vi": "Tháp Chưng Cất & Dòng Chảy Công Nghiệp 3D",
+    "match": null,
+    "reason": "Mặt cắt CAD 3D tháp lọc dầu phản chiếu ánh sáng studio giữa hai ly mẫu dầu thô-hổ phách với bọt khí và dòng lỏng chuyển động qua khay sàng; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#030608",
+      "#94DFE9",
+      "#D7DFE6",
+      "#FF941B",
+      "#FFF126"
+    ],
+    "base": "",
+    "en": "Industrial Flow Cutaway"
+  },
+  {
+    "slug": "nautical-diagram-cutaway",
+    "title_vi": "Mặt Cắt Tàu Ba Thân & Lực Đẩy Ác-si-mét 3D",
+    "match": null,
+    "reason": "Trên nền lưới biển xanh đậm, tàu ba thân chiếu trực giao cắt mặt cắt ngang khoang máy nghiêng mạn so sánh vector lực nổi và trọng lực; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#04224A",
+      "#007ACE",
+      "#67E5FF",
+      "#F6FBFF",
+      "#FF9827",
+      "#FF303A",
+      "#B5FF32"
+    ],
+    "base": "",
+    "en": "Nautical Engineering Cutaways"
+  },
+  {
+    "slug": "anatomy-orbit-tutorial",
+    "title_vi": "Bài Giảng Giải Phẫu Cơ Vai Xoay Vòng 3D",
+    "match": null,
+    "reason": "Camera trực giao 3D xoay tròn quanh khớp vai người, làm tan dần lớp cơ nông và tô vàng từng bó cơ xoay gắn xương; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#343C46",
+      "#B6C3D8",
+      "#F2E4CB",
+      "#AC3929",
+      "#FFDA43",
+      "#206E6B"
+    ],
+    "base": "",
+    "en": "3D Anatomy Orbit Tutorial"
+  },
+  {
+    "slug": "organ-physiology-anim",
+    "title_vi": "Mạch Máu, Ống Nghiệm & Van Tĩnh Mạch 3D",
+    "match": null,
+    "reason": "Trang trắng lồng mặt cắt mạch máu 3D có hồng cầu lõm hai mặt trôi qua, chuyển sang cốc thủy tinh tách lớp máu và van tĩnh mạch đóng mở ở chân; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#FFFFFF",
+      "#0D0306",
+      "#AA060D",
+      "#D9B078",
+      "#101010",
+      "#213EB2",
+      "#FEAA9C",
+      "#783B91",
+      "#4D767A"
+    ],
+    "base": "",
+    "en": "Clean Clinical Anatomy & Bloodflow"
+  },
+  {
+    "slug": "clinical-procedure-3d",
+    "title_vi": "Mô Phỏng Phẫu Thuật Sản Khoa 3D Theo 4 Giai Đoạn",
+    "match": null,
+    "reason": "Cận cảnh phẫu trường 3D tách lớp mô biến dạng không máu với dụng cụ kẹp cắt dây rốn, khâu đóng và thanh tiến trình 4 chặng; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#072A34",
+      "#12666B",
+      "#ECA378",
+      "#D87561",
+      "#FFF6E9"
+    ],
+    "base": "",
+    "en": "Clinical Procedures & Childbirth in 3D"
+  },
+  {
+    "slug": "cosmos-ambient-odyssey",
+    "title_vi": "Du Hành Thiên Hà Xoắn Ốc & Mạng Vũ Trụ 3D",
+    "match": null,
+    "reason": "Camera 3D trôi qua trường hạt sao lấp lánh, nhánh xoắn ốc thiên hà, sợi tơ vũ trụ quanh khoảng trống và thước đo đường kính vũ trụ; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#02040C",
+      "#235796",
+      "#91DFFF",
+      "#856ACD",
+      "#FE948E",
+      "#FFF6E9"
+    ],
+    "base": "",
+    "en": "Ambient Cosmos Odyssey"
+  },
+  {
+    "slug": "speculative-ship-systems",
+    "title_vi": "Mặt Cắt Hệ Thống Chiến Hạm Viễn Tưởng 3D",
+    "match": null,
+    "reason": "Phi thuyền 3D mở giáp lưng lộ lõi năng lượng và hai cuộn dây đồng nhấp nháy luân phiên kèm thanh lực đẩy đối xứng; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#FFCC00",
+      "#0A0B0D",
+      "#F9E3C7",
+      "#DA2139",
+      "#71E8FF",
+      "#F4F6F8"
+    ],
+    "base": "",
+    "en": "Speculative Ship Systems"
+  },
+  {
+    "slug": "canon-ship-turntable",
+    "title_vi": "Bệ Xoay Phi Thuyền Chở Hàng & Lưới Đo Khoảng Sáng 3D",
+    "match": null,
+    "reason": "Tàu kéo hàng viễn tưởng 3D sờn xước trên bệ xoay ánh sáng nhà chứa máy bay chuyển sang lưới đo trực giao 1m ghép khoang chứa hàng; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#101722",
+      "#718499",
+      "#D5D2BF",
+      "#EB4828",
+      "#FFC256"
+    ],
+    "base": "",
+    "en": "Cinematic Ship Turntable"
+  },
+  {
+    "slug": "globaldata-3d-scale",
+    "title_vi": "Sân Khấu Đen Phản Chiếu So Sánh Thiên Thể 3D",
+    "match": null,
+    "reason": "Phòng tối nền đen #000000 sàn xám phản chiếu phẳng, camera chạy ngang hàng mặt trăng và hành tinh 3D xếp tăng dần kích thước kèm số đường kính lơ lửng; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#000000",
+      "#545454",
+      "#343434",
+      "#C0B9B3",
+      "#BABDC4",
+      "#C3B09C",
+      "#F4F4F4"
+    ],
+    "base": "",
+    "en": "Dark Studio 3D Scale Arena"
+  },
+  {
+    "slug": "nasa-cosmos-sim",
+    "title_vi": "Mô Phỏng Kính Viễn Vọng & Đĩa Hố Đen NASA 3D",
+    "match": null,
+    "reason": "Kính thiên văn quỹ đạo 3D lướt qua rìa Trái Đất, cắt qua luồng hạt sao lưỡng cực tới đĩa bồi tụ hố đen bẻ cong ánh sáng; hoàn toàn mới.",
+    "group": "Khoa học và 3D",
+    "colors": [
+      "#060606",
+      "#1B1C30",
+      "#80604E",
+      "#9991B8",
+      "#E1D6E7",
+      "#F67720",
+      "#F9D972",
+      "#FDF8B1"
+    ],
+    "base": "",
+    "en": "Scientific Orbital & Space Simulation"
+  },
+  {
+    "slug": "domino-chain-3d",
+    "title_vi": "Chuỗi Domino Tăng Cấp Số Nhân 3D",
+    "match": null,
+    "reason": "Bi thép lăn trên thảm cỏ công viên đánh đổ quân domino 5 cm phóng đại dần tới khối 101 m ngang tầm tòa nhà với camera bám liên tục; hoàn toàn mới.",
+    "group": "Khóa học và sách",
+    "colors": [
+      "#D9DEDA",
+      "#596976",
+      "#EFD9AC",
+      "#908547",
+      "#91BEED",
+      "#22282D"
+    ],
+    "base": "",
+    "en": "Exponential Domino Chain"
+  },
+  {
+    "slug": "pareto-80-20-lever",
+    "title_vi": "Đòn Bẩy 80/20 & Biểu Đồ Tròn Trọng Lượng 3D",
+    "match": null,
+    "reason": "Chữ viết tay viền mực kèm biểu đồ tròn bật mảnh đỏ 20% chuyển sang đòn bẩy đồng thau trực giao 3D dùng 1 bi vàng nâng 4 tạ sắt; hoàn toàn mới.",
+    "group": "Khóa học và sách",
+    "colors": [
+      "#F8F8F8",
+      "#009ECC",
+      "#E9090B",
+      "#F5B638",
+      "#101013"
+    ],
+    "base": "",
+    "en": "Minimalist Productivity & Lever Diagram"
+  },
+  {
+    "slug": "desktop-stickman-studio",
+    "title_vi": "Người Que Đại Chiến Con Trỏ Chuột Trên Màn Hình",
+    "match": null,
+    "reason": "Người que 2D khớp IK nhảy qua lại giữa cửa sổ phần mềm vẽ và trình soạn mã, cướp công cụ vùng chọn để thu nhỏ con trỏ chuột; hoàn toàn mới.",
+    "group": "Khóa học và sách",
+    "colors": [
+      "#191732",
+      "#FF5724",
+      "#FFBD54",
+      "#10E6DC",
+      "#346CFA",
+      "#F8F5FF"
+    ],
+    "base": "",
+    "en": "Desktop Stickman Animation"
+  },
+  {
+    "slug": "mindset-minimal-ink",
+    "title_vi": "Tiểu Luận Tư Duy Nét Trắng Trên Nền Than Chì",
+    "match": null,
+    "reason": "Nét mực trắng đầu tròn rung nhẹ trên nền giấy than chì tối giản điểm màu san hô, kết hợp cân thăng bằng 3D và mê cung thu thẳng; khác hoàn toàn nhóm vẽ tay nền sáng.",
+    "group": "Khóa học và sách",
+    "colors": [
+      "#30302F",
+      "#FAF7EF",
+      "#FF6461",
+      "#B6B5AD",
+      "#454542"
+    ],
+    "base": "",
+    "en": "Minimal Ink Mindset Essays"
+  },
+  {
+    "slug": "stick-qa-history",
+    "title_vi": "Hỏi Đáp Lịch Sử Người Que Cắt Dán Trên Nền Xám Xanh",
+    "match": null,
+    "reason": "Nền xanh xám chia bố cục câu hỏi bên trên/trái với nhân vật cắt dán khớp nối đối thoại khô khan và bản đồ hình bóng ba màu; hoàn toàn mới.",
+    "group": "Khóa học và sách",
+    "colors": [
+      "#507B9D",
+      "#0B2B51",
+      "#FFFCF1",
+      "#D63245",
+      "#F9C34D",
+      "#17171D"
+    ],
+    "base": "",
+    "en": "Stick-Figure History Q&A"
+  },
+  {
+    "slug": "illustrated-civilization-story",
+    "title_vi": "Minh Họa Lịch Sử Nét Tay Trên Lưới Tối",
+    "match": null,
+    "reason": "Nền lưới cong tối #232726 vẽ nhân vật biểu cảm góc cạnh cắt bóng cứng kèm con dấu đá 3D xoay úp in xuống đất sét; khác hẳn bảng toán phấn xanh nmFZwhnmh_E.",
+    "group": "Khóa học và sách",
+    "colors": [
+      "#232726",
+      "#242328",
+      "#DCDCDC",
+      "#171219",
+      "#F3C441",
+      "#E6C68B",
+      "#BD2A3A",
+      "#27728B",
+      "#614B78"
+    ],
+    "base": "",
+    "en": "Hand-Drawn Chalkboard History"
+  },
+  {
+    "slug": "domain-knowledge-poster",
+    "title_vi": "Bản Đồ Tổng Quan Tri Thức Một Tờ Lớn",
+    "match": null,
+    "reason": "Toàn bộ video là một tấm áp phích vẽ tay nhiều vùng màu pastel nối bằng đường chấm, camera bay phóng to từ vùng này sang vùng khác và khoanh đỏ công thức; hoàn toàn mới.",
+    "group": "Khóa học và sách",
+    "colors": [
+      "#FFBDA8",
+      "#A9D9EF",
+      "#DAADE2",
+      "#ACD488",
+      "#FFF6DD",
+      "#211B23"
+    ],
+    "base": "",
+    "en": "Subject Map & Knowledge Poster"
+  },
+  {
+    "slug": "cgpgrey-stick-logic",
+    "title_vi": "Người Que Đầu Xám Giải Thích Logic & Bầu Cử",
+    "match": null,
+    "reason": "Nhân vật người que đầu bầu dục xám #D4D4D4 viền đen dày đeo dải ký hiệu di chuyển qua boong tàu và bãi cỏ kiểm phiếu với các cú cắt nhanh; khác người que đầu trắng 1iwKgzr_9Jc.",
+    "group": "Khóa học và sách",
+    "colors": [
+      "#050505",
+      "#D4D4D4",
+      "#B4B4B4",
+      "#393F49",
+      "#487EA4",
+      "#6C8F59",
+      "#183998",
+      "#C21223",
+      "#087458",
+      "#F9CE49"
+    ],
+    "base": "",
+    "en": "Monochrome Stick-Figure Logic"
+  },
+  {
+    "slug": "schooloflife-vintage-collage",
+    "title_vi": "Cắt Dán Giấy Cổ Điển Tâm Lý Triết Học",
+    "match": null,
+    "reason": "Bảng màu vàng mù tạt cổ điển với rối giấy cắt đặt trên ghế sofa, khung cảnh mở hộp, đĩa than nhảy kim và cú cắt khớp hình học; khác collage ảnh tư liệu tcLxITk5w1U.",
+    "group": "Khóa học và sách",
+    "colors": [
+      "#CE9E54",
+      "#F8D5B5",
+      "#8C4845",
+      "#8A6F42",
+      "#60493B",
+      "#C8ACDD",
+      "#F74F0E",
+      "#13E3CB",
+      "#0F0E0D",
+      "#FCFCFC"
+    ],
+    "base": "",
+    "en": "Vintage Paper-Collage Essay"
+  },
+  {
+    "slug": "quantum-fluid-shader",
+    "title_vi": "Trường Sóng Kim Loại Lỏng Óng Ánh GLSL",
+    "match": null,
+    "reason": "Shader bề mặt kim loại lỏng biến đổi pha giao thoa phủ toàn màn hình kết hợp vòng pha vector khóa tọa độ và thẻ kính tối giản; hoàn toàn mới.",
+    "group": "Thương hiệu",
+    "colors": [
+      "#0F1117",
+      "#1B1F2A",
+      "#38BDF8",
+      "#E2E8F0",
+      "#F59E0B"
+    ],
+    "base": "",
+    "en": "Iridescent Wavefield"
+  },
+  {
+    "slug": "swiss-kinetic",
+    "title_vi": "Poster Lưới Chữ Thụy Sĩ Chuyển Động",
+    "match": null,
+    "reason": "Giấy mỹ thuật #F4F1EA chia lưới cột đường kẻ đen 3px, mảng khối cam quốc tế/xanh cobalt và các dải chữ sans trượt ngược chiều nhau; hoàn toàn mới.",
+    "group": "Thương hiệu",
+    "colors": [
+      "#F4F1EA",
+      "#0D0D0D",
+      "#FF3B00",
+      "#2563EB",
+      "#78716C"
+    ],
+    "base": "",
+    "en": "Swiss Grid Typography"
+  },
+  {
+    "slug": "cyberpunk-glitch",
+    "title_vi": "Giao Diện Công Nghiệp Vàng Chói & Nhiễu RGB",
+    "match": null,
+    "reason": "Khung vát góc 45° đảo cực gắt giữa vàng rực #FCEE0A và đen #09090B kèm nhiễu xé kênh RGB và khối lõi 3D; không trùng bản tin công nghệ tối WCyljiQUKgs.",
+    "group": "Thương hiệu",
+    "colors": [
+      "#0F1117",
+      "#1B1F2A",
+      "#F43F5E",
+      "#22D3EE",
+      "#F8FAFC"
+    ],
+    "base": "",
+    "en": "Industrial Glitch HUD"
+  },
+  {
+    "slug": "liquid-glass-manifesto",
+    "title_vi": "Thấu Kính Thủy Tinh Lỏng & Tuyên Ngôn Serif 3D",
+    "match": null,
+    "reason": "Không gian trưng bày sáng alabaster treo hai quả cầu đỏ-xanh sau ba thấu kính thủy tinh quay làm khúc xạ biến dạng phối hợp chữ serif tối giản; hoàn toàn mới.",
+    "group": "Thương hiệu",
+    "colors": [
+      "#FBF9F5",
+      "#14161C",
+      "#E11D48",
+      "#93C5FD",
+      "#5A5E6B"
+    ],
+    "base": "",
+    "en": "Liquid Glass & Serif Manifesto"
+  },
+  {
+    "slug": "teded-editorial-cutout",
+    "title_vi": "Hoạt Hình Cắt Giấy Truyện Cổ Đa Lớp Parallax",
+    "match": null,
+    "reason": "Tranh cắt dán phẳng nhiều mảng màu đồng nhất có hạt giấy tĩnh và chuyển động thị sai đa lớp theo đường cong Bezier không lời thoại; khác mô hình giấy 3D đổ bóng mềm f_dI2_4B9Dw.",
+    "group": "Thương hiệu",
+    "colors": [
+      "#86AEA2",
+      "#5FB7A5",
+      "#A5AF9D",
+      "#5C6D45",
+      "#F4AC9C",
+      "#D76343",
+      "#B5DAE3",
+      "#DACD7E",
+      "#F3AF45",
+      "#272849",
+      "#321F19"
+    ],
+    "base": "",
+    "en": "Storybook Paper-Cut Animation"
+  },
+  {
+    "slug": "sports-telestrator",
+    "title_vi": "Phân Tích Chiến Thuật Sân Cỏ 3D Đóng Băng Khung Hình",
+    "match": null,
+    "reason": "Chân dung minh họa mở đầu cắt vào sân bóng phối cảnh 3D có quân cờ cầu thủ di chuyển, đóng băng khung hình vẽ mũi tên chuyền bóng và vật lý sút cầu môn; khác hẳn bảng tin tỷ số 5iA270GnFz8.",
+    "group": "Thương hiệu",
+    "colors": [
+      "#2BCE7D",
+      "#128455",
+      "#FFDA59",
+      "#101827",
+      "#F5FF40",
+      "#ED3651",
+      "#FFFEF2"
+    ],
+    "base": "",
+    "en": "3D Sports Tactical Telestrator"
+  },
+  {
+    "slug": "glb-3d-showcase",
+    "title_vi": "Trình Diễn Mô Hình .GLB Tự Nhập Trên Bệ Studio",
+    "match": null,
+    "reason": "Bệ kim loại tối noir-maquette tự chuẩn hóa khung bao Box3 và quét hoạt ảnh khung xương từ tệp .glb ngoài với camera xoay 5 điểm neo; hoàn toàn mới.",
+    "group": "Sản phẩm",
+    "colors": [
+      "#070D18",
+      "#46C2FF",
+      "#9FB7CE",
+      "#D98B4A",
+      "#EAF4FF"
+    ],
+    "base": "",
+    "en": "Showcase Your Own 3D Model"
+  }
+]

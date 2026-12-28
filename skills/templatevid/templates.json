@@ -1,0 +1,1436 @@
+[
+ {
+  "id": "sach-giay-bat-3d",
+  "name": "Sách Giấy Bật 3D",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-sach-giay-bat-3d.md"
+ },
+ {
+  "id": "mat-cat-ke-chuyen",
+  "name": "Mặt Cắt Kể Chuyện",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-mat-cat-ke-chuyen.md"
+ },
+ {
+  "id": "giay-bat-lat-keo",
+  "name": "Giấy Bật Lật Kèo",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-giay-bat-lat-keo.md"
+ },
+ {
+  "id": "roi-bong-ke-sach",
+  "name": "Rối Bóng Kể Sách",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-roi-bong-ke-sach.md"
+ },
+ {
+  "id": "nguoi-que",
+  "name": "Người Que",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-nguoi-que.md"
+ },
+ {
+  "id": "nguoi-manh-khanh",
+  "name": "Người Mảnh Khảnh",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-nguoi-manh-khanh.md"
+ },
+ {
+  "id": "nguoi-khoi-vuong",
+  "name": "Người Khối Vuông",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-nguoi-khoi-vuong.md"
+ },
+ {
+  "id": "phim-roblox-3d",
+  "name": "Phim Roblox 3D",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-phim-roblox-3d.md"
+ },
+ {
+  "id": "nguoi-hat-dau",
+  "name": "Người Hạt Đậu",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-nguoi-hat-dau.md"
+ },
+ {
+  "id": "san-khau-giay",
+  "name": "Sân Khấu Giấy",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-san-khau-giay.md"
+ },
+ {
+  "id": "mot-ngay-lam",
+  "name": "Một Ngày Làm…",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-mot-ngay-lam.md"
+ },
+ {
+  "id": "phu-thuy-clawd",
+  "name": "Phù Thủy Clawd",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-phu-thuy-clawd.md"
+ },
+ {
+  "id": "but-chi-ke-chuyen",
+  "name": "Bút Chì Kể Chuyện",
+  "group": "Kể Chuyện Như Phim",
+  "file": "vidai-but-chi-ke-chuyen.md"
+ },
+ {
+  "id": "video-nen-mo-dau",
+  "name": "Video Nền Mở Đầu",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-video-nen-mo-dau.md"
+ },
+ {
+  "id": "ai-tu-sang-tao-phong-cach",
+  "name": "AI tự sáng tạo phong cách",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-ai-tu-sang-tao-phong-cach.md"
+ },
+ {
+  "id": "khong-gian-spatial-flow",
+  "name": "Không gian spatial flow",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-khong-gian-spatial-flow.md"
+ },
+ {
+  "id": "phong-cach-pixel",
+  "name": "Phong Cách Pixel",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-phong-cach-pixel.md"
+ },
+ {
+  "id": "hien-thi-website-trong-video",
+  "name": "Hiển thị website trong video",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-hien-thi-website-trong-video.md"
+ },
+ {
+  "id": "video-tu-bai-viet",
+  "name": "Video từ bài viết",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-video-tu-bai-viet.md"
+ },
+ {
+  "id": "video-sang-co-anh-demo",
+  "name": "Video sáng có ảnh demo",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-video-sang-co-anh-demo.md"
+ },
+ {
+  "id": "video-toi-co-anh-demo",
+  "name": "Video tối có ảnh demo",
+  "group": "AI tự sáng tạo",
+  "file": "vidai-video-toi-co-anh-demo.md"
+ },
+ {
+  "id": "mau-01-lo-dien-san-pham",
+  "name": "Mẫu 01 · Lộ diện sản phẩm",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-01-lo-dien-san-pham.md"
+ },
+ {
+  "id": "mau-02-tinh-huong-ban-hang",
+  "name": "Mẫu 02 · Tình huống bán hàng",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-02-tinh-huong-ban-hang.md"
+ },
+ {
+  "id": "mau-03-kham-pha-san-pham",
+  "name": "Mẫu 03 · Khám phá sản phẩm",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-03-kham-pha-san-pham.md"
+ },
+ {
+  "id": "mau-04-ke-trung-bay-bien-tap",
+  "name": "Mẫu 04 · Kệ trưng bày biên tập",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-04-ke-trung-bay-bien-tap.md"
+ },
+ {
+  "id": "mau-05-san-khau-hinh-khoi",
+  "name": "Mẫu 05 · Sân khấu hình khối",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-05-san-khau-hinh-khoi.md"
+ },
+ {
+  "id": "mau-06-tour-showroom-lien-tuc",
+  "name": "Mẫu 06 · Tour showroom liên tục",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-06-tour-showroom-lien-tuc.md"
+ },
+ {
+  "id": "mau-07-khung-anh-bien-tap",
+  "name": "Mẫu 07 · Khung ảnh biên tập",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-07-khung-anh-bien-tap.md"
+ },
+ {
+  "id": "mau-08-studio-anh-sang-tu-nhien",
+  "name": "Mẫu 08 · Studio ánh sáng tự nhiên",
+  "group": "Bán Hàng - Affiliate",
+  "file": "vidai-mau-08-studio-anh-sang-tu-nhien.md"
+ },
+ {
+  "id": "land-map",
+  "name": "Land Map",
+  "group": "Bất động sản",
+  "file": "vidai-land-map.md"
+ },
+ {
+  "id": "bds-dan-sinh-sang",
+  "name": "BĐS dân sinh sáng",
+  "group": "Bất động sản",
+  "file": "vidai-bds-dan-sinh-sang.md"
+ },
+ {
+  "id": "real-estate-atlas",
+  "name": "Real Estate Atlas",
+  "group": "Bất động sản",
+  "file": "vidai-real-estate-atlas.md"
+ },
+ {
+  "id": "residential-atelier",
+  "name": "Residential Atelier",
+  "group": "Bất động sản",
+  "file": "vidai-residential-atelier.md"
+ },
+ {
+  "id": "residential-form-study",
+  "name": "Residential Form Study",
+  "group": "Bất động sản",
+  "file": "vidai-residential-form-study.md"
+ },
+ {
+  "id": "residential-exhibition",
+  "name": "Residential Exhibition",
+  "group": "Bất động sản",
+  "file": "vidai-residential-exhibition.md"
+ },
+ {
+  "id": "bds-do-thi-toi",
+  "name": "BĐS đô thị tối",
+  "group": "Bất động sản",
+  "file": "vidai-bds-do-thi-toi.md"
+ },
+ {
+  "id": "kien-truc-nha-o",
+  "name": "Kiến trúc, nhà ở",
+  "group": "Bất động sản",
+  "file": "vidai-kien-truc-nha-o.md"
+ },
+ {
+  "id": "plex-light-kien-truc",
+  "name": "Plex light kiến trúc",
+  "group": "Bất động sản",
+  "file": "vidai-plex-light-kien-truc.md"
+ },
+ {
+  "id": "cinematic-light",
+  "name": "Cinematic Light",
+  "group": "Nhân sinh - Cuộc đời",
+  "file": "vidai-cinematic-light.md"
+ },
+ {
+  "id": "cinematic-dark",
+  "name": "Cinematic Dark",
+  "group": "Nhân sinh - Cuộc đời",
+  "file": "vidai-cinematic-dark.md"
+ },
+ {
+  "id": "cinematic-dark-background",
+  "name": "Cinematic dark background",
+  "group": "Nhân sinh - Cuộc đời",
+  "file": "vidai-cinematic-dark-background.md"
+ },
+ {
+  "id": "podcast-ke-chuyen",
+  "name": "Podcast kể chuyện",
+  "group": "Nhân sinh - Cuộc đời",
+  "file": "vidai-podcast-ke-chuyen.md"
+ },
+ {
+  "id": "painted-reveal",
+  "name": "Painted Reveal",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-painted-reveal.md"
+ },
+ {
+  "id": "painted-reveal-landscape",
+  "name": "Painted Reveal Landscape",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-painted-reveal-landscape.md"
+ },
+ {
+  "id": "whiteboard-hand",
+  "name": "Whiteboard Hand",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-whiteboard-hand.md"
+ },
+ {
+  "id": "whiteboard-stream",
+  "name": "Whiteboard Stream",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-whiteboard-stream.md"
+ },
+ {
+  "id": "whiteboard-stream-landscape",
+  "name": "Whiteboard Stream Landscape",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-whiteboard-stream-landscape.md"
+ },
+ {
+  "id": "whiteboard-sketch",
+  "name": "Whiteboard Sketch",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-whiteboard-sketch.md"
+ },
+ {
+  "id": "paper-sketch",
+  "name": "Paper Sketch",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-paper-sketch.md"
+ },
+ {
+  "id": "paper-hand",
+  "name": "Paper Hand",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-paper-hand.md"
+ },
+ {
+  "id": "illustrated-paper-clean",
+  "name": "Illustrated Paper Clean",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-illustrated-paper-clean.md"
+ },
+ {
+  "id": "illustrated-paper-textured",
+  "name": "Illustrated Paper Textured",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-illustrated-paper-textured.md"
+ },
+ {
+  "id": "folk-storybook",
+  "name": "Folk Storybook",
+  "group": "Vẽ Tay Kể Chuyện",
+  "file": "vidai-folk-storybook.md"
+ },
+ {
+  "id": "paper-cut-story",
+  "name": "Paper Cut Story",
+  "group": "Nghệ Thuật Thị Giác",
+  "file": "vidai-paper-cut-story.md"
+ },
+ {
+  "id": "morph-story",
+  "name": "Morph Story",
+  "group": "Nghệ Thuật Thị Giác",
+  "file": "vidai-morph-story.md"
+ },
+ {
+  "id": "morph-flow",
+  "name": "Morph Flow",
+  "group": "Nghệ Thuật Thị Giác",
+  "file": "vidai-morph-flow.md"
+ },
+ {
+  "id": "paper-diorama",
+  "name": "Paper Diorama",
+  "group": "Nghệ Thuật Thị Giác",
+  "file": "vidai-paper-diorama.md"
+ },
+ {
+  "id": "comparison-girl-light",
+  "name": "Comparison Girl Light",
+  "group": "So Sánh",
+  "file": "vidai-comparison-girl-light.md"
+ },
+ {
+  "id": "comparison-boy-dark",
+  "name": "Comparison Boy Dark",
+  "group": "So Sánh",
+  "file": "vidai-comparison-boy-dark.md"
+ },
+ {
+  "id": "comparison-dog-paper",
+  "name": "Comparison Dog Paper",
+  "group": "So Sánh",
+  "file": "vidai-comparison-dog-paper.md"
+ },
+ {
+  "id": "comparison-cat-paper",
+  "name": "Comparison Cat Paper",
+  "group": "So Sánh",
+  "file": "vidai-comparison-cat-paper.md"
+ },
+ {
+  "id": "comparison-mantis-paper",
+  "name": "Comparison Mantis Paper",
+  "group": "So Sánh",
+  "file": "vidai-comparison-mantis-paper.md"
+ },
+ {
+  "id": "comparison-panda-paper",
+  "name": "Comparison Panda Paper",
+  "group": "So Sánh",
+  "file": "vidai-comparison-panda-paper.md"
+ },
+ {
+  "id": "atlas-hoat-hinh",
+  "name": "Atlas Hoạt Hình",
+  "group": "Địa Lý - Chính Trị",
+  "file": "vidai-atlas-hoat-hinh.md"
+ },
+ {
+  "id": "geopolitical-map",
+  "name": "Geopolitical Map",
+  "group": "Địa Lý - Chính Trị",
+  "file": "vidai-geopolitical-map.md"
+ },
+ {
+  "id": "fullscreen-geopolitical-map",
+  "name": "Fullscreen Geopolitical Map",
+  "group": "Địa Lý - Chính Trị",
+  "file": "vidai-fullscreen-geopolitical-map.md"
+ },
+ {
+  "id": "living-atlas",
+  "name": "Living Atlas",
+  "group": "Địa Lý - Chính Trị",
+  "file": "vidai-living-atlas.md"
+ },
+ {
+  "id": "antique-atlas",
+  "name": "Antique Atlas",
+  "group": "Địa Lý - Chính Trị",
+  "file": "vidai-antique-atlas.md"
+ },
+ {
+  "id": "human-mindful-calm",
+  "name": "Human Mindful Calm",
+  "group": "An Nhiên - Thanh Tịnh",
+  "file": "vidai-human-mindful-calm.md"
+ },
+ {
+  "id": "human-healing-editorial",
+  "name": "Human Healing Editorial",
+  "group": "An Nhiên - Thanh Tịnh",
+  "file": "vidai-human-healing-editorial.md"
+ },
+ {
+  "id": "thoi-su-tone-sang",
+  "name": "Thời sự tone sáng",
+  "group": "Thời sự",
+  "file": "vidai-thoi-su-tone-sang.md"
+ },
+ {
+  "id": "thoi-su-tone-toi",
+  "name": "Thời sự tone tối",
+  "group": "Thời sự",
+  "file": "vidai-thoi-su-tone-toi.md"
+ },
+ {
+  "id": "thoi-su-anh-slide",
+  "name": "Thời sự ảnh slide",
+  "group": "Thời sự",
+  "file": "vidai-thoi-su-anh-slide.md"
+ },
+ {
+  "id": "crimson-timeline",
+  "name": "Crimson Timeline",
+  "group": "Thời sự",
+  "file": "vidai-crimson-timeline.md"
+ },
+ {
+  "id": "blue-headline",
+  "name": "Blue Headline",
+  "group": "Thời sự",
+  "file": "vidai-blue-headline.md"
+ },
+ {
+  "id": "ember-frame",
+  "name": "Ember Frame",
+  "group": "Thời sự",
+  "file": "vidai-ember-frame.md"
+ },
+ {
+  "id": "midnight-line",
+  "name": "Midnight Line",
+  "group": "Thời sự",
+  "file": "vidai-midnight-line.md"
+ },
+ {
+  "id": "modern-news-canvas",
+  "name": "Modern News Canvas",
+  "group": "Thời sự",
+  "file": "vidai-modern-news-canvas.md"
+ },
+ {
+  "id": "tap-chi-giai-tri",
+  "name": "Tạp chí giải trí",
+  "group": "Giải trí",
+  "file": "vidai-tap-chi-giai-tri.md"
+ },
+ {
+  "id": "premiere-giai-tri",
+  "name": "Premiere giải trí",
+  "group": "Giải trí",
+  "file": "vidai-premiere-giai-tri.md"
+ },
+ {
+  "id": "the-thao-tone-toi",
+  "name": "Thể thao tone tối",
+  "group": "Thể thao",
+  "file": "vidai-the-thao-tone-toi.md"
+ },
+ {
+  "id": "the-thao-briefing-sang",
+  "name": "Thể thao briefing sáng",
+  "group": "Thể thao",
+  "file": "vidai-the-thao-briefing-sang.md"
+ },
+ {
+  "id": "beauty-editorial-light",
+  "name": "Beauty Editorial Light",
+  "group": "Sức khỏe - Làm đẹp",
+  "file": "vidai-beauty-editorial-light.md"
+ },
+ {
+  "id": "beauty-luxury-noir",
+  "name": "Beauty Luxury Noir",
+  "group": "Sức khỏe - Làm đẹp",
+  "file": "vidai-beauty-luxury-noir.md"
+ },
+ {
+  "id": "suc-khoe-briefing",
+  "name": "Sức khỏe briefing",
+  "group": "Sức khỏe - Làm đẹp",
+  "file": "vidai-suc-khoe-briefing.md"
+ },
+ {
+  "id": "canh-bao-suc-khoe",
+  "name": "Cảnh báo sức khỏe",
+  "group": "Sức khỏe - Làm đẹp",
+  "file": "vidai-canh-bao-suc-khoe.md"
+ },
+ {
+  "id": "terminal-kinh-doanh",
+  "name": "Terminal kinh doanh",
+  "group": "Tài chính",
+  "file": "vidai-terminal-kinh-doanh.md"
+ },
+ {
+  "id": "so-cai-tai-chinh",
+  "name": "Sổ cái tài chính",
+  "group": "Tài chính",
+  "file": "vidai-so-cai-tai-chinh.md"
+ },
+ {
+  "id": "forex-story",
+  "name": "Forex Story",
+  "group": "Tài chính",
+  "file": "vidai-forex-story.md"
+ },
+ {
+  "id": "stock-story",
+  "name": "Stock Story",
+  "group": "Tài chính",
+  "file": "vidai-stock-story.md"
+ },
+ {
+  "id": "crypto-signal-lab",
+  "name": "Crypto Signal Lab",
+  "group": "Tài chính",
+  "file": "vidai-crypto-signal-lab.md"
+ },
+ {
+  "id": "multi-asset-chart",
+  "name": "Multi-Asset Chart",
+  "group": "Tài chính",
+  "file": "vidai-multi-asset-chart.md"
+ },
+ {
+  "id": "postcard-du-lich",
+  "name": "Postcard du lịch",
+  "group": "Du lịch",
+  "file": "vidai-postcard-du-lich.md"
+ },
+ {
+  "id": "cam-nang-du-lich",
+  "name": "Cẩm nang du lịch",
+  "group": "Du lịch",
+  "file": "vidai-cam-nang-du-lich.md"
+ },
+ {
+  "id": "showroom-xe-toi",
+  "name": "Showroom xe tối",
+  "group": "Xe cộ",
+  "file": "vidai-showroom-xe-toi.md"
+ },
+ {
+  "id": "thi-truong-xe-sang",
+  "name": "Thị trường xe sáng",
+  "group": "Xe cộ",
+  "file": "vidai-thi-truong-xe-sang.md"
+ },
+ {
+  "id": "auto-grand-touring",
+  "name": "Auto Grand Touring",
+  "group": "Xe cộ",
+  "file": "vidai-auto-grand-touring.md"
+ },
+ {
+  "id": "giao-duc-briefing",
+  "name": "Giáo dục briefing",
+  "group": "Giáo dục",
+  "file": "vidai-giao-duc-briefing.md"
+ },
+ {
+  "id": "campus-bulletin",
+  "name": "Campus bulletin",
+  "group": "Giáo dục",
+  "file": "vidai-campus-bulletin.md"
+ },
+ {
+  "id": "chemistry-lab",
+  "name": "Chemistry Lab",
+  "group": "Giáo dục",
+  "file": "vidai-chemistry-lab.md"
+ },
+ {
+  "id": "physics-lab",
+  "name": "Physics Lab",
+  "group": "Giáo dục",
+  "file": "vidai-physics-lab.md"
+ },
+ {
+  "id": "math-chalkboard",
+  "name": "Math Chalkboard",
+  "group": "Giáo dục",
+  "file": "vidai-math-chalkboard.md"
+ },
+ {
+  "id": "math-lesson-light",
+  "name": "Math Lesson Light",
+  "group": "Giáo dục",
+  "file": "vidai-math-lesson-light.md"
+ },
+ {
+  "id": "math-lesson-dark",
+  "name": "Math Lesson Dark",
+  "group": "Giáo dục",
+  "file": "vidai-math-lesson-dark.md"
+ },
+ {
+  "id": "cong-nghe-nen-toi",
+  "name": "Công nghệ nền tối",
+  "group": "Công nghệ",
+  "file": "vidai-cong-nghe-nen-toi.md"
+ },
+ {
+  "id": "cong-nghe-sang-sach",
+  "name": "Công nghệ sáng sạch",
+  "group": "Công nghệ",
+  "file": "vidai-cong-nghe-sang-sach.md"
+ },
+ {
+  "id": "macbook-3d-showcase",
+  "name": "Mở Hộp Laptop Titan 3D",
+  "group": "Sản phẩm",
+  "file": "macbook-3d-showcase.md"
+ },
+ {
+  "id": "saas-spatial-tour",
+  "name": "Tham Quan Giao Diện Kính Mờ 3D",
+  "group": "Sản phẩm",
+  "file": "saas-spatial-tour.md"
+ },
+ {
+  "id": "iphone-spatial-reel",
+  "name": "Phòng Chụp Điện Thoại 3D",
+  "group": "Sản phẩm",
+  "file": "iphone-spatial-reel.md"
+ },
+ {
+  "id": "spatial-command-k",
+  "name": "Thanh Tìm Kiếm Lệnh ⌘K Phát Sáng",
+  "group": "Sản phẩm",
+  "file": "spatial-command-k.md"
+ },
+ {
+  "id": "github-3d-skyline",
+  "name": "Đô Thị Tháp Commit 3D",
+  "group": "Sản phẩm",
+  "file": "github-3d-skyline.md"
+ },
+ {
+  "id": "bento-keynote",
+  "name": "Lưới Bento Keynote Ban Ngày",
+  "group": "Sản phẩm",
+  "file": "bento-keynote.md"
+ },
+ {
+  "id": "product-hunt-teaser",
+  "name": "Giới Thiệu Ra Mắt Sản Phẩm Mới",
+  "group": "Sản phẩm",
+  "file": "product-hunt-teaser.md"
+ },
+ {
+  "id": "before-after-ux-slider",
+  "name": "Thanh Trượt So Sánh Giao Diện Trước/Sau",
+  "group": "Sản phẩm",
+  "file": "before-after-ux-slider.md"
+ },
+ {
+  "id": "pricing-tier-magnet",
+  "name": "Bệ Trình Diễn Bảng Giá SaaS 3D",
+  "group": "Sản phẩm",
+  "file": "pricing-tier-magnet.md"
+ },
+ {
+  "id": "founder-mrr-milestone",
+  "name": "Cột Mốc Doanh Thu Trên Sổ Sapphire 3D",
+  "group": "Sản phẩm",
+  "file": "founder-mrr-milestone.md"
+ },
+ {
+  "id": "kinetic-stomp-drums",
+  "name": "Chữ Đập Nhịp Đảo Màu Toàn Màn Hình",
+  "group": "Video ngắn",
+  "file": "kinetic-stomp-drums.md"
+ },
+ {
+  "id": "social-thread-viral",
+  "name": "Bóc Tách Chuỗi Bài Đăng & Tin Nhắn 3D",
+  "group": "Video ngắn",
+  "file": "social-thread-viral.md"
+ },
+ {
+  "id": "year-wrapped-recap",
+  "name": "Tổng Kết Năm Phong Cách Wrapped",
+  "group": "Video ngắn",
+  "file": "year-wrapped-recap.md"
+ },
+ {
+  "id": "satire-punch-explainer",
+  "name": "Hài Châm Biếm Người Que & Domino 3D",
+  "group": "Video ngắn",
+  "file": "satire-punch-explainer.md"
+ },
+ {
+  "id": "quiz-countdown-hook",
+  "name": "Câu Đố Đếm Ngược 5 Giây Gấp Giấy 3D",
+  "group": "Video ngắn",
+  "file": "quiz-countdown-hook.md"
+ },
+ {
+  "id": "receipt-expose-scroll",
+  "name": "Cuộn Hóa Đơn Tính Tiền Khoanh Đỏ",
+  "group": "Video ngắn",
+  "file": "receipt-expose-scroll.md"
+ },
+ {
+  "id": "day30-challenge-tracker",
+  "name": "Bảng Điểm Thử Thách 30 Ngày Lật Ô Gỗ",
+  "group": "Video ngắn",
+  "file": "day30-challenge-tracker.md"
+ },
+ {
+  "id": "quote-highlighter-reel",
+  "name": "Gạch Chân Trích Dẫn Trên Sách Vải 3D",
+  "group": "Video ngắn",
+  "file": "quote-highlighter-reel.md"
+ },
+ {
+  "id": "viral-retention-hook",
+  "name": "Giọt Nước Tua Ngược & Biểu Đồ Giữ Chân",
+  "group": "Video ngắn",
+  "file": "viral-retention-hook.md"
+ },
+ {
+  "id": "casually-minimal-doodle",
+  "name": "Người Que Nguệch Ngoạc Mặt Lạnh",
+  "group": "Video ngắn",
+  "file": "casually-minimal-doodle.md"
+ },
+ {
+  "id": "infographics-flat-motion",
+  "name": "Hoạt Hình Vector Phẳng Đa Cảnh",
+  "group": "Video ngắn",
+  "file": "infographics-flat-motion.md"
+ },
+ {
+  "id": "agent-swarm-orch",
+  "name": "Trung Tâm Điều Phối Đa Tác Tử AI",
+  "group": "AI và công nghệ",
+  "file": "agent-swarm-orch.md"
+ },
+ {
+  "id": "cinema-code-diff",
+  "name": "So Sánh Diff Mã Nguồn & Biểu Đồ Lửa",
+  "group": "AI và công nghệ",
+  "file": "cinema-code-diff.md"
+ },
+ {
+  "id": "cli-terminal-launch",
+  "name": "Dòng Lệnh Terminal Kính Mờ",
+  "group": "AI và công nghệ",
+  "file": "cli-terminal-launch.md"
+ },
+ {
+  "id": "llm-transformer-3d",
+  "name": "Ma Trận Thần Kinh & Toán Học 3D",
+  "group": "AI và công nghệ",
+  "file": "llm-transformer-3d.md"
+ },
+ {
+  "id": "system-arch-iso",
+  "name": "Sơ Đồ Kiến Trúc Đám Mây Isometric",
+  "group": "AI và công nghệ",
+  "file": "system-arch-iso.md"
+ },
+ {
+  "id": "algorithm-manim-canvas",
+  "name": "Trực Quan Hóa Sóng Tìm Đường Thuật Toán",
+  "group": "AI và công nghệ",
+  "file": "algorithm-manim-canvas.md"
+ },
+ {
+  "id": "intuitive-3d-physics",
+  "name": "Mô Hình Mạch Điện & Vật Lý 3D Nền Đen",
+  "group": "AI và công nghệ",
+  "file": "intuitive-3d-physics.md"
+ },
+ {
+  "id": "kinetic-data-poster",
+  "name": "Poster Dữ Liệu Chuyển Động",
+  "group": "AI và công nghệ",
+  "file": "kinetic-data-poster.md"
+ },
+ {
+  "id": "stat-chart-race",
+  "name": "Đua Thanh Xếp Hạng Dữ Liệu",
+  "group": "AI và công nghệ",
+  "file": "stat-chart-race.md"
+ },
+ {
+  "id": "ai-risk-creature-fable",
+  "name": "Ngụ Ngôn Sinh Vật Thí Nghiệm Tư Tưởng",
+  "group": "AI và công nghệ",
+  "file": "ai-risk-creature-fable.md"
+ },
+ {
+  "id": "ai-automation-pipeline",
+  "name": "Cỗ Máy Bi Lăn Quy Trình Tự Động 3D",
+  "group": "AI và công nghệ",
+  "file": "ai-automation-pipeline.md"
+ },
+ {
+  "id": "old-vs-new-workflow",
+  "name": "Đường Ống Rối vs Ray Thẳng 3D",
+  "group": "AI và công nghệ",
+  "file": "old-vs-new-workflow.md"
+ },
+ {
+  "id": "prompt-to-profit-loop",
+  "name": "Bánh Đà Vòng Lặp Đa Kênh 3D",
+  "group": "AI và công nghệ",
+  "file": "prompt-to-profit-loop.md"
+ },
+ {
+  "id": "side-hustle-scoreboard",
+  "name": "Bảng Điểm So Sánh Mô Hình ROI",
+  "group": "AI và công nghệ",
+  "file": "side-hustle-scoreboard.md"
+ },
+ {
+  "id": "api-cost-showdown",
+  "name": "Xé Hóa Đơn SaaS Đối Chiếu Cân Đồng 3D",
+  "group": "AI và công nghệ",
+  "file": "api-cost-showdown.md"
+ },
+ {
+  "id": "local-vs-cloud-stack",
+  "name": "So Sánh Kiến Trúc Đám Mây & GPU Nội Bộ 3D",
+  "group": "AI và công nghệ",
+  "file": "local-vs-cloud-stack.md"
+ },
+ {
+  "id": "tool-stack-blueprint",
+  "name": "Bản Vẽ Tách Lớp 4 Tấm Kính Axonometric",
+  "group": "AI và công nghệ",
+  "file": "tool-stack-blueprint.md"
+ },
+ {
+  "id": "branch-hardware-3d",
+  "name": "Phẫu Thuật Bo Mạch & Chip Silicon 3D",
+  "group": "AI và công nghệ",
+  "file": "branch-hardware-3d.md"
+ },
+ {
+  "id": "coldfusion-empire",
+  "name": "Phim Tài Liệu Công Nghệ Đa Chất Liệu",
+  "group": "Phim tài liệu",
+  "file": "coldfusion-empire.md"
+ },
+ {
+  "id": "vox-halftone",
+  "name": "Bản Đồ Địa Hình Báo Chí & Phóng Đại Halftone",
+  "group": "Phim tài liệu",
+  "file": "vox-halftone.md"
+ },
+ {
+  "id": "magnates-corkboard",
+  "name": "Bảng Ghim Điều Tra Chỉ Đỏ 3D",
+  "group": "Phim tài liệu",
+  "file": "magnates-corkboard.md"
+ },
+ {
+  "id": "split-timeline-heist",
+  "name": "Tái Hiện Vụ Vượt Ngục Hai Luồng Đồng Bộ 3D",
+  "group": "Phim tài liệu",
+  "file": "split-timeline-heist.md"
+ },
+ {
+  "id": "sunnyv2-rise-fall",
+  "name": "Tài Liệu Thăng Trầm & Nút Vàng Vỡ 3D",
+  "group": "Phim tài liệu",
+  "file": "sunnyv2-rise-fall.md"
+ },
+ {
+  "id": "aviation-blackbox-radar",
+  "name": "Radar Hàng Không & Hộp Đen 3D",
+  "group": "Phim tài liệu",
+  "file": "aviation-blackbox-radar.md"
+ },
+ {
+  "id": "fern-3d-crime-room",
+  "name": "Hiện Trường Vụ Án Isometric Tối 3D",
+  "group": "Phim tài liệu",
+  "file": "fern-3d-crime-room.md"
+ },
+ {
+  "id": "ponzi-pyramid-collapse",
+  "name": "Kim Tự Tháp Kính Đa Cấp Sụp Đổ 3D",
+  "group": "Phim tài liệu",
+  "file": "ponzi-pyramid-collapse.md"
+ },
+ {
+  "id": "dayone-docu-essay",
+  "name": "Tiểu Luận Nét Xám & Điểm Đỏ Đơn Sắc",
+  "group": "Phim tài liệu",
+  "file": "dayone-docu-essay.md"
+ },
+ {
+  "id": "aviation-design-chronicle",
+  "name": "Mặt Cắt Máy Bay Vùng Cực 3D",
+  "group": "Phim tài liệu",
+  "file": "aviation-design-chronicle.md"
+ },
+ {
+  "id": "kento-bento-blueprint",
+  "name": "Bảng Phân Cảnh Vụ Trộm Nét Mực & Giấy Hạt",
+  "group": "Phim tài liệu",
+  "file": "kento-bento-blueprint.md"
+ },
+ {
+  "id": "lemmino-noir-dossier",
+  "name": "Hồ Sơ Bí Ẩn Tối Giản & Mô Hình Thạch Cao 3D",
+  "group": "Phim tài liệu",
+  "file": "lemmino-noir-dossier.md"
+ },
+ {
+  "id": "epichistory-3d-campaign",
+  "name": "Chiến Dịch Lịch Sử Biển Bão Cel & 3D",
+  "group": "Phim tài liệu",
+  "file": "epichistory-3d-campaign.md"
+ },
+ {
+  "id": "macmave-3d-mystery",
+  "name": "Cảnh Đêm Đèn Pha Trực Thăng 3D",
+  "group": "Phim tài liệu",
+  "file": "macmave-3d-mystery.md"
+ },
+ {
+  "id": "3d-globe-network",
+  "name": "Mạng Cáp Quang Ngầm & Vệ Tinh Địa Cầu 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "3d-globe-network.md"
+ },
+ {
+  "id": "geopolitics-chokepoint",
+  "name": "Địa Cầu Giấy Nổi & Eo Biển Hàng Hải 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "geopolitics-chokepoint.md"
+ },
+ {
+  "id": "wealth-compounding",
+  "name": "Két Sắt Đồng Thau & Dòng Tiền Sankey 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "wealth-compounding.md"
+ },
+ {
+  "id": "macro-cycle-clock",
+  "name": "Hệ Bánh Răng Đồng Kinh Tế Vĩ Mô 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "macro-cycle-clock.md"
+ },
+ {
+  "id": "rich-vs-broke-cashflow",
+  "name": "Dòng Tiền Hai Ngã Đô Thị Song Song 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "rich-vs-broke-cashflow.md"
+ },
+ {
+  "id": "inflation-basket-shrink",
+  "name": "Giỏ Hàng Siêu Thị & Cân Cơ Học 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "inflation-basket-shrink.md"
+ },
+ {
+  "id": "spotlight-map-flyover",
+  "name": "Bản Đồ Địa Hình Đèn Pha Đảo Hải Đảo 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "spotlight-map-flyover.md"
+ },
+ {
+  "id": "empire-territory-timelapse",
+  "name": "Bản Đồ Mở Rộng Mạng Lưới Kho Vận 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "empire-territory-timelapse.md"
+ },
+ {
+  "id": "battle-map-tactics",
+  "name": "Bản Đồ Sa Bàn Chiến Thuật Khối Quân 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "battle-map-tactics.md"
+ },
+ {
+  "id": "billion-dark-cinema",
+  "name": "Triết Lý Tích Lũy Quân Cờ & Đồng Hồ Cát 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "billion-dark-cinema.md"
+ },
+ {
+  "id": "metro-line-growth",
+  "name": "Bản Đồ Mạng Lưới Tàu Điện Phát Triển Theo Năm",
+  "group": "Tài chính và bản đồ",
+  "file": "metro-line-growth.md"
+ },
+ {
+  "id": "ops-room-track",
+  "name": "Hải Đồ Phòng Tác Chiến Đêm & Đồng Hồ GMT",
+  "group": "Tài chính và bản đồ",
+  "file": "ops-room-track.md"
+ },
+ {
+  "id": "military-toe-cards",
+  "name": "Thẻ Biên Chế & Sơ Đồ Cây Trang Bị Quân Sự",
+  "group": "Tài chính và bản đồ",
+  "file": "military-toe-cards.md"
+ },
+ {
+  "id": "siege-fortress-diagram",
+  "name": "Bản Đồ Vây Thành Nghiêng Khối & Mặt Cắt Pháo Đài",
+  "group": "Tài chính và bản đồ",
+  "file": "siege-fortress-diagram.md"
+ },
+ {
+  "id": "naval-convoy-chart",
+  "name": "Hải Đồ Đoàn Tàu Hộ Tống & Góc Nhìn Máy Bay",
+  "group": "Tài chính và bản đồ",
+  "file": "naval-convoy-chart.md"
+ },
+ {
+  "id": "polity-year-morph",
+  "name": "Bản Đồ Biên Giới Chính Trị Biến Đổi Từng Năm",
+  "group": "Tài chính và bản đồ",
+  "file": "polity-year-morph.md"
+ },
+ {
+  "id": "empire-rank-timeline",
+  "name": "Bản Đồ Kết Hợp Thanh Xếp Hạng Diện Tích Đế Quốc",
+  "group": "Tài chính và bản đồ",
+  "file": "empire-rank-timeline.md"
+ },
+ {
+  "id": "border-microcartography",
+  "name": "Kính Lúp Vi Địa Lý & So Sánh Hình Dáng Quốc Gia",
+  "group": "Tài chính và bản đồ",
+  "file": "border-microcartography.md"
+ },
+ {
+  "id": "geo-puzzle-diagram",
+  "name": "Bản Đồ Đố So Sánh Hai Thời Kỳ & Mặt Cắt Bồi Tụ",
+  "group": "Tài chính và bản đồ",
+  "file": "geo-puzzle-diagram.md"
+ },
+ {
+  "id": "nation-animated-chronicle",
+  "name": "Sân Khấu Rèm Nhung & Bản Đồ Lịch Sử Nghiêng 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "nation-animated-chronicle.md"
+ },
+ {
+  "id": "rise-fall-map-essay",
+  "name": "Nhân Vật Nét Đậm & Bản Đồ Đổi Màu Lãnh Thổ",
+  "group": "Tài chính và bản đồ",
+  "file": "rise-fall-map-essay.md"
+ },
+ {
+  "id": "ancient-civ-mapboard",
+  "name": "Bảng Bản Đồ Văn Minh Cổ Đại & Chân Dung Mực",
+  "group": "Tài chính và bản đồ",
+  "file": "ancient-civ-mapboard.md"
+ },
+ {
+  "id": "token-senate-diagram",
+  "name": "Sơ Đồ Quân Cờ Vuông Bỏ Phiếu Viện Nguyên Lão",
+  "group": "Tài chính và bản đồ",
+  "file": "token-senate-diagram.md"
+ },
+ {
+  "id": "flotilla-track-diagram",
+  "name": "Hải Đồ Hải Chiến Nền Xanh Đậm & Vệt Tàu",
+  "group": "Tài chính và bản đồ",
+  "file": "flotilla-track-diagram.md"
+ },
+ {
+  "id": "finance-diorama-3d",
+  "name": "Tiểu Cảnh Tài Chính Nhiều Lớp & Chứng Khoán Cổ",
+  "group": "Tài chính và bản đồ",
+  "file": "finance-diorama-3d.md"
+ },
+ {
+  "id": "polymatter-vector-econ",
+  "name": "Đồ Họa Kinh Tế Vector Pastel & Cắt Khớp Bánh Xe",
+  "group": "Tài chính và bản đồ",
+  "file": "polymatter-vector-econ.md"
+ },
+ {
+  "id": "realdata-3d-columns",
+  "name": "So Sánh Chiều Cao Tượng Đài & Tháp Kính 3D",
+  "group": "Tài chính và bản đồ",
+  "file": "realdata-3d-columns.md"
+ },
+ {
+  "id": "bazbattles-war-parchment",
+  "name": "Bản Đồ Giấy Da Đỏ Tía & Tượng Bán Thân Chiến Trận",
+  "group": "Tài chính và bản đồ",
+  "file": "bazbattles-war-parchment.md"
+ },
+ {
+  "id": "eastory-frontline-map",
+  "name": "Bản Đồ Chiến Tuyến Di Chuyển Theo Ngày",
+  "group": "Tài chính và bản đồ",
+  "file": "eastory-frontline-map.md"
+ },
+ {
+  "id": "geohistory-map-chronicle",
+  "name": "Bản Đồ Phẳng Diễn Biến Biên Giới & Thẻ Sự Kiện",
+  "group": "Tài chính và bản đồ",
+  "file": "geohistory-map-chronicle.md"
+ },
+ {
+  "id": "oversimplified-history-stage",
+  "name": "Kịch Hài Nhân Vật Chibi & Bản Đồ Chiến Tranh",
+  "group": "Tài chính và bản đồ",
+  "file": "oversimplified-history-stage.md"
+ },
+ {
+  "id": "blackhole-glsl",
+  "name": "Hố Đen Tương Đối Tính GLSL",
+  "group": "Khoa học và 3D",
+  "file": "blackhole-glsl.md"
+ },
+ {
+  "id": "exploded-3d",
+  "name": "Phẫu Thuật Nút Tính Toán Tản Nhiệt Lỏng 3D",
+  "group": "Khoa học và 3D",
+  "file": "exploded-3d.md"
+ },
+ {
+  "id": "kurzgesagt-cosmos",
+  "name": "Khoa Học Vector Phẳng Rực Rỡ Kurzgesagt",
+  "group": "Khoa học và 3D",
+  "file": "kurzgesagt-cosmos.md"
+ },
+ {
+  "id": "bio-cellular-micro",
+  "name": "Giải Phẫu Nội Tạng & Tế Bào Tuyến Tụy 3D",
+  "group": "Khoa học và 3D",
+  "file": "bio-cellular-micro.md"
+ },
+ {
+  "id": "wealth-scale-skyscraper",
+  "name": "So Sánh Khối Tiền Tỷ Đô Quy Mô Đô Thị 3D",
+  "group": "Khoa học và 3D",
+  "file": "wealth-scale-skyscraper.md"
+ },
+ {
+  "id": "dopamine-brain-spike",
+  "name": "Khớp Thần Kinh Dopamine & Đường Cong Phản Ứng 3D",
+  "group": "Khoa học và 3D",
+  "file": "dopamine-brain-spike.md"
+ },
+ {
+  "id": "clean-vector-explainer",
+  "name": "Vector Tối Giản Nhân Vật Chạy & Công Tắc Lò Xo",
+  "group": "Khoa học và 3D",
+  "file": "clean-vector-explainer.md"
+ },
+ {
+  "id": "motorsport-crash-replay",
+  "name": "Tái Hiện Va Chạm Xe Đua 3D & Dải Khí Động",
+  "group": "Khoa học và 3D",
+  "file": "motorsport-crash-replay.md"
+ },
+ {
+  "id": "heritage-architecture-walk",
+  "name": "Dạo Bước Quần Thể Kiến Trúc La Mã 3D",
+  "group": "Khoa học và 3D",
+  "file": "heritage-architecture-walk.md"
+ },
+ {
+  "id": "amerra-medical-3d",
+  "name": "Mặt Cắt Mô Y Tế & Hạt Phun Mũi 3D",
+  "group": "Khoa học và 3D",
+  "file": "amerra-medical-3d.md"
+ },
+ {
+  "id": "ancient-athens-3d",
+  "name": "Tái Dựng Đền Parthenon Cổ Đại 3D",
+  "group": "Khoa học và 3D",
+  "file": "ancient-athens-3d.md"
+ },
+ {
+  "id": "astrum-space-odyssey",
+  "name": "Phiêu Lưu Hành Tinh Không Gian Sâu 3D",
+  "group": "Khoa học và 3D",
+  "file": "astrum-space-odyssey.md"
+ },
+ {
+  "id": "cellular-bio-3d",
+  "name": "Thế Giới Vi Mô Tế Bào & Động Cơ ATP Phát Sáng 3D",
+  "group": "Khoa học và 3D",
+  "file": "cellular-bio-3d.md"
+ },
+ {
+  "id": "crash-physics-3d",
+  "name": "Mô Phỏng Quỹ Đạo & Va Chạm Xe Trong Hầm 3D",
+  "group": "Khoa học và 3D",
+  "file": "crash-physics-3d.md"
+ },
+ {
+  "id": "evolution-agent-blobs",
+  "name": "Mô Phỏng Tiến Hóa Sinh Vật Giọt Nước 3D",
+  "group": "Khoa học và 3D",
+  "file": "evolution-agent-blobs.md"
+ },
+ {
+  "id": "hoog-3d-monolith",
+  "name": "Công Trình Cầu Nâng Thủy Lực Phong Cách Hoog 3D",
+  "group": "Khoa học và 3D",
+  "file": "hoog-3d-monolith.md"
+ },
+ {
+  "id": "lesics-engineering-3d",
+  "name": "Mổ Xẻ Động Cơ Không Chổi Than & Từ Trường 3D",
+  "group": "Khoa học và 3D",
+  "file": "lesics-engineering-3d.md"
+ },
+ {
+  "id": "science-scale-journeys",
+  "name": "Hành Trình Tỷ Lệ Từ Máy Bay Đến Vũ Trụ 3D",
+  "group": "Khoa học và 3D",
+  "file": "science-scale-journeys.md"
+ },
+ {
+  "id": "pharma-moa-whiteboard",
+  "name": "Bảng Trắng Bàn Tay Vẽ Cơ Chế Dược Lý",
+  "group": "Khoa học và 3D",
+  "file": "pharma-moa-whiteboard.md"
+ },
+ {
+  "id": "machine-cutaway-3d",
+  "name": "Mặt Cắt Máy Ủi & Xi-Lanh Thủy Lực 3D",
+  "group": "Khoa học và 3D",
+  "file": "machine-cutaway-3d.md"
+ },
+ {
+  "id": "engineering-force-diagram",
+  "name": "Biểu Đồ Lực & Phương Trình Dòng Chảy Ống 3D",
+  "group": "Khoa học và 3D",
+  "file": "engineering-force-diagram.md"
+ },
+ {
+  "id": "civic-infra-exploded",
+  "name": "Tách Lớp Hạ Tầng Phố Thị & Cáp Biển 3D",
+  "group": "Khoa học và 3D",
+  "file": "civic-infra-exploded.md"
+ },
+ {
+  "id": "structural-load-sketch",
+  "name": "Giấy Kẻ Ô Kỹ Thuật & Mặt Cắt Tường Chắn 3D",
+  "group": "Khoa học và 3D",
+  "file": "structural-load-sketch.md"
+ },
+ {
+  "id": "industrial-flow-cutaway",
+  "name": "Tháp Chưng Cất & Dòng Chảy Công Nghiệp 3D",
+  "group": "Khoa học và 3D",
+  "file": "industrial-flow-cutaway.md"
+ },
+ {
+  "id": "nautical-diagram-cutaway",
+  "name": "Mặt Cắt Tàu Ba Thân & Lực Đẩy Ác-si-mét 3D",
+  "group": "Khoa học và 3D",
+  "file": "nautical-diagram-cutaway.md"
+ },
+ {
+  "id": "anatomy-orbit-tutorial",
+  "name": "Bài Giảng Giải Phẫu Cơ Vai Xoay Vòng 3D",
+  "group": "Khoa học và 3D",
+  "file": "anatomy-orbit-tutorial.md"
+ },
+ {
+  "id": "organ-physiology-anim",
+  "name": "Mạch Máu, Ống Nghiệm & Van Tĩnh Mạch 3D",
+  "group": "Khoa học và 3D",
+  "file": "organ-physiology-anim.md"
+ },
+ {
+  "id": "clinical-procedure-3d",
+  "name": "Mô Phỏng Phẫu Thuật Sản Khoa 3D Theo 4 Giai Đoạn",
+  "group": "Khoa học và 3D",
+  "file": "clinical-procedure-3d.md"
+ },
+ {
+  "id": "cosmos-ambient-odyssey",
+  "name": "Du Hành Thiên Hà Xoắn Ốc & Mạng Vũ Trụ 3D",
+  "group": "Khoa học và 3D",
+  "file": "cosmos-ambient-odyssey.md"
+ },
+ {
+  "id": "speculative-ship-systems",
+  "name": "Mặt Cắt Hệ Thống Chiến Hạm Viễn Tưởng 3D",
+  "group": "Khoa học và 3D",
+  "file": "speculative-ship-systems.md"
+ },
+ {
+  "id": "canon-ship-turntable",
+  "name": "Bệ Xoay Phi Thuyền Chở Hàng & Lưới Đo Khoảng Sáng 3D",
+  "group": "Khoa học và 3D",
+  "file": "canon-ship-turntable.md"
+ },
+ {
+  "id": "globaldata-3d-scale",
+  "name": "Sân Khấu Đen Phản Chiếu So Sánh Thiên Thể 3D",
+  "group": "Khoa học và 3D",
+  "file": "globaldata-3d-scale.md"
+ },
+ {
+  "id": "nasa-cosmos-sim",
+  "name": "Mô Phỏng Kính Viễn Vọng & Đĩa Hố Đen NASA 3D",
+  "group": "Khoa học và 3D",
+  "file": "nasa-cosmos-sim.md"
+ },
+ {
+  "id": "domino-chain-3d",
+  "name": "Chuỗi Domino Tăng Cấp Số Nhân 3D",
+  "group": "Khóa học và sách",
+  "file": "domino-chain-3d.md"
+ },
+ {
+  "id": "pareto-80-20-lever",
+  "name": "Đòn Bẩy 80/20 & Biểu Đồ Tròn Trọng Lượng 3D",
+  "group": "Khóa học và sách",
+  "file": "pareto-80-20-lever.md"
+ },
+ {
+  "id": "desktop-stickman-studio",
+  "name": "Người Que Đại Chiến Con Trỏ Chuột Trên Màn Hình",
+  "group": "Khóa học và sách",
+  "file": "desktop-stickman-studio.md"
+ },
+ {
+  "id": "mindset-minimal-ink",
+  "name": "Tiểu Luận Tư Duy Nét Trắng Trên Nền Than Chì",
+  "group": "Khóa học và sách",
+  "file": "mindset-minimal-ink.md"
+ },
+ {
+  "id": "stick-qa-history",
+  "name": "Hỏi Đáp Lịch Sử Người Que Cắt Dán Trên Nền Xám Xanh",
+  "group": "Khóa học và sách",
+  "file": "stick-qa-history.md"
+ },
+ {
+  "id": "illustrated-civilization-story",
+  "name": "Minh Họa Lịch Sử Nét Tay Trên Lưới Tối",
+  "group": "Khóa học và sách",
+  "file": "illustrated-civilization-story.md"
+ },
+ {
+  "id": "domain-knowledge-poster",
+  "name": "Bản Đồ Tổng Quan Tri Thức Một Tờ Lớn",
+  "group": "Khóa học và sách",
+  "file": "domain-knowledge-poster.md"
+ },
+ {
+  "id": "cgpgrey-stick-logic",
+  "name": "Người Que Đầu Xám Giải Thích Logic & Bầu Cử",
+  "group": "Khóa học và sách",
+  "file": "cgpgrey-stick-logic.md"
+ },
+ {
+  "id": "schooloflife-vintage-collage",
+  "name": "Cắt Dán Giấy Cổ Điển Tâm Lý Triết Học",
+  "group": "Khóa học và sách",
+  "file": "schooloflife-vintage-collage.md"
+ },
+ {
+  "id": "quantum-fluid-shader",
+  "name": "Trường Sóng Kim Loại Lỏng Óng Ánh GLSL",
+  "group": "Thương hiệu",
+  "file": "quantum-fluid-shader.md"
+ },
+ {
+  "id": "swiss-kinetic",
+  "name": "Poster Lưới Chữ Thụy Sĩ Chuyển Động",
+  "group": "Thương hiệu",
+  "file": "swiss-kinetic.md"
+ },
+ {
+  "id": "cyberpunk-glitch",
+  "name": "Giao Diện Công Nghiệp Vàng Chói & Nhiễu RGB",
+  "group": "Thương hiệu",
+  "file": "cyberpunk-glitch.md"
+ },
+ {
+  "id": "liquid-glass-manifesto",
+  "name": "Thấu Kính Thủy Tinh Lỏng & Tuyên Ngôn Serif 3D",
+  "group": "Thương hiệu",
+  "file": "liquid-glass-manifesto.md"
+ },
+ {
+  "id": "teded-editorial-cutout",
+  "name": "Hoạt Hình Cắt Giấy Truyện Cổ Đa Lớp Parallax",
+  "group": "Thương hiệu",
+  "file": "teded-editorial-cutout.md"
+ },
+ {
+  "id": "sports-telestrator",
+  "name": "Phân Tích Chiến Thuật Sân Cỏ 3D Đóng Băng Khung Hình",
+  "group": "Thương hiệu",
+  "file": "sports-telestrator.md"
+ },
+ {
+  "id": "glb-3d-showcase",
+  "name": "Trình Diễn Mô Hình .GLB Tự Nhập Trên Bệ Studio",
+  "group": "Sản phẩm",
+  "file": "glb-3d-showcase.md"
+ }
+]

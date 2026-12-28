@@ -1,0 +1,32 @@
+{
+  "template": "macbook-3d-showcase",
+  "brand": "Titan",
+  "html": "titan.html",
+  "seconds": 20,
+  "aspect": "9:16",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "scenes": [
+    {
+      "start": 0,
+      "title": "Mở Nắp Đón Ngày Mới",
+      "caption": "Nhẹ nhàng mở nắp chiếc Titan trên bệ sáng, sẵn sàng cho ngày mới."
+    },
+    {
+      "start": 5,
+      "title": "Dải Xanh Trên Màn Hình",
+      "caption": "Dải xanh uốn lượn mượt mà trên màn hình, khơi mở dòng chảy ý tưởng."
+    },
+    {
+      "start": 10,
+      "title": "Vỏ Kim Loại & Bàn Phím",
+      "caption": "Vỏ kim loại tinh gọn ôm lấy bàn phím, cho từng nhịp chạm nhẹ nhàng."
+    },
+    {
+      "start": 15,
+      "title": "Trọn Vẹn Nét Thanh Lịch",
+      "caption": "Trọn vẹn nét thanh lịch của Titan, sẵn sàng đồng hành cùng bạn."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "templatevid-render",
+  "version": "1.0.0",
+  "dependencies": {
+    "three": "0.170.0",
+    "playwright-core": "1.65.2"
+  },
+  "private": true
+}

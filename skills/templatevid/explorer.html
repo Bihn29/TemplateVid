@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TemplateVid</title><link rel="stylesheet" href="/ui/app.css"><link rel="icon" href="data:,"></head>
+<body>
+<header class="top">
+<a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 7Q3 1 9 4L29 15Q34 18 29 21L9 32Q3 35 3 29Z" fill="#afa7ff"/><path d="M10 6Q10 0 16 4L33 14Q38 18 33 22L16 32Q10 36 10 30Z" fill="#5145d8"/><path d="M16 11L28 18L16 25Z" fill="white"/></svg>TemplateVid</a>
+<nav aria-label="Thư viện"><a href="/" id="home" data-icon="video">Video mẫu</a><a href="/explainer" id="styles" data-icon="layers">Phong cách</a><a href="/saved" id="saved" data-icon="bookmark">Đã lưu <small id="totalSaved"></small></a></nav>
+<div class="actions"><a class="help" data-icon="book" href="/doi-giong" target="_blank" rel="noopener" title="Hướng dẫn đổi giọng" aria-label="Hướng dẫn đổi giọng"><span>Đổi giọng</span></a><a class="primary" href="/skills/templatevid.full.zip" download data-icon="download" aria-label="Tải Skill tổng" title="Tải Skill tổng"><span>Tải Skill tổng</span></a></div>
+</header>
+<aside><h2 id="sideName">Chủ đề</h2><div id="topics"></div></aside>
+<div class="space">
+<div class="tools"><h1 id="title"></h1><div class="controls">
+<label class="search" data-icon="search"><input id="find" type="search" aria-label="Tìm mẫu" placeholder="Tìm mẫu, chủ đề, Skill…" autocomplete="off"><kbd>/</kbd></label>
+<select id="topic" aria-label="Chủ đề"></select>
+<select id="source" aria-label="Lọc theo loại"></select>
+</div></div>
+<main></main></div>
+<dialog aria-labelledby="name">
+<div class="detail">
+<div id="player"></div>
+<div class="info">
+<div class="heading"><span id="category"></span><button id="saveItem" aria-label="Lưu mẫu"></button><button id="close" aria-label="Đóng" data-icon="close"></button></div>
+<h2 id="name"></h2><p id="description"></p>
+<div id="quick">
+<div class="pick"><label for="idea">Tạo video bằng một câu</label><select id="platform" aria-label="Chọn công cụ AI"><option>Codex</option><option>Claude Code</option><option>Antigravity</option></select></div>
+<input id="idea" autocomplete="off" placeholder="Nhập chủ đề hoặc yêu cầu của bạn" maxlength="2000">
+<label class="review"><input type="checkbox" id="review"> Duyệt kịch bản và cảnh trước khi xuất</label>
+<textarea readonly id="call" aria-label="Câu lệnh gọi TemplateVid" rows="2"></textarea>
+<small>Đã cài Skill tổng? Chọn Sao chép lệnh. Nếu chưa cài, dùng Toàn bộ Skill.</small>
+</div><div id="tags"></div>
+<div id="purpose"><b>Phù hợp cho</b><p id="best"></p></div>
+<p id="related"></p>
+<details id="skillPanel"><summary id="skillName"></summary><small id="status"></small>
+<textarea readonly id="skillText" aria-label="Nội dung Skill"></textarea></details>
+<details id="guide">
+<summary>Cài Skill để dùng lại</summary>
+<p><a href="/skills/templatevid.full.zip" download>Tải Skill tổng</a> và giải nén trong dự án bạn muốn làm video. Trên Windows, mở Cai-TemplateVid.cmd một lần rồi mở lại dự án đó trong AI. Máy cần Python 3.10 trở lên. Lần dựng đầu có thể cần tải thêm thư viện.</p><b>Nếu chỉ muốn cài mẫu này</b>
+
+
+<p>1. Tải ZIP và giải nén. Chép thư mục chứa SKILL.md vào thư mục cá nhân dưới đây. Nếu đã có bản cũ, hãy sao lưu trước.</p>
+<code id="directory"></code>
+<p>2. Kiểm tra đường dẫn sau khi chép.</p>
+<code id="filePath"></code>
+<p>3. Mở phiên mới và gọi Skill kèm chủ đề của bạn.</p>
+<code id="invoke"></code>
+<a id="docs" target="_blank" rel="noopener">Tài liệu chính thức ↗</a>
+</details>
+
+<p id="hint"></p>
+<div id="copyResult" role="status"></div><p id="importStatus" role="status"></p>
+<footer><input type="file" id="original" accept=".mp4,.webm" hidden>
+<button id="upload">Nhập video gốc</button><a id="saveZip" data-icon="download" download>Tải ZIP</a><button id="use" title="Sao chép toàn bộ nội dung Skill" data-icon="copy">Toàn bộ Skill</button><button id="callButton" class="primary" data-icon="copy">Sao chép lệnh</button></footer>
+</div></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script>const videos=[]</script>
+<script src="/ui/app.js"></script></body></html>

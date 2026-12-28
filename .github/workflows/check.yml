@@ -1,0 +1,14 @@
+name: TemplateVid
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B -X utf8 skills/check.py
+      - run: node --check ui/app.js
+      - run: node --check skills/templatevid/scripts/render.cjs

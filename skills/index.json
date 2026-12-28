@@ -1,0 +1,426 @@
+{
+  "wbI2v_GK1UE": {
+    "name": "vidai-sach-giay-bat-3d",
+    "status": "draft"
+  },
+  "NSPGc9brjcw": {
+    "name": "vidai-mat-cat-ke-chuyen",
+    "status": "draft"
+  },
+  "wOM_I8LDy7I": {
+    "name": "vidai-giay-bat-lat-keo",
+    "status": "draft"
+  },
+  "iVlaDRYSXp8": {
+    "name": "vidai-roi-bong-ke-sach",
+    "status": "draft"
+  },
+  "1iwKgzr_9Jc": {
+    "name": "vidai-nguoi-que",
+    "status": "draft"
+  },
+  "oRELxij1lMI": {
+    "name": "vidai-nguoi-manh-khanh",
+    "status": "draft"
+  },
+  "jwVUUDaNbzo": {
+    "name": "vidai-nguoi-khoi-vuong",
+    "status": "draft"
+  },
+  "upaWfDaOTIg": {
+    "name": "vidai-phim-roblox-3d",
+    "status": "draft"
+  },
+  "ilneRYj7wfI": {
+    "name": "vidai-nguoi-hat-dau",
+    "status": "draft"
+  },
+  "Y9O-YpKYCRE": {
+    "name": "vidai-san-khau-giay",
+    "status": "sampled"
+  },
+  "B6oGy5LgsqI": {
+    "name": "vidai-mot-ngay-lam",
+    "status": "draft"
+  },
+  "2UhI0KaSKas": {
+    "name": "vidai-phu-thuy-clawd",
+    "status": "draft"
+  },
+  "qZlJE76JpUI": {
+    "name": "vidai-but-chi-ke-chuyen",
+    "status": "draft"
+  },
+  "7l0iC7BApXk": {
+    "name": "vidai-video-nen-mo-dau",
+    "status": "draft"
+  },
+  "KmRW6-uIJ4w": {
+    "name": "vidai-ai-tu-sang-tao-phong-cach",
+    "status": "draft"
+  },
+  "jrm2kktPfdk": {
+    "name": "vidai-khong-gian-spatial-flow",
+    "status": "draft"
+  },
+  "jCVp5dgYfwA": {
+    "name": "vidai-phong-cach-pixel",
+    "status": "draft"
+  },
+  "LbLoDFJ2HWY": {
+    "name": "vidai-hien-thi-website-trong-video",
+    "status": "draft"
+  },
+  "q5MKxSIf25c": {
+    "name": "vidai-video-tu-bai-viet",
+    "status": "draft"
+  },
+  "6vY3Jk_uuag": {
+    "name": "vidai-video-sang-co-anh-demo",
+    "status": "draft"
+  },
+  "8fDlWTh1Aps": {
+    "name": "vidai-video-toi-co-anh-demo",
+    "status": "draft"
+  },
+  "g-XiwqhwArw": {
+    "name": "vidai-mau-01-lo-dien-san-pham",
+    "status": "draft"
+  },
+  "a5aahKydz7U": {
+    "name": "vidai-mau-02-tinh-huong-ban-hang",
+    "status": "draft"
+  },
+  "tYTWECxBIAU": {
+    "name": "vidai-mau-03-kham-pha-san-pham",
+    "status": "draft"
+  },
+  "ehohv0wRkNE": {
+    "name": "vidai-mau-04-ke-trung-bay-bien-tap",
+    "status": "draft"
+  },
+  "3qjtyJdS64s": {
+    "name": "vidai-mau-05-san-khau-hinh-khoi",
+    "status": "draft"
+  },
+  "foRnT0SZgYI": {
+    "name": "vidai-mau-06-tour-showroom-lien-tuc",
+    "status": "draft"
+  },
+  "3hOYNBSIe-4": {
+    "name": "vidai-mau-07-khung-anh-bien-tap",
+    "status": "draft"
+  },
+  "rxH0EZdPbdc": {
+    "name": "vidai-mau-08-studio-anh-sang-tu-nhien",
+    "status": "draft"
+  },
+  "wRdPxa-q7Oc": {
+    "name": "vidai-land-map",
+    "status": "draft"
+  },
+  "oWXeXEG4DjM": {
+    "name": "vidai-bds-dan-sinh-sang",
+    "status": "draft"
+  },
+  "oKoCSVckzo8": {
+    "name": "vidai-real-estate-atlas",
+    "status": "draft"
+  },
+  "TG9d0RW_qBg": {
+    "name": "vidai-residential-atelier",
+    "status": "draft"
+  },
+  "tArh7eFGw94": {
+    "name": "vidai-residential-form-study",
+    "status": "draft"
+  },
+  "b9hNCULCM0o": {
+    "name": "vidai-residential-exhibition",
+    "status": "draft"
+  },
+  "3PlZF9UgwYA": {
+    "name": "vidai-bds-do-thi-toi",
+    "status": "draft"
+  },
+  "jmtRTzCkomQ": {
+    "name": "vidai-kien-truc-nha-o",
+    "status": "draft"
+  },
+  "aCypXXAuRFU": {
+    "name": "vidai-plex-light-kien-truc",
+    "status": "draft"
+  },
+  "CptuxfOQE78": {
+    "name": "vidai-cinematic-light",
+    "status": "draft"
+  },
+  "a1_Ku9_M-8w": {
+    "name": "vidai-cinematic-dark",
+    "status": "draft"
+  },
+  "jtjmvrfvCvI": {
+    "name": "vidai-cinematic-dark-background",
+    "status": "draft"
+  },
+  "iBJx52DkWA0": {
+    "name": "vidai-podcast-ke-chuyen",
+    "status": "draft"
+  },
+  "g38Zz1UOLW0": {
+    "name": "vidai-painted-reveal",
+    "status": "draft"
+  },
+  "t5ShRnx9B78": {
+    "name": "vidai-painted-reveal-landscape",
+    "status": "draft"
+  },
+  "vlkO_hmn1PY": {
+    "name": "vidai-whiteboard-hand",
+    "status": "draft"
+  },
+  "dq9hc_NOmxc": {
+    "name": "vidai-whiteboard-stream",
+    "status": "draft"
+  },
+  "I7BSFj61o3Y": {
+    "name": "vidai-whiteboard-stream-landscape",
+    "status": "draft"
+  },
+  "3bT9MDNHJNI": {
+    "name": "vidai-whiteboard-sketch",
+    "status": "draft"
+  },
+  "2tn7E4kNX18": {
+    "name": "vidai-paper-sketch",
+    "status": "draft"
+  },
+  "j4WQBCMpDAA": {
+    "name": "vidai-paper-hand",
+    "status": "draft"
+  },
+  "-WvLRe_6cuA": {
+    "name": "vidai-illustrated-paper-clean",
+    "status": "draft"
+  },
+  "Do-En9LBoFc": {
+    "name": "vidai-illustrated-paper-textured",
+    "status": "draft"
+  },
+  "vhIIdWQZuzQ": {
+    "name": "vidai-folk-storybook",
+    "status": "draft"
+  },
+  "tcLxITk5w1U": {
+    "name": "vidai-paper-cut-story",
+    "status": "draft"
+  },
+  "f2f268I6wgw": {
+    "name": "vidai-morph-story",
+    "status": "draft"
+  },
+  "RuQQFCZdqWU": {
+    "name": "vidai-morph-flow",
+    "status": "draft"
+  },
+  "f_dI2_4B9Dw": {
+    "name": "vidai-paper-diorama",
+    "status": "draft"
+  },
+  "xsHKtta0Sb8": {
+    "name": "vidai-comparison-girl-light",
+    "status": "sampled"
+  },
+  "s-lb7yYL6_Y": {
+    "name": "vidai-comparison-boy-dark",
+    "status": "sampled"
+  },
+  "UsRwUnFxbW0": {
+    "name": "vidai-comparison-dog-paper",
+    "status": "sampled"
+  },
+  "u5eClSUQXQU": {
+    "name": "vidai-comparison-cat-paper",
+    "status": "sampled"
+  },
+  "NbUipOcMDmg": {
+    "name": "vidai-comparison-mantis-paper",
+    "status": "sampled"
+  },
+  "MhGpg_x3dZA": {
+    "name": "vidai-comparison-panda-paper",
+    "status": "sampled"
+  },
+  "hP3iQxbT3GM": {
+    "name": "vidai-atlas-hoat-hinh",
+    "status": "draft"
+  },
+  "NTcgg_5owFk": {
+    "name": "vidai-geopolitical-map",
+    "status": "draft"
+  },
+  "XuUJ7mJI6kE": {
+    "name": "vidai-fullscreen-geopolitical-map",
+    "status": "draft"
+  },
+  "LcxaUR-DGjk": {
+    "name": "vidai-living-atlas",
+    "status": "draft"
+  },
+  "eq4iXVjRGsQ": {
+    "name": "vidai-antique-atlas",
+    "status": "draft"
+  },
+  "VCUaps-s8ZA": {
+    "name": "vidai-human-mindful-calm",
+    "status": "draft"
+  },
+  "HFxWsH3BLBw": {
+    "name": "vidai-human-healing-editorial",
+    "status": "draft"
+  },
+  "_uPcoENe5GI": {
+    "name": "vidai-thoi-su-tone-sang",
+    "status": "draft"
+  },
+  "wz9cPy_O0DM": {
+    "name": "vidai-thoi-su-tone-toi",
+    "status": "draft"
+  },
+  "ZoVYD0YvqzM": {
+    "name": "vidai-thoi-su-anh-slide",
+    "status": "draft"
+  },
+  "BtxTuo9n4Dc": {
+    "name": "vidai-crimson-timeline",
+    "status": "draft"
+  },
+  "Qyl514spSRg": {
+    "name": "vidai-blue-headline",
+    "status": "draft"
+  },
+  "kQrPP_yT2h4": {
+    "name": "vidai-ember-frame",
+    "status": "draft"
+  },
+  "rCXkIsv69Yw": {
+    "name": "vidai-midnight-line",
+    "status": "draft"
+  },
+  "VxbOg3ImUjM": {
+    "name": "vidai-modern-news-canvas",
+    "status": "draft"
+  },
+  "6hpgNln92O4": {
+    "name": "vidai-tap-chi-giai-tri",
+    "status": "draft"
+  },
+  "AHHqgsILDio": {
+    "name": "vidai-premiere-giai-tri",
+    "status": "draft"
+  },
+  "5iA270GnFz8": {
+    "name": "vidai-the-thao-tone-toi",
+    "status": "draft"
+  },
+  "GJwgQ-AVFbU": {
+    "name": "vidai-the-thao-briefing-sang",
+    "status": "draft"
+  },
+  "0Pd1jNWQzOM": {
+    "name": "vidai-beauty-editorial-light",
+    "status": "draft"
+  },
+  "hdrEKZpVJHs": {
+    "name": "vidai-beauty-luxury-noir",
+    "status": "draft"
+  },
+  "mmqHlbAM8sc": {
+    "name": "vidai-suc-khoe-briefing",
+    "status": "draft"
+  },
+  "Gwv4lALPKzE": {
+    "name": "vidai-canh-bao-suc-khoe",
+    "status": "draft"
+  },
+  "zPK7aKkKjfk": {
+    "name": "vidai-terminal-kinh-doanh",
+    "status": "draft"
+  },
+  "fnDEg5-JR0I": {
+    "name": "vidai-so-cai-tai-chinh",
+    "status": "draft"
+  },
+  "8GjIp392kEE": {
+    "name": "vidai-forex-story",
+    "status": "draft"
+  },
+  "P6-mc-lu4Dk": {
+    "name": "vidai-stock-story",
+    "status": "draft"
+  },
+  "ViheSbww6TA": {
+    "name": "vidai-crypto-signal-lab",
+    "status": "draft"
+  },
+  "Os9AlwZrCvA": {
+    "name": "vidai-multi-asset-chart",
+    "status": "draft"
+  },
+  "yfTvxZbuzHg": {
+    "name": "vidai-postcard-du-lich",
+    "status": "draft"
+  },
+  "8QL-ErCuqGc": {
+    "name": "vidai-cam-nang-du-lich",
+    "status": "draft"
+  },
+  "B8aXxk-CPkE": {
+    "name": "vidai-showroom-xe-toi",
+    "status": "draft"
+  },
+  "itfRawjPb_M": {
+    "name": "vidai-thi-truong-xe-sang",
+    "status": "draft"
+  },
+  "76_OzWnCR6s": {
+    "name": "vidai-auto-grand-touring",
+    "status": "draft"
+  },
+  "a2PZtVXurP4": {
+    "name": "vidai-giao-duc-briefing",
+    "status": "draft"
+  },
+  "25zA0Q4Qpf0": {
+    "name": "vidai-campus-bulletin",
+    "status": "draft"
+  },
+  "--Wbjfza5Ss": {
+    "name": "vidai-chemistry-lab",
+    "status": "draft"
+  },
+  "_60iZXV4yEk": {
+    "name": "vidai-physics-lab",
+    "status": "draft"
+  },
+  "nmFZwhnmh_E": {
+    "name": "vidai-math-chalkboard",
+    "status": "draft"
+  },
+  "Nl6TviSQOZk": {
+    "name": "vidai-math-lesson-light",
+    "status": "sampled"
+  },
+  "O26n-kAx8F0": {
+    "name": "vidai-math-lesson-dark",
+    "status": "sampled"
+  },
+  "WCyljiQUKgs": {
+    "name": "vidai-cong-nghe-nen-toi",
+    "status": "draft"
+  },
+  "cJQ_bGaWhBY": {
+    "name": "vidai-cong-nghe-sang-sach",
+    "status": "draft"
+  }
+}

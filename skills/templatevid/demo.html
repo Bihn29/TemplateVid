@@ -1,0 +1,91 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Quạ và bình nước · Sân Khấu Giấy</title>
+<style>body{margin:0;background:#170e0d;color:#ffe4b3;text-align:center;font:15px system-ui}canvas{display:block;max-height:84vh;max-width:100%;margin:0 auto 10px}button{background:#ffe8bb;border:0;border-radius:7px;padding:8px 15px}input{vertical-align:middle;width:32vw}</style>
+<canvas></canvas><button id="play">Phát</button> <input aria-label="Tua" type="range" min="0" max="20" value="0" step=".01"> <button id="aspect">16:9</button><p>Diễn thử chuyển động · 20 giây · Không âm thanh</p>
+<script>
+/* MIT License
+
+Copyright (c) 2026 Crazy Mei (@CrazyKaomei / github.com/kaomei)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+ function clamp(v, min = 0, max = 1) {
+  return v < min ? min : v > max ? max : v;
+}
+function invLerp(a, b, v) {
+  if (Math.abs(b - a) < 1e-9) return 0;
+  return clamp((v - a) / (b - a), 0, 1);
+}
+function smoothstep(edge0, edge1, x) {
+  const t = invLerp(edge0, edge1, x);
+  return t * t * (3 - 2 * t);
+}
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d',{willReadFrequently:true}),bar=document.querySelector('input')
+let wide=false,start=0,run=false
+function oval(x,y,w,h,color,r=0){c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,r,0,Math.PI*2);c.fill()}
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function poly(color,...p){c.fillStyle=color;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill()}
+function label(s,x,y,size,color){c.font='bold '+size+'px Arial';c.textAlign='center';c.fillStyle=color;c.fillText(s,x,y)}
+const cues=[[0,'Quạ khát lắm.','khát'],[2,'Sao chẳng uống được?','uống'],[5,'Kìa, mấy viên sỏi!','sỏi'],[8,'Quạ thả từng viên','thả'],[10,'vào bình.','bình.'],[12,'Nước dâng lên!','dâng'],[15,'Giờ thì quạ đã','quạ'],[17,'uống được rồi.','uống']]
+function draw(t){
+ const W=wide?640:315,H=wide?360:560
+ canvas.width=W*3;canvas.height=H*3;c.scale(3,3);box(0,0,W,H,'#261312')
+ c.translate(W/2,0);c.scale(wide?.74:1,wide?.74:1)
+ const a=wide?415:151, gold='#f4c36d',ink='#17192a'
+ const sky=c.createLinearGradient(0,50,0,270);sky.addColorStop(0,t>=5&&t<8?'#569a9b':'#e08750');sky.addColorStop(1,'#ffe8a7')
+ c.save();c.beginPath();c.rect(-a,45,2*a,225);c.clip();box(-a,45,2*a,238,sky);oval(58,119,34,34,'#ffe6a6')
+ for(let j=0;j<3;j++)for(let i=-4;i<=4;i++)oval(i*130+50*j,284,128,76+30*Math.cos(i*3+j),['#ac7351','#626e50','#344939'][j])
+ c.restore();box(-a,266,2*a,78,'#a35431')
+ for(let i=-12;i<=12;i++)poly('#5e2d23',i*34,266,i*48,340,i*48+2,340)
+ for(let y of [286,309,334])box(-a,y,2*a,1,'#552b20')
+ oval(15,298,102,8,'#572a22')
+ const drops=[9,11,13],n=drops.reduce((s,x)=>s+smoothstep(x+.35,x+.85,t),0)
+ oval(53,256,33,42,'#993e26');box(32,209,42,48,'#993e26');oval(53,209,26,7,'#ce6940');oval(53,208,21,4,'#48261f')
+ box(37,216,32,66,'#f2b97a');box(37,269-n*17,32,13+n*17,'#408591')
+ for(let i=0;i<3;i++){
+ let u=drops[i],x=-35+i*15
+ if(t<u)oval(x+(53-x)*smoothstep(u-.9,u-.12,t),294-93*smoothstep(u-.9,u-.12,t),7,5,t>=5?'#f1d7ae':'#987563')
+ else oval(53,201+74*smoothstep(u,u+.53,t)-i*6,6,5,'#655049')
+ }
+ const dip=smoothstep(1,2,t)-smoothstep(3,4,t)+smoothstep(15,16,t)-smoothstep(17,18,t)
+ const reach=smoothstep(7.7,8.1,t)-smoothstep(17,18,t)
+ c.save();c.translate(-56+48*reach-12*dip*reach,286+6*dip*reach);c.rotate(.15*dip+.36*(smoothstep(5,6,t)-smoothstep(7,7.6,t))+.42*Math.sin(Math.PI*smoothstep(18,19.5,t)))
+ for(let i of [-10,8])box(i,-23,3,28,'#241627')
+
+ poly(ink,-12,-58,-65,-24,-23,-25);oval(-4,-48,28,42,ink,.3)
+ oval(9,-91,24,24,ink);poly('#fcb23e',24,-96,60,-84,26,-79)
+ oval(16,-96,6,6,'#fff1ba');oval(18,-96,3,4,ink);oval(-14,-50,17,34,'#343452',.9+.09*Math.sin(t*4));c.restore()
+ const shut=Math.max(1-smoothstep(0,.5,t),smoothstep(19.45,19.9,t),...[5,8,12,15].map(x=>1-smoothstep(.1,.45,Math.abs(t-x))))
+ for(let side of [-1,1]){c.save();c.scale(side,1);let l=(a-27)*(1-shut)
+ for(let i=0;i<16;i++){let w=(a-l)/16;box(l+w*i,46,w+1,285,['#67131a','#992125','#b43229','#7a151a'][i%4])}
+ box(l,46,2,286,gold);c.restore()}
+ box(-a,21,2*a,30,'#50271f');box(-a,49,2*a,2,gold);label('QUẠ VÀ BÌNH NƯỚC',0,42,15,gold)
+ box(-a,334,2*a,16,'#49211a')
+ for(let i=-4;i<=4;i++){c.shadowBlur=23;c.shadowColor=gold;oval(i*a/5,341,5,3,'#ffeda9')}c.shadowBlur=0
+ for(let j=0;j<4;j++)for(let i=-15;i<=15;i++){let x=i*34+j%2*15,y=377+j*(wide?31:46);oval(x,y,13,14,'#130b0b');oval(x,y+32,19,23,'#130b0b')}
+ let [at,s,b]=cues.filter(q=>q[0]<=t).pop(),y=wide?399:430
+ if(t<19.5){box(-107,y-22,214,34,'#fff0cc');label(s,0,y,17,'#1b1412')
+ let x=(c.measureText(s.split(b)[0]).width+(c.measureText(b).width-c.measureText(s).width)/2)
+ if(t>at+.3&&t<at+1.5)label(b,x,y,17,'#b32217')}
+}
+function tick(now){if(!run)return;bar.value=(now-start)/1000;draw(+bar.value);if(+bar.value>=20){run=false;play.textContent='Phát lại'}else requestAnimationFrame(tick)}
+play.onclick=()=>{run=!run;if(+bar.value>=20)bar.value=0;start=performance.now()-bar.value*1000;play.textContent=run?'Dừng':'Phát';if(run)requestAnimationFrame(tick)}
+bar.oninput=()=>{start=performance.now()-bar.value*1000;draw(+bar.value)}
+aspect.onclick=()=>{wide=!wide;aspect.textContent=wide?'9:16':'16:9';draw(+bar.value)}
+bar.value=1;draw(1)
+</script></html>

@@ -1,0 +1,240 @@
+# Mẫu có video trên máy
+- Sách Giấy Bật 3D · references/vidai-sach-giay-bat-3d.md · Video ngang như cuốn sách pop-up sống dậy: nhà, núi, cây, chữ và nhân vật giấy bật lên từ nếp gấp rồi gập phẳng lại, ống kính macro xóa phông, ánh sáng đổi từ sáng sớm đến đêm. Địa danh có thật dùng ảnh tư liệu.
+- Mặt Cắt Kể Chuyện · references/vidai-mat-cat-ke-chuyen.md · Hoạt hình 2D viền mực bổ đôi đồ vật và cả lòng đất để thấy cơ chế chạy bên trong, thứ gì cũng có thể có mặt và cảm xúc. Câu sau móc vào câu trước, một cú máy liền, cuối video nối lại đầu nên xem lặp không thấy mối nối.
+- Giấy Bật Lật Kèo · references/vidai-giay-bat-lat-keo.md · Thế giới giấy bật 3D dựng lên như sách pop-up, kể chuyện lật kèo hai lần: mở bằng một điều vô lý, cho người xem đoán trúng rồi lật tiếp cú không ai ngờ. Phụ đề chữ lớn, hình mới liên tục.
+- Rối Bóng Kể Sách · references/vidai-roi-bong-ke-sach.md · Rối bóng giấy cắt nhiều lớp trước hộp đèn, nhân vật có khớp viền sáng, bìa sách thật dựng thành sách 3D; bối cảnh và bảng màu thiết kế riêng theo từng cuốn sách.
+- Người Que · references/vidai-nguoi-que.md · Người que nét mực đầu tròn trắng, mắt chấm, biểu cảm mặt lạnh mà hài; bối cảnh vẽ phẳng ít màu, viền mực, thiết kế riêng theo từng câu chuyện.
+- Người Mảnh Khảnh · references/vidai-nguoi-manh-khanh.md · Nhân vật 2D nét vẽ tay giàu cảm xúc đứng trong thế giới 3D có ánh sáng thật: mỗi cảnh một tông màu riêng (ấm như ký ức, tươi sáng, đêm, hồi tưởng), xóa phông và góc máy như phim.
+- Người Khối Vuông · references/vidai-nguoi-khoi-vuong.md · Kể chuyện như video Roblox, nhân vật khối nhựa bóng màu tươi, mặt 2D biểu cảm, tay chân đánh đơ; dàn nhân vật và bối cảnh thiết kế riêng theo từng câu chuyện, quay như phim với góc toàn, trung.
+- Phim Roblox 3D · references/vidai-phim-roblox-3d.md · Kể chuyện như video Roblox, nhân vật khối nhựa bóng màu tươi, mặt 2D biểu cảm, tay chân đánh đơ; dàn nhân vật và bối cảnh thiết kế riêng theo từng câu chuyện, quay như phim với góc toàn, trung.
+- Người Hạt Đậu · references/vidai-nguoi-hat-dau.md · Phim hoạt hình 3D: thế giới low-poly, nhân vật đầu tròn mặt vẽ biểu cảm, mỗi cảnh có giờ trong ngày và thời tiết riêng (sáng, hoàng hôn, đêm, mưa giông…).
+- Sân Khấu Giấy · references/vidai-san-khau-giay.md · Như đi xem kịch rối giấy: sân khấu giấy cắt có rèm nhung đỏ viền vàng, nhân vật, và hàng khán giả bóng đen biết ồ, cười, vỗ tay. Địa danh có thật được chèn ảnh tư liệu kiểu ảnh xé giấy.
+- Một Ngày Làm… · references/vidai-mot-ngay-lam.md · Vlog 'một ngày làm [cái gì đó] sẽ ra sao?' kể ở ngôi thứ nhất: linh vật Claude vung đũa phép rồi hóa thân thành đúng nhân vật được nhắc tới, sống trọn một ngày theo từng giờ với đồng hồ, thanh năng lượng, bầu trời đổi màu, danh sách việc hôm nay.
+- Phù Thủy Clawd · references/vidai-phu-thuy-clawd.md · Linh vật Claude nhập vai, kể chuyện trên đời.
+- Bút Chì Kể Chuyện · references/vidai-but-chi-ke-chuyen.md · Linh vật bút chì Chì nhập vai, kể chuyện trên đời.
+- Video Nền Mở Đầu · references/vidai-video-nen-mo-dau.md · Video sáng tạo tự do với video chân dung từ nguồn online làm background cho cảnh hook, kết hợp lớp phủ editorial tối hiện đại.
+- AI tự sáng tạo phong cách · references/vidai-ai-tu-sang-tao-phong-cach.md · AI tự dựng cảnh, chọn màu, animation và chuyển cảnh theo nội dung, có thêm nhạc nền và hiệu ứng âm thanh ở mỗi cảnh để video giàu nhịp hơn.
+- Không gian spatial flow · references/vidai-khong-gian-spatial-flow.md · Phong cách bay trong không gian qua từng step, hiệu ứng 3d, cảm giác mới lạ và cuốn hút.
+- Phong Cách Pixel · references/vidai-phong-cach-pixel.md · Bản pixel có nhạc nền và transition sound, phù hợp video cần cảm giác arcade/editorial rõ hơn.
+- Hiển thị website trong video · references/vidai-hien-thi-website-trong-video.md · Bản demo màn hình có thêm nhạc nền và âm chuyển cảnh để phần hướng dẫn bớt khô.
+- Video từ bài viết · references/vidai-video-tu-bai-viet.md · Tạo phần mở đầu tự do rồi nhúng video có sẵn từ URL bài viết, giữ âm thanh gốc nếu dùng được.
+- Video sáng có ảnh demo · references/vidai-video-sang-co-anh-demo.md · Source-led nền sáng, lấy ảnh, video từ bài đăng, có nhạc nền và âm chuyển cảnh để nội dung tư liệu có nhịp hấp dẫn hơn.
+- Video tối có ảnh demo · references/vidai-video-toi-co-anh-demo.md · Source-led nền tối với nhạc nền và SFX, lấy ảnh, video từ bài viết, phù hợp video cần bầu không khí mạnh và giàu nhịp.
+- Mẫu 01 · Lộ diện sản phẩm · references/vidai-mau-01-lo-dien-san-pham.md · Video bán hàng nhịp nhanh, mở màn bằng khoảnh khắc lộ diện sản phẩm thật, lần lượt nhấn vào chi tiết nổi bật có nguồn rồi chốt bằng CTA ngắn gọn.
+- Mẫu 02 · Tình huống bán hàng · references/vidai-mau-02-tinh-huong-ban-hang.md · Mở đầu bằng một tình huống sử dụng gần gũi, sau đó giới thiệu cách sản phẩm giải quyết nhu cầu và nêu lợi ích dựa trên thông tin có nguồn.
+- Mẫu 03 · Khám phá sản phẩm · references/vidai-mau-03-kham-pha-san-pham.md · Đặt ảnh sản phẩm trong khung nổi bật, để nhãn tính năng và thành phần xoay quanh sản phẩm; đường nối và hiệu ứng âm thanh theo nhịp lời đọc.
+- Mẫu 04 · Kệ trưng bày biên tập · references/vidai-mau-04-ke-trung-bay-bien-tap.md · Phong cách catalog biên tập trên nền giấy sáng, kết hợp typography lớn, khung trưng bày xếp lớp và điểm nhấn thông tin sản phẩm có nguồn.
+- Mẫu 05 · Sân khấu hình khối · references/vidai-mau-05-san-khau-hinh-khoi.md · Tạo sân khấu bằng các mảng màu hình học, packshot đặt chéo và typography chuyển động mạnh; hiệu ứng âm thanh nhấn theo từng nhịp trưng bày.
+- Mẫu 06 · Tour showroom liên tục · references/vidai-mau-06-tour-showroom-lien-tuc.md · Dẫn người xem đi qua các điểm trưng bày nối liền trong cùng một không gian, lần lượt giới thiệu những tính năng và chi tiết liên quan.
+- Mẫu 07 · Khung ảnh biên tập · references/vidai-mau-07-khung-anh-bien-tap.md · Ưu tiên ảnh sản phẩm lớn trong khung biên tập gọn, headline rõ và caption liền mạch; giữ nội dung claim, nhịp kể và CTA theo nguồn.
+- Mẫu 08 · Studio ánh sáng tự nhiên · references/vidai-mau-08-studio-anh-sang-tu-nhien.md · Đặt sản phẩm trong góc studio có vòm và vệt nắng cửa sổ, kết hợp tiêu đề serif nghiêng, khung ảnh sát kệ và số liệu lớn tạo điểm nhấn.
+- Land Map · references/vidai-land-map.md · Giới thiệu lô đất, nhà phố, căn hộ và dự án trên bản đồ Việt Nam: camera bay từ ảnh vệ tinh toàn quốc xuống tỉnh, phường rồi tới bản đồ đường phố có nhà nổi 3D; tô lô kèm kích thước và m², đường mặt tiền phát sáng, vòng bán kính, tiện ích thật kèm khoảng cách và lộ trình.
+- BĐS dân sinh sáng · references/vidai-bds-dan-sinh-sang.md · Bản tin bất động sản, quy hoạch và đô thị với nền hồng phấn, timeline, quote và ảnh nguồn.
+- Real Estate Atlas · references/vidai-real-estate-atlas.md · Hồ sơ bất động sản giàu hình ảnh với nền slate, serif Fraunces, ảnh mở từ tâm, trang số liệu và sơ đồ vị trí khái niệm; phù hợp giới thiệu dự án, căn nhà và bối cảnh khu vực bằng thông tin có nguồn.
+- Residential Atelier · references/vidai-residential-atelier.md · Portfolio kiến trúc nhà ở giàu tính nghệ thuật với ảnh lớn, bố cục bất đối xứng, serif Cormorant Garamond và chuyển động chậm như phim; tập trung vào vật liệu, ánh sáng và trải nghiệm sống.
+- Residential Form Study · references/vidai-residential-form-study.md · Phim kiến trúc nhà ở giàu hình khối với ảnh mở dạng khe và vòng tròn, chữ sans mảnh, nhịp sáng-tối và chi tiết cắt lớp; kể về hình khối, ngưỡng cửa, vật liệu và ánh sáng.
+- Residential Exhibition · references/vidai-residential-exhibition.md · Triển lãm ảnh kiến trúc nhà ở với bốn ảnh ghép như contact sheet, bảng màu cobalt, chữ Bricolage và chuyển động khung ảnh theo nhịp; biến hình ảnh công trình thành một phòng trưng bày thu nhỏ.
+- BĐS đô thị tối · references/vidai-bds-do-thi-toi.md · Bản tin BĐS nền đêm đô thị, accent vàng/cyan, ảnh mở shutter và timeline sắc nét.
+- Kiến trúc, nhà ở · references/vidai-kien-truc-nha-o.md · Bản tin bất động sản, quy hoạch, đô thị, kiến trúc, nhà đất mang phong cách sang trọng hiện đại.
+- Plex light kiến trúc · references/vidai-plex-light-kien-truc.md · Bản tin bất động sản, quy hoạch, đô thị, kiến trúc, nhà đất mang phong cách sáng nhẹ nhàng, thanh lịch.
+- Cinematic Light · references/vidai-cinematic-light.md · Video triết lý, nhân sinh, tiềm thức con người, tone sáng và ấm, hình ảnh được tự động tạo miễn phí theo cảnh.
+- Cinematic Dark · references/vidai-cinematic-dark.md · Video triết lý, nhân sinh, tiềm thức con người, tone tối và trầm, hình ảnh được tự động tạo miễn phí theo cảnh.
+- Cinematic dark background · references/vidai-cinematic-dark-background.md · Video triết lý, nhân sinh, tiềm thức con người, video nền được lấy tự động miễn phí theo cảnh.
+- Podcast kể chuyện · references/vidai-podcast-ke-chuyen.md · Video podcast có timeline thời lượng, thiết kế sóng audio, video nền tự động miễn phí theo câu chuyện.
+- Painted Reveal · references/vidai-painted-reveal.md · Tranh minh họa màu toàn khung dọc dần hiện ra theo chuyển động của bàn tay, kết hợp lời kể và phụ đề theo từng từ. Ảnh vẽ trong video được tự động tạo miễn phí, phù hợp với nội dung.
+- Painted Reveal Landscape · references/vidai-painted-reveal-landscape.md · Tranh minh họa màu toàn khung ngang dần hiện ra theo chuyển động của bàn tay, kết hợp lời kể và phụ đề theo từng từ. Ảnh vẽ trong video được tự động tạo miễn phí, phù hợp với nội dung.
+- Whiteboard Hand · references/vidai-whiteboard-hand.md · Video vẽ tay theo nội dung với ảnh bàn tay cầm bút bám chính xác đầu nét SVG đang được tạo; chỉ một nét được vẽ tại mỗi thời điểm.
+- Whiteboard Stream · references/vidai-whiteboard-stream.md · Ảnh minh họa dọc toàn khung được bàn tay vẽ liên tục theo lời kể, hiện phụ đề trên nền giấy màu kem. Ảnh vẽ trong video được tự động tạo miễn phí, phù hợp với nội dung.
+- Whiteboard Stream Landscape · references/vidai-whiteboard-stream-landscape.md · Ảnh minh họa ngang toàn khung được bàn tay vẽ liên tục theo lời kể, hiện phụ đề trên nền giấy màu kem. Ảnh vẽ trong video được tự động tạo miễn phí, phù hợp với nội dung.
+- Whiteboard Sketch · references/vidai-whiteboard-sketch.md · Minh họa theo nội dung trên nền bảng trắng, từng nét xuất hiện tuần tự cùng phụ đề viết tay để câu chuyện rõ ràng và dễ theo dõi.
+- Paper Sketch · references/vidai-paper-sketch.md · Minh họa theo nội dung trên nền giấy trắng nhàu, dùng bảng màu mực thật và phụ đề viết tay có highlighter.
+- Paper Hand · references/vidai-paper-hand.md · Biến thể Paper Sketch có bàn tay cầm bút bám đầu nét, nền giấy nhàu và phụ đề whiteboard đồng bộ.
+- Illustrated Paper Clean · references/vidai-illustrated-paper-clean.md · Video kể chuyện bằng minh họa AI linh hoạt trên nền giấy trắng sáng, kết hợp nét vẽ mực và chữ viết dần theo lời thoại để trình bày ý tưởng rõ ràng, gần gũi. Ảnh vẽ trong video được tự động tạo miễn phí, phù hợp với nội dung.
+- Illustrated Paper Textured · references/vidai-illustrated-paper-textured.md · Video kể chuyện bằng minh họa AI linh hoạt trên nền giấy nhàu có vân, kết hợp nét mực và chữ viết dần theo lời thoại để tạo cảm giác thủ công, ấm áp. Ảnh vẽ trong video được tự động tạo miễn phí, phù hợp với nội dung.
+- Folk Storybook · references/vidai-folk-storybook.md · Video kể chuyện bằng tranh nét mực trên giấy loang màu, với chuyển động camera 2.5D bay qua nhân vật, sơ đồ và chữ viết giàu chiều sâu.
+- Paper Cut Story · references/vidai-paper-cut-story.md · Kể chuyện bằng giấy cắt dán, chuyển động đa hướng, ảnh tư liệu có nguồn và SFX tiết chế theo nội dung.
+- Morph Story · references/vidai-morph-story.md · Kể chuyện trong một thế giới chuyển động liên tục, kết hợp hình khối biến đổi, ảnh minh họa AI và nhân vật tách nền với camera di chuyển qua nhiều lớp chiều sâu.
+- Morph Flow · references/vidai-morph-flow.md · Hoạt hoạ biến đổi liên tục trên toàn màn hình theo lời kể, kết hợp chuyển động camera để giải thích sự thay đổi và mối liên hệ giữa các ý tưởng.
+- Paper Diorama · references/vidai-paper-diorama.md · Kể chuyện bằng mô hình giấy cắt lớp thủ công, với các lớp giấy nhiều màu đổ bóng mềm, đạo cụ minh họa và camera lướt, xoay, tiến sâu qua từng khung cảnh.
+- Comparison Girl Light · references/vidai-comparison-girl-light.md · So sánh hai đối tượng trong khung bằng nhau, subtitle tiếng Việt ở giữa và nhân vật nữ đổi trạng thái tức thời theo narration; nền sáng, không nhạc, native semantic SFX.
+- Comparison Boy Dark · references/vidai-comparison-boy-dark.md · So sánh hai đối tượng trên nền tối với panel cyan/cam, subtitle tiếng Việt ở giữa và nhân vật nam đổi trạng thái tức thời; không nhạc, native semantic SFX.
+- Comparison Dog Paper · references/vidai-comparison-dog-paper.md · So sánh hai vật thể cố định trên nền giấy với nhân vật chó 5 trạng thái; vật thể đang được nhắc sáng và lớn hơn nhẹ, không nhạc, native semantic SFX.
+- Comparison Cat Paper · references/vidai-comparison-cat-paper.md · So sánh hai vật thể cố định trên nền giấy với nhân vật mèo 5 trạng thái; vật thể đang được nhắc sáng và lớn hơn nhẹ, không nhạc, native semantic SFX.
+- Comparison Mantis Paper · references/vidai-comparison-mantis-paper.md · So sánh hai vật thể cố định trên nền giấy với nhân vật bọ ngựa 5 trạng thái; vật thể đang được nhắc sáng và lớn hơn nhẹ, không nhạc, native semantic SFX.
+- Comparison Panda Paper · references/vidai-comparison-panda-paper.md · So sánh hai vật thể cố định trên nền giấy với nhân vật gấu trúc 5 trạng thái; vật thể đang được nhắc sáng và lớn hơn nhẹ, không nhạc, native semantic SFX.
+- Atlas Hoạt Hình · references/vidai-atlas-hoat-hinh.md · Bản đồ vệ tinh thật biến thành phim hoạt hình: từng nước, từng tỉnh được tô màu nổi như mảnh ghép, có mắt và biểu cảm, cờ vẫy, con dấu, thẻ giá, đám đông; vùng đất đổi màu khi đổi chủ, tách ra hoặc gộp lại theo lời kể.
+- Geopolitical Map · references/vidai-geopolitical-map.md · Bản đồ cho chính trị, địa lý và lịch sử quốc gia. Chia tuyến, vùng, timeline và lớp dữ liệu theo nội dung.
+- Fullscreen Geopolitical Map · references/vidai-fullscreen-geopolitical-map.md · Bản đồ toàn màn hình, tiêu đề, số liệu, so sánh và timeline nổi trực tiếp trên bản đồ theo vùng.
+- Living Atlas · references/vidai-living-atlas.md · Bản đồ vệ tinh thật toàn màn hình: địa cầu xoay rồi duỗi phẳng, camera bay, nghiêng và lặn tới cấp thành phố, mũi tên, vùng lãnh thổ, ghim và ghi chú được vẽ trực tiếp lên bản đồ.
+- Antique Atlas · references/vidai-antique-atlas.md · Bản đồ atlas in cổ trên giấy ố, có quả địa cầu cổ, ô tiêu đề, hoa gió và lưới kinh vĩ; lộ trình được vẽ bằng bút lông, đoàn lữ hành hoặc hạm đội di chuyển theo và mở ra hoạt cảnh khắc đồng.
+- Human Mindful Calm · references/vidai-human-mindful-calm.md · Video thiên nhiên an nhiên, phật pháp, và lòng thiện, thư giãn giữa thiên nhiên, vùng quê hoặc chốn thiền thanh tịnh.
+- Human Healing Editorial · references/vidai-human-healing-editorial.md · Video chữa lành, phật pháp, thư giãn với footage thiên nhiên tĩnh, chữ serif lệch trái và nhịp trình bày như một trang tản văn.
+- Thời sự tone sáng · references/vidai-thoi-su-tone-sang.md · Bản tin chính trị, dân sinh, việc làm và giao thông với nền giấy sáng, accent đỏ son và navy.
+- Thời sự tone tối · references/vidai-thoi-su-tone-toi.md · Bản tin thời sự nghiêm túc với nền tối kiểu briefing room, hợp tin chính sách và xã hội.
+- Thời sự ảnh slide · references/vidai-thoi-su-anh-slide.md · Bản tin thời sự nghiêm túc với nhiều ảnh đường show, viền đỏ, nền trắng, kèm ngày đăng, tiêu đề.
+- Crimson Timeline · references/vidai-crimson-timeline.md · Bản tin nền đỏ thẫm đặt ảnh, video từ bài nguồn ở vị trí nổi bật; dải nguồn, ngày đăng và trục thời gian dẫn xuống tiêu đề trắng lớn.
+- Blue Headline · references/vidai-blue-headline.md · Bản tin dùng khung ảnh, video nguồn lớn sát mép, phía dưới là bảng tiêu đề xanh với ngày đăng, nhãn tin gọn và điểm nhấn cam.
+- Ember Frame · references/vidai-ember-frame.md · Bản tin khung đỏ cam với đường sáng chéo, ô ảnh hoặc video nguồn lớn và tiêu đề trắng có thể nhấn ý chính bằng màu vàng.
+- Midnight Line · references/vidai-midnight-line.md · Bản tin nền mực tối với đường viền xanh ngọc, khung ảnh hoặc video nguồn đặt gọn bên trong và tiêu đề màu ngà cỡ lớn.
+- Modern News Canvas · references/vidai-modern-news-canvas.md · Bản tin editorial nền sáng với khung media nguồn chiếm ưu thế, metadata gọn và điểm nhấn cam hiện đại.
+- Tạp chí giải trí · references/vidai-tap-chi-giai-tri.md · Tin giải trí tone sáng kiểu tạp chí với ảnh nguồn, quote, timeline và ranking.
+- Premiere giải trí · references/vidai-premiere-giai-tri.md · Tin giải trí nền tối kiểu sân khấu premiere với poster, quote, timeline và ranking.
+- Thể thao tone tối · references/vidai-the-thao-tone-toi.md · Tin thể thao tone tối kiểu sân vận động với scoreboard, tỉ số, timeline, stat board và quote.
+- Thể thao briefing sáng · references/vidai-the-thao-briefing-sang.md · Bản tin thể thao nền giấy editorial, scoreboard sạch, ảnh/video nguồn và bảng thống kê.
+- Beauty Editorial Light · references/vidai-beauty-editorial-light.md · Bản tin làm đẹp và thẩm mỹ kiểu tạp chí cao cấp với nền kem phấn, serif thanh lịch, điểm nhấn màu rose, media có nguồn và khối thông tin an toàn.
+- Beauty Luxury Noir · references/vidai-beauty-luxury-noir.md · Chia sẻ thông tin và kiến thức beauty phong cách luxury noir với nền espresso-plum, champagne gold, silk curves, ảnh vòm và glass card mỹ phẩm cao cấp.
+- Sức khỏe briefing · references/vidai-suc-khoe-briefing.md · Tin sức khỏe và beauty sáng, sạch, bám nguồn với ảnh/video, số liệu, khuyến cáo, sản phẩm và quy trình chăm sóc.
+- Cảnh báo sức khỏe · references/vidai-canh-bao-suc-khoe.md · Bulletin cảnh báo sức khỏe và làm đẹp với mức độ rủi ro, nhóm ảnh hưởng, checklist và hành động cần làm.
+- Terminal kinh doanh · references/vidai-terminal-kinh-doanh.md · Bản tin kinh doanh/tài chính tone tối kiểu market terminal với ticker, số liệu và biểu đồ.
+- Sổ cái tài chính · references/vidai-so-cai-tai-chinh.md · Bản tin tài chính sáng kiểu financial newspaper với bảng ledger, chỉ số và memo kinh tế.
+- Forex Story · references/vidai-forex-story.md · Kể chuyện, chia sẻ trong thế giới Forex từ blog hoặc story: ẩn dụ thanh khoản, tâm lý trader, lựa chọn, xác suất và bài học, kiến thức...
+- Stock Story · references/vidai-stock-story.md · Chia sẻ kiến thức, câu chuyện và tin tức chứng khoán theo style exchange-editorial: cobalt, giấy dữ liệu, ticker ribbon, earnings, valuation và sector rotation.
+- Crypto Signal Lab · references/vidai-crypto-signal-lab.md · Digital Asset Forensics cho Trading Crypto: liquidation cascade, funding, open interest, spot/perp, liquidity, on-chain flow và tokenomics.
+- Multi-Asset Chart · references/vidai-multi-asset-chart.md · Template chart-first dùng chung cho Forex, chứng khoán và Crypto: candlestick replay, market structure, liquidity, volume profile, multi-timeframe và risk/reward.
+- Postcard du lịch · references/vidai-postcard-du-lich.md · Bản tin du lịch sáng kiểu postcard với ảnh nguồn, tem địa điểm, route strip và fact card.
+- Cẩm nang du lịch · references/vidai-cam-nang-du-lich.md · Bản tin hướng dẫn du lịch thực dụng với chi phí, lịch trình, checklist, mùa đi và lưu ý.
+- Showroom xe tối · references/vidai-showroom-xe-toi.md · Tin xe tone tối kiểu showroom/road test với ánh đèn, spec cards, gauge và compare board.
+- Thị trường xe sáng · references/vidai-thi-truong-xe-sang.md · Bản tin thị trường xe sáng cho ra mắt, khai tử, xe điện, giá bán và hành vi người mua.
+- Auto Grand Touring · references/vidai-auto-grand-touring.md · Giới thiệu xe phong cách luxury editorial: ảnh lớn, serif thanh lịch, champagne accent, chất liệu nội thất và thông số dạng catalogue.
+- Giáo dục briefing · references/vidai-giao-duc-briefing.md · Bản tin giáo dục sáng cho tuyển sinh, du học, đổi mới, deadline, checklist và dữ liệu học thuật.
+- Campus bulletin · references/vidai-campus-bulletin.md · Bản tin giáo dục kiểu campus bulletin với nền sky, notebook cards, deadline và insight học tập.
+- Chemistry Lab · references/vidai-chemistry-lab.md · Bài giảng hóa học trong phòng thí nghiệm sáng, minh họa dụng cụ, phản ứng và chuyển động của các hạt để giải thích hiện tượng cùng phương trình hóa học.
+- Physics Lab · references/vidai-physics-lab.md · Bài giảng vật lý trên nền phòng thí nghiệm tối, trực quan hóa hiện tượng bằng chuyển động, vectơ, đồ thị và công thức theo nội dung bài học.
+- Math Chalkboard · references/vidai-math-chalkboard.md · Bài giảng toán trên bảng xanh, từng nét phấn, phân số và hình minh họa xuất hiện theo trình tự để làm rõ cách suy luận và kết quả.
+- Math Lesson Light · references/vidai-math-lesson-light.md · Template bài học Toán theme sáng cho Đại số, Hình học hoặc bài mixed: bảng học rõ ràng, công thức từng bước, dựng hình và chỉ dùng SFX chuyển cảnh, không nhạc nền.
+- Math Lesson Dark · references/vidai-math-lesson-dark.md · Template bài học Toán theme tối cho Đại số, Hình học hoặc bài mixed: bảng học tương phản cao, công thức từng bước, dựng hình và chỉ dùng SFX chuyển cảnh, không nhạc nền.
+- Công nghệ nền tối · references/vidai-cong-nghe-nen-toi.md · Bản tin công nghệ với nền tối sâu, gradient cyan-xanh, particle network và cảm giác tương lai.
+- Công nghệ sáng sạch · references/vidai-cong-nghe-sang-sach.md · Tin công nghệ nền trắng, headline lớn, accent đỏ và ảnh nguồn rõ ràng cho bản tin dễ đọc.
+- Sản phẩm · Mở Hộp Laptop Titan 3D · references/macbook-3d-showcase.md
+- Sản phẩm · Tham Quan Giao Diện Kính Mờ 3D · references/saas-spatial-tour.md
+- Sản phẩm · Phòng Chụp Điện Thoại 3D · references/iphone-spatial-reel.md
+- Sản phẩm · Thanh Tìm Kiếm Lệnh ⌘K Phát Sáng · references/spatial-command-k.md
+- Sản phẩm · Đô Thị Tháp Commit 3D · references/github-3d-skyline.md
+- Sản phẩm · Lưới Bento Keynote Ban Ngày · references/bento-keynote.md
+- Sản phẩm · Giới Thiệu Ra Mắt Sản Phẩm Mới · references/product-hunt-teaser.md
+- Sản phẩm · Thanh Trượt So Sánh Giao Diện Trước/Sau · references/before-after-ux-slider.md
+- Sản phẩm · Bệ Trình Diễn Bảng Giá SaaS 3D · references/pricing-tier-magnet.md
+- Sản phẩm · Cột Mốc Doanh Thu Trên Sổ Sapphire 3D · references/founder-mrr-milestone.md
+- Video ngắn · Chữ Đập Nhịp Đảo Màu Toàn Màn Hình · references/kinetic-stomp-drums.md
+- Video ngắn · Bóc Tách Chuỗi Bài Đăng & Tin Nhắn 3D · references/social-thread-viral.md
+- Video ngắn · Tổng Kết Năm Phong Cách Wrapped · references/year-wrapped-recap.md
+- Video ngắn · Hài Châm Biếm Người Que & Domino 3D · references/satire-punch-explainer.md
+- Video ngắn · Câu Đố Đếm Ngược 5 Giây Gấp Giấy 3D · references/quiz-countdown-hook.md
+- Video ngắn · Cuộn Hóa Đơn Tính Tiền Khoanh Đỏ · references/receipt-expose-scroll.md
+- Video ngắn · Bảng Điểm Thử Thách 30 Ngày Lật Ô Gỗ · references/day30-challenge-tracker.md
+- Video ngắn · Gạch Chân Trích Dẫn Trên Sách Vải 3D · references/quote-highlighter-reel.md
+- Video ngắn · Giọt Nước Tua Ngược & Biểu Đồ Giữ Chân · references/viral-retention-hook.md
+- Video ngắn · Người Que Nguệch Ngoạc Mặt Lạnh · references/casually-minimal-doodle.md · Biến thể của Người Que
+- Video ngắn · Hoạt Hình Vector Phẳng Đa Cảnh · references/infographics-flat-motion.md
+- AI và công nghệ · Trung Tâm Điều Phối Đa Tác Tử AI · references/agent-swarm-orch.md
+- AI và công nghệ · So Sánh Diff Mã Nguồn & Biểu Đồ Lửa · references/cinema-code-diff.md
+- AI và công nghệ · Dòng Lệnh Terminal Kính Mờ · references/cli-terminal-launch.md
+- AI và công nghệ · Ma Trận Thần Kinh & Toán Học 3D · references/llm-transformer-3d.md
+- AI và công nghệ · Sơ Đồ Kiến Trúc Đám Mây Isometric · references/system-arch-iso.md
+- AI và công nghệ · Trực Quan Hóa Sóng Tìm Đường Thuật Toán · references/algorithm-manim-canvas.md
+- AI và công nghệ · Mô Hình Mạch Điện & Vật Lý 3D Nền Đen · references/intuitive-3d-physics.md
+- AI và công nghệ · Poster Dữ Liệu Chuyển Động · references/kinetic-data-poster.md
+- AI và công nghệ · Đua Thanh Xếp Hạng Dữ Liệu · references/stat-chart-race.md
+- AI và công nghệ · Ngụ Ngôn Sinh Vật Thí Nghiệm Tư Tưởng · references/ai-risk-creature-fable.md
+- AI và công nghệ · Cỗ Máy Bi Lăn Quy Trình Tự Động 3D · references/ai-automation-pipeline.md
+- AI và công nghệ · Đường Ống Rối vs Ray Thẳng 3D · references/old-vs-new-workflow.md
+- AI và công nghệ · Bánh Đà Vòng Lặp Đa Kênh 3D · references/prompt-to-profit-loop.md
+- AI và công nghệ · Bảng Điểm So Sánh Mô Hình ROI · references/side-hustle-scoreboard.md
+- AI và công nghệ · Xé Hóa Đơn SaaS Đối Chiếu Cân Đồng 3D · references/api-cost-showdown.md
+- AI và công nghệ · So Sánh Kiến Trúc Đám Mây & GPU Nội Bộ 3D · references/local-vs-cloud-stack.md
+- AI và công nghệ · Bản Vẽ Tách Lớp 4 Tấm Kính Axonometric · references/tool-stack-blueprint.md
+- AI và công nghệ · Phẫu Thuật Bo Mạch & Chip Silicon 3D · references/branch-hardware-3d.md
+- Phim tài liệu · Phim Tài Liệu Công Nghệ Đa Chất Liệu · references/coldfusion-empire.md
+- Phim tài liệu · Bản Đồ Địa Hình Báo Chí & Phóng Đại Halftone · references/vox-halftone.md
+- Phim tài liệu · Bảng Ghim Điều Tra Chỉ Đỏ 3D · references/magnates-corkboard.md
+- Phim tài liệu · Tái Hiện Vụ Vượt Ngục Hai Luồng Đồng Bộ 3D · references/split-timeline-heist.md
+- Phim tài liệu · Tài Liệu Thăng Trầm & Nút Vàng Vỡ 3D · references/sunnyv2-rise-fall.md
+- Phim tài liệu · Radar Hàng Không & Hộp Đen 3D · references/aviation-blackbox-radar.md
+- Phim tài liệu · Hiện Trường Vụ Án Isometric Tối 3D · references/fern-3d-crime-room.md
+- Phim tài liệu · Kim Tự Tháp Kính Đa Cấp Sụp Đổ 3D · references/ponzi-pyramid-collapse.md
+- Phim tài liệu · Tiểu Luận Nét Xám & Điểm Đỏ Đơn Sắc · references/dayone-docu-essay.md
+- Phim tài liệu · Mặt Cắt Máy Bay Vùng Cực 3D · references/aviation-design-chronicle.md
+- Phim tài liệu · Bảng Phân Cảnh Vụ Trộm Nét Mực & Giấy Hạt · references/kento-bento-blueprint.md
+- Phim tài liệu · Hồ Sơ Bí Ẩn Tối Giản & Mô Hình Thạch Cao 3D · references/lemmino-noir-dossier.md
+- Phim tài liệu · Chiến Dịch Lịch Sử Biển Bão Cel & 3D · references/epichistory-3d-campaign.md
+- Phim tài liệu · Cảnh Đêm Đèn Pha Trực Thăng 3D · references/macmave-3d-mystery.md
+- Tài chính và bản đồ · Mạng Cáp Quang Ngầm & Vệ Tinh Địa Cầu 3D · references/3d-globe-network.md
+- Tài chính và bản đồ · Địa Cầu Giấy Nổi & Eo Biển Hàng Hải 3D · references/geopolitics-chokepoint.md
+- Tài chính và bản đồ · Két Sắt Đồng Thau & Dòng Tiền Sankey 3D · references/wealth-compounding.md
+- Tài chính và bản đồ · Hệ Bánh Răng Đồng Kinh Tế Vĩ Mô 3D · references/macro-cycle-clock.md
+- Tài chính và bản đồ · Dòng Tiền Hai Ngã Đô Thị Song Song 3D · references/rich-vs-broke-cashflow.md
+- Tài chính và bản đồ · Giỏ Hàng Siêu Thị & Cân Cơ Học 3D · references/inflation-basket-shrink.md
+- Tài chính và bản đồ · Bản Đồ Địa Hình Đèn Pha Đảo Hải Đảo 3D · references/spotlight-map-flyover.md
+- Tài chính và bản đồ · Bản Đồ Mở Rộng Mạng Lưới Kho Vận 3D · references/empire-territory-timelapse.md
+- Tài chính và bản đồ · Bản Đồ Sa Bàn Chiến Thuật Khối Quân 3D · references/battle-map-tactics.md
+- Tài chính và bản đồ · Triết Lý Tích Lũy Quân Cờ & Đồng Hồ Cát 3D · references/billion-dark-cinema.md
+- Tài chính và bản đồ · Bản Đồ Mạng Lưới Tàu Điện Phát Triển Theo Năm · references/metro-line-growth.md
+- Tài chính và bản đồ · Hải Đồ Phòng Tác Chiến Đêm & Đồng Hồ GMT · references/ops-room-track.md
+- Tài chính và bản đồ · Thẻ Biên Chế & Sơ Đồ Cây Trang Bị Quân Sự · references/military-toe-cards.md
+- Tài chính và bản đồ · Bản Đồ Vây Thành Nghiêng Khối & Mặt Cắt Pháo Đài · references/siege-fortress-diagram.md
+- Tài chính và bản đồ · Hải Đồ Đoàn Tàu Hộ Tống & Góc Nhìn Máy Bay · references/naval-convoy-chart.md
+- Tài chính và bản đồ · Bản Đồ Biên Giới Chính Trị Biến Đổi Từng Năm · references/polity-year-morph.md
+- Tài chính và bản đồ · Bản Đồ Kết Hợp Thanh Xếp Hạng Diện Tích Đế Quốc · references/empire-rank-timeline.md
+- Tài chính và bản đồ · Kính Lúp Vi Địa Lý & So Sánh Hình Dáng Quốc Gia · references/border-microcartography.md
+- Tài chính và bản đồ · Bản Đồ Đố So Sánh Hai Thời Kỳ & Mặt Cắt Bồi Tụ · references/geo-puzzle-diagram.md
+- Tài chính và bản đồ · Sân Khấu Rèm Nhung & Bản Đồ Lịch Sử Nghiêng 3D · references/nation-animated-chronicle.md
+- Tài chính và bản đồ · Nhân Vật Nét Đậm & Bản Đồ Đổi Màu Lãnh Thổ · references/rise-fall-map-essay.md
+- Tài chính và bản đồ · Bảng Bản Đồ Văn Minh Cổ Đại & Chân Dung Mực · references/ancient-civ-mapboard.md
+- Tài chính và bản đồ · Sơ Đồ Quân Cờ Vuông Bỏ Phiếu Viện Nguyên Lão · references/token-senate-diagram.md
+- Tài chính và bản đồ · Hải Đồ Hải Chiến Nền Xanh Đậm & Vệt Tàu · references/flotilla-track-diagram.md
+- Tài chính và bản đồ · Tiểu Cảnh Tài Chính Nhiều Lớp & Chứng Khoán Cổ · references/finance-diorama-3d.md
+- Tài chính và bản đồ · Đồ Họa Kinh Tế Vector Pastel & Cắt Khớp Bánh Xe · references/polymatter-vector-econ.md
+- Tài chính và bản đồ · So Sánh Chiều Cao Tượng Đài & Tháp Kính 3D · references/realdata-3d-columns.md
+- Tài chính và bản đồ · Bản Đồ Giấy Da Đỏ Tía & Tượng Bán Thân Chiến Trận · references/bazbattles-war-parchment.md
+- Tài chính và bản đồ · Bản Đồ Chiến Tuyến Di Chuyển Theo Ngày · references/eastory-frontline-map.md
+- Tài chính và bản đồ · Bản Đồ Phẳng Diễn Biến Biên Giới & Thẻ Sự Kiện · references/geohistory-map-chronicle.md · Biến thể của Fullscreen Geopolitical Map
+- Tài chính và bản đồ · Kịch Hài Nhân Vật Chibi & Bản Đồ Chiến Tranh · references/oversimplified-history-stage.md
+- Khoa học và 3D · Hố Đen Tương Đối Tính GLSL · references/blackhole-glsl.md
+- Khoa học và 3D · Phẫu Thuật Nút Tính Toán Tản Nhiệt Lỏng 3D · references/exploded-3d.md
+- Khoa học và 3D · Khoa Học Vector Phẳng Rực Rỡ Kurzgesagt · references/kurzgesagt-cosmos.md
+- Khoa học và 3D · Giải Phẫu Nội Tạng & Tế Bào Tuyến Tụy 3D · references/bio-cellular-micro.md
+- Khoa học và 3D · So Sánh Khối Tiền Tỷ Đô Quy Mô Đô Thị 3D · references/wealth-scale-skyscraper.md
+- Khoa học và 3D · Khớp Thần Kinh Dopamine & Đường Cong Phản Ứng 3D · references/dopamine-brain-spike.md
+- Khoa học và 3D · Vector Tối Giản Nhân Vật Chạy & Công Tắc Lò Xo · references/clean-vector-explainer.md
+- Khoa học và 3D · Tái Hiện Va Chạm Xe Đua 3D & Dải Khí Động · references/motorsport-crash-replay.md
+- Khoa học và 3D · Dạo Bước Quần Thể Kiến Trúc La Mã 3D · references/heritage-architecture-walk.md
+- Khoa học và 3D · Mặt Cắt Mô Y Tế & Hạt Phun Mũi 3D · references/amerra-medical-3d.md
+- Khoa học và 3D · Tái Dựng Đền Parthenon Cổ Đại 3D · references/ancient-athens-3d.md
+- Khoa học và 3D · Phiêu Lưu Hành Tinh Không Gian Sâu 3D · references/astrum-space-odyssey.md
+- Khoa học và 3D · Thế Giới Vi Mô Tế Bào & Động Cơ ATP Phát Sáng 3D · references/cellular-bio-3d.md
+- Khoa học và 3D · Mô Phỏng Quỹ Đạo & Va Chạm Xe Trong Hầm 3D · references/crash-physics-3d.md
+- Khoa học và 3D · Mô Phỏng Tiến Hóa Sinh Vật Giọt Nước 3D · references/evolution-agent-blobs.md
+- Khoa học và 3D · Công Trình Cầu Nâng Thủy Lực Phong Cách Hoog 3D · references/hoog-3d-monolith.md
+- Khoa học và 3D · Mổ Xẻ Động Cơ Không Chổi Than & Từ Trường 3D · references/lesics-engineering-3d.md
+- Khoa học và 3D · Hành Trình Tỷ Lệ Từ Máy Bay Đến Vũ Trụ 3D · references/science-scale-journeys.md
+- Khoa học và 3D · Bảng Trắng Bàn Tay Vẽ Cơ Chế Dược Lý · references/pharma-moa-whiteboard.md · Biến thể của Whiteboard Hand
+- Khoa học và 3D · Mặt Cắt Máy Ủi & Xi-Lanh Thủy Lực 3D · references/machine-cutaway-3d.md
+- Khoa học và 3D · Biểu Đồ Lực & Phương Trình Dòng Chảy Ống 3D · references/engineering-force-diagram.md
+- Khoa học và 3D · Tách Lớp Hạ Tầng Phố Thị & Cáp Biển 3D · references/civic-infra-exploded.md
+- Khoa học và 3D · Giấy Kẻ Ô Kỹ Thuật & Mặt Cắt Tường Chắn 3D · references/structural-load-sketch.md
+- Khoa học và 3D · Tháp Chưng Cất & Dòng Chảy Công Nghiệp 3D · references/industrial-flow-cutaway.md
+- Khoa học và 3D · Mặt Cắt Tàu Ba Thân & Lực Đẩy Ác-si-mét 3D · references/nautical-diagram-cutaway.md
+- Khoa học và 3D · Bài Giảng Giải Phẫu Cơ Vai Xoay Vòng 3D · references/anatomy-orbit-tutorial.md
+- Khoa học và 3D · Mạch Máu, Ống Nghiệm & Van Tĩnh Mạch 3D · references/organ-physiology-anim.md
+- Khoa học và 3D · Mô Phỏng Phẫu Thuật Sản Khoa 3D Theo 4 Giai Đoạn · references/clinical-procedure-3d.md
+- Khoa học và 3D · Du Hành Thiên Hà Xoắn Ốc & Mạng Vũ Trụ 3D · references/cosmos-ambient-odyssey.md
+- Khoa học và 3D · Mặt Cắt Hệ Thống Chiến Hạm Viễn Tưởng 3D · references/speculative-ship-systems.md
+- Khoa học và 3D · Bệ Xoay Phi Thuyền Chở Hàng & Lưới Đo Khoảng Sáng 3D · references/canon-ship-turntable.md
+- Khoa học và 3D · Sân Khấu Đen Phản Chiếu So Sánh Thiên Thể 3D · references/globaldata-3d-scale.md
+- Khoa học và 3D · Mô Phỏng Kính Viễn Vọng & Đĩa Hố Đen NASA 3D · references/nasa-cosmos-sim.md
+- Khóa học và sách · Chuỗi Domino Tăng Cấp Số Nhân 3D · references/domino-chain-3d.md
+- Khóa học và sách · Đòn Bẩy 80/20 & Biểu Đồ Tròn Trọng Lượng 3D · references/pareto-80-20-lever.md
+- Khóa học và sách · Người Que Đại Chiến Con Trỏ Chuột Trên Màn Hình · references/desktop-stickman-studio.md
+- Khóa học và sách · Tiểu Luận Tư Duy Nét Trắng Trên Nền Than Chì · references/mindset-minimal-ink.md
+- Khóa học và sách · Hỏi Đáp Lịch Sử Người Que Cắt Dán Trên Nền Xám Xanh · references/stick-qa-history.md
+- Khóa học và sách · Minh Họa Lịch Sử Nét Tay Trên Lưới Tối · references/illustrated-civilization-story.md
+- Khóa học và sách · Bản Đồ Tổng Quan Tri Thức Một Tờ Lớn · references/domain-knowledge-poster.md
+- Khóa học và sách · Người Que Đầu Xám Giải Thích Logic & Bầu Cử · references/cgpgrey-stick-logic.md
+- Khóa học và sách · Cắt Dán Giấy Cổ Điển Tâm Lý Triết Học · references/schooloflife-vintage-collage.md
+- Thương hiệu · Trường Sóng Kim Loại Lỏng Óng Ánh GLSL · references/quantum-fluid-shader.md
+- Thương hiệu · Poster Lưới Chữ Thụy Sĩ Chuyển Động · references/swiss-kinetic.md
+- Thương hiệu · Giao Diện Công Nghiệp Vàng Chói & Nhiễu RGB · references/cyberpunk-glitch.md
+- Thương hiệu · Thấu Kính Thủy Tinh Lỏng & Tuyên Ngôn Serif 3D · references/liquid-glass-manifesto.md
+- Thương hiệu · Hoạt Hình Cắt Giấy Truyện Cổ Đa Lớp Parallax · references/teded-editorial-cutout.md
+- Thương hiệu · Phân Tích Chiến Thuật Sân Cỏ 3D Đóng Băng Khung Hình · references/sports-telestrator.md
+- Sản phẩm · Trình Diễn Mô Hình .GLB Tự Nhập Trên Bệ Studio · references/glb-3d-showcase.md
