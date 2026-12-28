@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="380" viewBox="0 0 1200 380"
+     role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">TemplateVid — Biến một câu nhắc thành video MP4 từ 239 phong cách dựng phim</title>
+  <desc id="hero-desc">Hero cho dự án TemplateVid: biểu tượng storyboard điện ảnh, mô tả giá trị tạo video MP4 bằng AI Agent (Codex, Claude Code, Antigravity) từ 106 mẫu chủ đề và 133 phong cách, cùng minh họa quy trình từ câu lệnh đến khung hình MP4.</desc>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#151519"/>
+      <stop offset="100%" stop-color="#1D1D24"/>
+    </linearGradient>
+    <clipPath id="canvas-clip">
+      <rect width="1200" height="380" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#canvas-clip)">
+    <!-- Background -->
+    <rect width="1200" height="380" fill="url(#bg-grad)"/>
+    <rect x="1.5" y="1.5" width="1197" height="377" rx="22.5" fill="none" stroke="#2D2D36" stroke-width="2"/>
+
+    <!-- Subtle cinema registration ticks at outer corners -->
+    <path d="M24 44V24H44M1156 24H1176V44M1176 336V356H1156M44 356H24V336"
+          fill="none" stroke="#E8E2D5" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Left column: Identity & Value (x=64..660) -->
+    <g id="title-block" transform="translate(64 52)">
+      <!-- Eyebrow row with TemplateVid mark -->
+      <g>
+        <rect x="0" y="0" width="36" height="36" rx="8" fill="#23232C" stroke="#363642" stroke-width="1.5"/>
+        <rect x="9" y="7" width="18" height="22" rx="2.5" fill="#F6F2E9"/>
+        <rect x="12" y="12" width="2.2" height="12" rx="1.1" fill="#D4962A"/>
+        <path d="M16.5 13L24 18L16.5 23V13Z" fill="#D9381E"/>
+        <text x="50" y="25"
+              font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+              font-size="18" font-weight="600" letter-spacing="1.5" fill="#D4962A">VIDEO SKILL · 239 PHONG CÁCH</text>
+      </g>
+
+      <!-- Main Title -->
+      <text x="0" y="120"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+            font-size="74" font-weight="800" letter-spacing="-2" fill="#F6F2E9">Template<tspan fill="#D9381E">Vid</tspan></text>
+
+      <!-- Plain-language promise -->
+      <text x="0" y="170"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+            font-size="24" font-weight="500" fill="#E8E2D5">Tạo video MP4 từ một câu nhắc trong AI Agent.</text>
+      <text x="0" y="204"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+            font-size="20" fill="#A6A3B0">106 mẫu chủ đề · 133 phong cách · Chạy cục bộ.</text>
+
+      <!-- Metadata chips -->
+      <g transform="translate(0 236)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">
+        <rect x="0" y="0" width="206" height="40" rx="10" fill="#23232C" stroke="#343440" stroke-width="1.5"/>
+        <text x="103" y="26" text-anchor="middle" fill="#F6F2E9">Canvas + Three.js</text>
+
+        <rect x="218" y="0" width="132" height="40" rx="10" fill="#23232C" stroke="#343440" stroke-width="1.5"/>
+        <text x="284" y="26" text-anchor="middle" fill="#F6F2E9">Xuất MP4</text>
+
+        <rect x="362" y="0" width="224" height="40" rx="10" fill="#23232C" stroke="#343440" stroke-width="1.5"/>
+        <text x="474" y="26" text-anchor="middle" fill="#D4962A">Codex · Claude · AGY</text>
+      </g>
+    </g>
+
+    <!-- Right column: Project-native Storyboard Proof (x=692..1142, width=450) -->
+    <g id="project-proof" transform="translate(692 44)">
+      <!-- Prompt input bar -->
+      <rect x="0" y="0" width="450" height="68" rx="14" fill="#23232C" stroke="#383846" stroke-width="1.5"/>
+      <circle cx="22" cy="34" r="6" fill="#D9381E"/>
+      <text x="40" y="29"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" font-weight="600" fill="#D4962A">$templatevid --review</text>
+      <text x="40" y="54"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="18" fill="#E8E2D5">Kể truyện Quạ và bình nước (20s)</text>
+
+      <!-- Connector line -->
+      <path d="M225 68V90" stroke="#D4962A" stroke-width="2.5" stroke-dasharray="4 4"/>
+      <path d="M218 84L225 92L232 84" fill="none" stroke="#D4962A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Layered Storyboard Card -->
+      <!-- Back plate -->
+      <rect x="18" y="110" width="414" height="178" rx="16" fill="#2A2A35" stroke="#3D3D4C" stroke-width="1.5"/>
+      <!-- Front warm paper frame -->
+      <rect x="0" y="96" width="450" height="192" rx="16" fill="#F6F2E9"/>
+      <!-- Frame index bar -->
+      <rect x="20" y="116" width="6" height="152" rx="3" fill="#D4962A"/>
+
+      <!-- Storyboard header -->
+      <text x="42" y="138"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" font-weight="700" fill="#4E4E58">SÂN KHẤU GIẤY · 1080P · MP4</text>
+
+      <!-- Mini play viewport -->
+      <rect x="42" y="154" width="166" height="96" rx="10" fill="#151519"/>
+      <path d="M52 168V162H58M192 162H198V168M198 236V242H192M58 242H52V236"
+            fill="none" stroke="#E8E2D5" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="125" cy="202" r="24" fill="#D9381E"/>
+      <path d="M118 191L137 202L118 213V191Z" fill="#F6F2E9"/>
+
+      <!-- Timeline tracks on right side of storyboard -->
+      <g transform="translate(224 158)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">
+        <rect x="0" y="0" width="204" height="26" rx="6" fill="#E8E2D5"/>
+        <rect x="0" y="0" width="142" height="26" rx="6" fill="#1F4FD6"/>
+        <text x="10" y="19" fill="#F6F2E9">Kịch bản</text>
+
+        <rect x="0" y="34" width="204" height="26" rx="6" fill="#E8E2D5"/>
+        <rect x="0" y="34" width="170" height="26" rx="6" fill="#D4962A"/>
+        <text x="10" y="53" fill="#151519">Khung mẫu</text>
+
+        <rect x="0" y="68" width="204" height="26" rx="6" fill="#E8E2D5"/>
+        <rect x="0" y="68" width="204" height="26" rx="6" fill="#151519"/>
+        <text x="10" y="87" fill="#F6F2E9">video.mp4 ✓</text>
+      </g>
+
+      <!-- Bottom caption bar -->
+      <text x="42" y="274"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" fill="#4E4E58">outputs/titan/video.mp4</text>
+    </g>
+  </g>
+</svg>

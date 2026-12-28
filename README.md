@@ -1,10 +1,30 @@
-![TemplateVid](docs/banner.svg)
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="TemplateVid — Tạo video MP4 từ một câu nhắc trong AI Agent với 239 hồ sơ phong cách">
+</p>
 
-# TemplateVid
+<p align="center">
+  <a href="README.en.md">English</a> ·
+  <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> ·
+  <a href="#chọn-mẫu-bằng-hình-ảnh">Thư viện mẫu</a> ·
+  <a href="#tích-hợp-với-ai">Tích hợp AI &amp; MCP</a> ·
+  <a href="CONTRIBUTING.md">Đóng góp</a> ·
+  <a href="CHANGELOG.md">Thay đổi</a> ·
+  <a href="LICENSE">MIT License</a>
+</p>
 
-[English](README.en.md) · [Cách đóng góp](CONTRIBUTING.md) · [Thay đổi](CHANGELOG.md) · [Giấy phép MIT](LICENSE)
+**TemplateVid** biến một câu nhắc thành video MP4 ngay trong các AI Agent có khả năng đọc Skill và chạy mã (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). Thư viện gồm **239 hồ sơ phong cách** — **106 mẫu theo chủ đề** và **133 phong cách bổ sung** (bao gồm ba biến thể) — chạy cục bộ bằng Canvas/Three.js + FFmpeg mà không cần API AI trả phí.
 
-**Cài bằng trợ lý lập trình** — gửi câu dưới đây cho AI có thể dùng Git và chạy Python trong thư mục làm việc của bạn.
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="Quy trình 3 bước của TemplateVid: Cài Skill và chọn mẫu, gửi câu nhắc hoặc duyệt khung mẫu, xuất phim MP4 cục bộ">
+</p>
+
+---
+
+## Bắt đầu nhanh
+
+### Cách 1: Cài trực tiếp bằng trợ lý lập trình
+
+Gửi câu sau cho AI có thể dùng Git và chạy Python trong thư mục làm việc của bạn:
 
 ```text
 Hãy cài https://github.com/Bihn29/TemplateVid vào dự án hiện tại.
@@ -13,13 +33,15 @@ python -B skills/templatevid/install.py --project <đường dẫn tuyệt đố
 rồi kiểm tra bằng lệnh find "sân khấu giấy". Hỏi tôi trước khi tải thêm môi trường dựng.
 ```
 
+### Cách 2: Cài thủ công vào dự án
 
-Tạo video bằng một câu trong AI có khả năng đọc Skill và chạy mã. Thư viện gồm 106 mẫu theo chủ đề và 133 phong cách bổ sung, bao gồm ba biến thể.
+1. Clone kho Git hoặc giải nén gói mã nguồn, sau đó mở thư mục gốc chứa README này:
+   - **Windows** (Python 3.10+): nhấp đúp **`Cai-TemplateVid.cmd`**.
+   - **macOS / Linux**: chạy `python3 skills/templatevid/install.py`.
 
-## Bắt đầu
+   Trình cài chỉ tạo bản cục bộ trong `.agents/skills` và `.claude/skills` của dự án, không thay đổi cấu hình tài khoản người dùng.
 
-1. Clone kho Git hoặc giải nén gói mã nguồn. Mở thư mục chứa README này. Trên Windows có Python 3.10 trở lên, nhấp đúp **Cai-TemplateVid.cmd**. Trên hệ điều hành khác, chạy `python3 skills/templatevid/install.py` tại thư mục gốc. Trình cài tạo hai bản cục bộ trong .agents/skills và .claude/skills của dự án. Không sửa tài khoản người dùng.
-2. Mở lại đúng thư mục trong Codex, Claude Code hoặc Antigravity. Mở phiên mới rồi gửi một câu.
+2. Mở lại đúng thư mục dự án trong **Codex**, **Claude Code** hoặc **Antigravity**, tạo phiên mới rồi gửi yêu cầu:
 
 ```text
 $templatevid Làm video 30 giây giải thích cách hoạt động của đồng hồ cát.
@@ -29,19 +51,32 @@ $templatevid Làm video 30 giây giải thích cách hoạt động của đồn
 $templatevid --template san-khau-giay --review Kể truyện Quạ và bình nước trong 20 giây.
 ```
 
-Trong Claude Code dùng /templatevid. Với Antigravity hãy yêu cầu “Dùng Skill templatevid” kèm nội dung. Khi không chỉ định mẫu, AI tự chọn. Mặc định AI dựng đến khi xuất phim. Thêm --review để duyệt kịch bản và các khung mẫu. AI đọc các cờ này trong lời nhắc.
+> [!TIP]
+> - **Claude Code:** thay `$templatevid` bằng `/templatevid`.
+> - **Antigravity:** yêu cầu *"Dùng Skill templatevid"* kèm nội dung cần làm.
+> - **Tự chọn & duyệt trước:** bỏ qua `--template` để AI tự chọn phong cách phù hợp; thêm `--review` để dừng lại duyệt kịch bản và khung mẫu trước khi xuất phim hoàn chỉnh.
+
+---
 
 ## Chọn mẫu bằng hình ảnh
 
-Mở **Mo-TemplateVid.pyw** trên Windows hoặc chạy `python3 library.py`. Chọn mẫu, nhập chủ đề, chọn nền tảng rồi bấm **Sao chép lệnh**. Nút **Toàn bộ Skill** sao chép chỉ dẫn của mẫu riêng để dán vào AI chưa cài đặt. Nút **Tải Skill tổng** tải gói có công cụ dựng và trình cài. Nếu lấy gói này, giải nén thư mục templatevid ngay bên trong dự án cần dùng rồi mở Cai-TemplateVid.cmd trong thư mục vừa giải nén.
+Mở **`Mo-TemplateVid.pyw`** trên Windows hoặc chạy `python3 library.py` để duyệt trực quan 239 hồ sơ trên máy:
 
-Kho GitHub chỉ kèm mã nguồn và tài liệu. Bạn có thể nhập video của mình trong thư viện. Các tệp được lưu cục bộ và không đưa lên Git. Khi chưa có video, ảnh màu chỉ minh họa bảng màu.
+- **Sao chép lệnh:** chọn mẫu, nhập chủ đề, chọn nền tảng AI rồi sao chép câu lệnh sẵn sàng gửi.
+- **Toàn bộ Skill:** sao chép chỉ dẫn của từng mẫu riêng để dán vào AI chưa cài Skill.
+- **Tải Skill tổng:** tải gói gồm đầy đủ công cụ dựng và trình cài (giải nén thư mục `templatevid` ngay trong dự án rồi chạy `Cai-TemplateVid.cmd`).
+- **Video tham chiếu riêng:** bạn có thể nhập video của mình vào thư viện; các tệp này lưu cục bộ và không đưa lên Git (khi chưa nhập video, thẻ mẫu hiển thị bảng màu minh họa).
+
+---
 
 ## Yêu cầu để xuất MP4
 
-Cần AI có quyền tạo tệp và chạy mã. Câu lệnh là yêu cầu cho AI, không phải lệnh shell. 239 hồ sơ chỉ dẫn cho AI cách viết cảnh. Ví dụ laptop có sẵn mã 3D, các chủ đề khác cần AI tạo hình và chuyển động riêng. Không có API AI bắt buộc. Chat chỉ nhận văn bản không tự xuất phim.
+- **AI Agent:** cần tác nhân có quyền tạo tệp và chạy mã (chat chỉ xử lý văn bản không tự xuất phim). Không yêu cầu API AI trả phí; 239 hồ sơ hướng dẫn AI viết cảnh bằng Canvas hoặc Three.js (ví dụ laptop có sẵn mã 3D, các chủ đề khác AI sẽ tự tạo hình và chuyển động).
+- **Công cụ trên máy:** **Python 3.10+**, **Node.js 18+** (kèm `npm`), **FFmpeg** và **FFprobe** trên `PATH`. Không cần cài HyperFrames.
+- **Lần đầu chạy:** lệnh `setup` tự chuẩn bị Three.js, Playwright Core và Chromium (nếu máy thiếu Chrome/Edge) vào `.templatevid/` để dùng lại cho các lần sau.
 
-Công cụ tích hợp cần Python 3.10+, Node.js 18+ có npm, FFmpeg và FFprobe trên PATH. Trên Windows có thể dùng Python từ python.org, Node.js bản LTS và FFmpeg từ ffmpeg.org. Ảnh động dùng Canvas hoặc Three.js. Không cần cài HyperFrames. Lần đầu, AI có thể chạy setup trong dự án để chuẩn bị Three.js, Playwright Core và Chromium nếu thiếu Chrome hoặc Edge. Cần mạng và quyền tải gói. Các lần sau dùng lại .templatevid. Không có quyền cài thì AI báo thành phần còn thiếu.
+<details>
+<summary><strong>Lệnh dựng mẫu (Titan) &amp; hướng dẫn giọng đọc</strong></summary>
 
 ```sh
 python -B skills/templatevid/scripts/run.py setup
@@ -51,27 +86,39 @@ python -B skills/templatevid/scripts/run.py review skills/templatevid/scripts/ex
 python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/examples/titan.json
 ```
 
-Ví dụ Titan có hình và phụ đề, không kèm thu âm. MP4 xuất trong outputs/titan. Khi chạy lại dùng --out với thư mục mới để bảo toàn bản cũ. Đọc [hướng dẫn dựng](skills/templatevid/scripts/RENDER.md) và [hướng dẫn đổi giọng](ui/Doi-giong-doc.html). Nếu thiếu giọng đọc, dùng bản thu sẵn có hoặc công cụ của AI. Nếu muốn dùng VieNeu, hãy tạo lời đọc riêng rồi đính kèm WAV hoặc MP3 để AI căn cảnh theo giọng đọc.
+- Ví dụ `titan.json` xuất hình và phụ đề (không kèm thu âm) vào `outputs/titan`. Khi chạy lại, truyền `--out <thư mục mới>` để giữ nguyên bản cũ.
+- Xem thêm [hướng dẫn dựng chi tiết](skills/templatevid/scripts/RENDER.md) và [hướng dẫn đổi giọng đọc](ui/Doi-giong-doc.html).
+- Nếu dùng **VieNeu** hoặc bản thu có sẵn, tạo file `WAV`/`MP3` riêng rồi đính kèm để AI căn nhịp cảnh theo giọng đọc.
+
+</details>
+
+---
 
 ## Tích hợp với AI
 
-- **Antigravity** — chạy `agy plugin validate .` từ gốc bản clone sạch. Nếu muốn cài dưới dạng plugin, chạy `agy plugin install .`.
-- **Claude Code** — dùng `claude --plugin-dir .` trong bản clone sạch để thử plugin. Nếu đã cài Skill cục bộ thì chỉ cần dùng một cách cài.
-- **Cursor** — kho có manifest trong `.cursor-plugin/plugin.json`. Có thể mở thư mục và yêu cầu đọc `skills/templatevid/SKILL.md` trực tiếp.
-- **MCP** — máy chủ chỉ đọc danh mục và hướng dẫn. Cấu hình stdio với lệnh `python` (hoặc `python3`) và các đối số `-B`, `-X`, `utf8`, đường dẫn tuyệt đối tới `skills/templatevid/scripts/mcp_server.py`. Hai công cụ là `search_templates` và `get_template`. Không cấp quyền chạy lệnh hoặc đọc tệp tùy ý qua MCP.
+| Nền tảng | Cách tích hợp |
+| :--- | :--- |
+| **Antigravity** | Chạy `agy plugin validate .` từ bản clone sạch; cài dạng plugin bằng `agy plugin install .`. |
+| **Claude Code** | Chạy `claude --plugin-dir .` trong bản clone sạch (nếu đã cài Skill cục bộ thì chỉ cần một cách). |
+| **Cursor** | Kho có sẵn manifest tại `.cursor-plugin/plugin.json`, hoặc yêu cầu đọc trực tiếp `skills/templatevid/SKILL.md`. |
+| **MCP (chỉ đọc)** | Cấu hình stdio với lệnh `python` (hoặc `python3`), tham số `-B`, `-X`, `utf8` và đường dẫn tuyệt đối tới `skills/templatevid/scripts/mcp_server.py`. Cung cấp hai công cụ chỉ đọc `search_templates` và `get_template`. |
 
-## Thư viện web
+---
 
-Chạy `python -B skills/build_site.py` rồi `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. Mở [thư viện trên máy](http://127.0.0.1:8000). Di chuyển bản `dist` cũ trước khi dựng lại. Để xuất bản, chọn GitHub Actions trong Settings → Pages và chạy workflow **Publish gallery** trên main. Thư viện có 239 hồ sơ và một demo HTML công khai. Phần dựng MP4 chạy trên máy.
+## Thư viện web & Tài liệu dự án
 
-## Mã nguồn và dữ liệu cá nhân
+<details>
+<summary><strong>Dựng thư viện web cục bộ / GitHub Pages &amp; kiểm tra kho mã nguồn</strong></summary>
 
-Đọc [kiến trúc](ARCHITECTURE.md) để tìm mã thư viện, danh mục mẫu và công cụ dựng. Xem [hướng dẫn cho AI](AGENTS.md) khi dùng tác nhân lập trình.
+- **Thư viện web cục bộ:** chạy `python -B skills/build_site.py` rồi `python -m http.server 8000 --bind 127.0.0.1 --directory dist`, sau đó mở `http://127.0.0.1:8000` (di chuyển bản `dist` cũ trước khi dựng lại).
+- **Xuất bản GitHub Pages:** bật GitHub Actions trong **Settings → Pages** và chạy workflow **Publish gallery** trên nhánh `main` (gồm 239 hồ sơ và một demo HTML công khai; phần dựng MP4 chạy trên máy).
+- **Kiểm tra không cần tải thư viện dựng:** chạy `python -B skills/check.py`. Sau khi chỉnh sửa `skills/templatevid/`, chạy lại trình cài để cập nhật bản cục bộ. Cấu hình và bản sao lưu nằm trong `.templatevid`.
 
-Các video tham chiếu do người dùng nhập chỉ lưu trên máy. Khi chia sẻ dự án, dùng các tệp do Git quản lý. Nút tải Skill đầy đủ trong thư viện có thể kèm demo riêng của máy đang chạy.
+</details>
 
-## Kiểm tra
+- **Kiến trúc & cấu trúc mã:** [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Hướng dẫn cho tác nhân lập trình:** [AGENTS.md](AGENTS.md)
+- **Đóng góp & lịch sử thay đổi:** [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
+- **Nguồn & giấy phép thành phần:** [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSE](LICENSE)
 
-Chạy `python -B skills/check.py` để kiểm tra danh mục, đóng gói và tra cứu mà không cần tải thư viện dựng. Sau khi thay đổi Skill, chạy lại trình cài để cập nhật bản cục bộ. Cấu hình và bản sao lưu nằm trong .templatevid.
-
-Xem [nguồn và giấy phép thành phần](THIRD_PARTY_NOTICES.md).
+> Video tham chiếu người dùng nhập chỉ lưu cục bộ trên máy. Khi chia sẻ dự án, chỉ dùng các tệp do Git quản lý.

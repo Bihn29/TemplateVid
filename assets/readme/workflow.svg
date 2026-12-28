@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="290" viewBox="0 0 1200 290"
+     role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Quy trình 3 bước tạo video MP4 với TemplateVid</title>
+  <desc id="wf-desc">Sơ đồ 3 bước: Bước 1 cài Skill và chọn mẫu từ 239 hồ sơ; Bước 2 gửi câu nhắc và duyệt kịch bản cùng khung mẫu với cờ --review; Bước 3 xuất phim MP4 cục bộ bằng Canvas, Three.js và FFmpeg.</desc>
+
+  <defs>
+    <clipPath id="wf-clip">
+      <rect width="1200" height="290" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#wf-clip)">
+    <!-- Warm editorial paper surface -->
+    <rect width="1200" height="290" fill="#F6F2E9"/>
+    <rect x="1.5" y="1.5" width="1197" height="287" rx="20.5" fill="none" stroke="#DFD8CA" stroke-width="2"/>
+
+    <!-- Header bar -->
+    <text x="48" y="50"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="18" font-weight="700" letter-spacing="1.5" fill="#D9381E">QUY TRÌNH DỰNG PHIM</text>
+    <text x="1152" y="50" text-anchor="end"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="18" fill="#4E4E58">3 BƯỚC · CHẠY TRÊN MÁY</text>
+    <line x1="48" y1="68" x2="1152" y2="68" stroke="#DFD8CA" stroke-width="1.5"/>
+
+    <!-- Step 1 -->
+    <g transform="translate(48 92)">
+      <rect width="340" height="164" rx="14" fill="#FFFFFF" stroke="#DFD8CA" stroke-width="1.5"/>
+      <rect x="0" y="0" width="8" height="164" rx="4" fill="#151519"/>
+      <text x="26" y="38"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" font-weight="700" fill="#D4962A">01 · CÀI &amp; CHỌN MẪU</text>
+      <text x="26" y="74"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="22" font-weight="700" fill="#151519">239 hồ sơ phong cách</text>
+      <text x="26" y="108"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="18" fill="#4E4E58">Chạy Cai-TemplateVid.cmd hoặc</text>
+      <text x="26" y="136"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="18" fill="#4E4E58">mở thư viện Mo-TemplateVid.pyw.</text>
+    </g>
+
+    <!-- Arrow 1 -> 2 -->
+    <path d="M396 174H422" stroke="#D9381E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M415 167L423 174L415 181" fill="none" stroke="#D9381E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step 2 -->
+    <g transform="translate(430 92)">
+      <rect width="340" height="164" rx="14" fill="#FFFFFF" stroke="#DFD8CA" stroke-width="1.5"/>
+      <rect x="0" y="0" width="8" height="164" rx="4" fill="#D4962A"/>
+      <text x="26" y="38"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" font-weight="700" fill="#1F4FD6">02 · GỬI CÂU NHẮC</text>
+      <text x="26" y="74"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="22" font-weight="700" fill="#151519">Tự chọn hoặc duyệt trước</text>
+      <text x="26" y="108"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="18" fill="#4E4E58">Gửi yêu cầu với $templatevid;</text>
+      <text x="26" y="136"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="18" fill="#4E4E58">thêm --review để duyệt trước.</text>
+    </g>
+
+    <!-- Arrow 2 -> 3 -->
+    <path d="M778 174H804" stroke="#D9381E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M797 167L805 174L797 181" fill="none" stroke="#D9381E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step 3 -->
+    <g transform="translate(812 92)">
+      <rect width="340" height="164" rx="14" fill="#151519" stroke="#2D2D36" stroke-width="1.5"/>
+      <rect x="0" y="0" width="8" height="164" rx="4" fill="#D9381E"/>
+      <text x="26" y="38"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" font-weight="700" fill="#D4962A">03 · XUẤT PHIM MP4</text>
+      <text x="26" y="74"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="22" font-weight="700" fill="#F6F2E9">Render cục bộ hoàn chỉnh</text>
+      <text x="26" y="108"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="18" fill="#E8E2D5">Canvas / Three.js + FFmpeg.</text>
+      <text x="26" y="136"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+            font-size="18" fill="#A6A3B0">Xuất thẳng vào thư mục outputs/.</text>
+    </g>
+  </g>
+</svg>
