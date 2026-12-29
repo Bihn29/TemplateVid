@@ -1,0 +1,42 @@
+name: Báo lỗi (Bug Report)
+description: Báo lỗi trình cài Skill, MCP Server, thư viện cục bộ hoặc bộ dựng video
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Lưu ý bảo mật:** Không dán API key, đường dẫn chứa thông tin nhạy cảm hoặc đính kèm tệp âm thanh/video cá nhân vào Issue công khai.
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Nền tảng AI / Công cụ
+      options:
+        - Codex (.agents/skills)
+        - Claude Code (.claude/skills / plugin)
+        - Google Antigravity
+        - Cursor
+        - MCP Server (stdio)
+        - Thư viện trên máy (library.py / Mo-TemplateVid)
+        - Khác
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Hệ điều hành & Phiên bản công cụ
+      placeholder: "Ví dụ: Windows 11, Python 3.11, Node.js 22, FFmpeg 7.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện & Thông báo lỗi
+      placeholder: |
+        1. Lệnh hoặc câu nhắc đã chạy:
+        2. Kết quả mong đợi:
+        3. Kết quả thực tế / log lỗi (`python -B skills/templatevid/scripts/run.py check`):
+    validations:
+      required: true

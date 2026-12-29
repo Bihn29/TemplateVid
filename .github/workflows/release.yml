@@ -1,0 +1,70 @@
+name: Release Skill Pack
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Ensure FFmpeg
+        run: command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+
+      - name: Run full verification suite
+        run: |
+          python -B -X utf8 skills/check.py
+          python -B -X utf8 -m unittest -v skills/test_mcp.py skills/test_audio.py skills/test_install.py
+          node --test skills/templatevid/scripts/layout.test.cjs
+
+      - name: Build and validate public Skill ZIP
+        run: |
+          python -B -X utf8 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          import packs, samples
+
+          _, data = packs.archive("templatevid", samples.skill_profiles(), True)
+          stats = packs.validate_public_zip(data, expect_master=True)
+          out = Path("dist")
+          out.mkdir(exist_ok=True)
+          (out / "templatevid-full.zip").write_bytes(data)
+          digest = hashlib.sha256(data).hexdigest()
+          (out / "SHA256SUMS.txt").write_text(f"{digest}  templatevid-full.zip\n", encoding="utf-8")
+          print("Packaged templatevid-full.zip:", len(data), "bytes", stats, digest)
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: templatevid-skill-pack
+          path: |
+            dist/templatevid-full.zip
+            dist/SHA256SUMS.txt
+
+      - name: Attach assets to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/templatevid-full.zip dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/templatevid-full.zip dist/SHA256SUMS.txt --generate-notes
+          fi

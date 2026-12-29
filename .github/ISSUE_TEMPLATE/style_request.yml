@@ -1,0 +1,38 @@
+name: Đề xuất phong cách video mới (Style Request)
+description: Đề xuất thêm hồ sơ phong cách mới cho thư viện TemplateVid
+labels: ["enhancement", "style-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Bản quyền:** Chỉ gửi mô tả phong cách hoặc liên kết công khai để đối chiếu thị giác. Không tải tệp video/ảnh bìa của bên thứ ba lên kho mã.
+
+  - type: input
+    id: style_name
+    attributes:
+      label: Tên phong cách đề xuất
+      placeholder: "Ví dụ: Bản đồ địa chính 3D tối giản / Infographic tài chính cá nhân"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: aspect
+    attributes:
+      label: Nhóm chủ đề & Tỷ lệ khung hình ưu tiên
+      options:
+        - Dọc 9:16 (Shorts / Reels / TikTok)
+        - Ngang 16:9 (YouTube Explainer / Thuyết trình)
+        - Cả hai (9:16 & 16:9)
+    validations:
+      required: true
+
+  - type: textarea
+    id: visual_notes
+    attributes:
+      label: Mô tả thị giác, bảng màu & chuyển động mong muốn
+      placeholder: |
+        - Bố cục & chất liệu (Canvas 2D, cắt giấy, biểu đồ, hay Three.js 3D):
+        - Tông màu & nhịp chuyển cảnh:
+        - Liên kết tham khảo công khai (nếu có):
+    validations:
+      required: true

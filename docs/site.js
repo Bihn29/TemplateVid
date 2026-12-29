@@ -15,6 +15,13 @@
         "Chọn mẫu, sao chép lệnh và thêm chủ đề của bạn khi gửi cho AI. Ảnh trên thẻ minh họa phong cách của từng nhóm.",
       heroDemoCta: "Xem trang demo",
       heroRepoCta: "Kho mã nguồn",
+      platformLabel: "Nền tảng AI:",
+      demoDrawerTitle: "▶ Xem thử hoạt cảnh Canvas 2D chạy thật — Sân Khấu Giấy (9:16 & 16:9)",
+      demoDrawerHint: "Bấm để mở · chạy cục bộ trong trình duyệt",
+      openDemoFull: "Mở demo toàn màn hình",
+      openDemoSpec: "Xem đặc tả san-khau-giay",
+      copyLink: "Sao chép liên kết",
+      toastLinkCopied: (id) => `Đã sao chép liên kết mẫu ${id}`,
       statTotal: "Tổng số mẫu",
       statGroups: "Nhóm chủ đề",
       statShowing: "Đang hiển thị",
@@ -68,6 +75,13 @@
         "Each card presents a deliberate static graphic specimen for its TemplateVid style family. Open details to inspect the original reference specification and copy the review-first prompt.",
       heroDemoCta: "Open demo page",
       heroRepoCta: "Repository",
+      platformLabel: "AI platform:",
+      demoDrawerTitle: "▶ Live Canvas 2D demo — Paper Stage (9:16 & 16:9)",
+      demoDrawerHint: "Click to expand · runs locally in your browser",
+      openDemoFull: "Open full-screen demo",
+      openDemoSpec: "Inspect san-khau-giay spec",
+      copyLink: "Copy link",
+      toastLinkCopied: (id) => `Copied link for ${id}`,
       statTotal: "Total styles",
       statGroups: "Categories",
       statShowing: "Showing",
@@ -179,8 +193,11 @@
     { bg: "#162124", fg: "#edf4f4", accent: "#2ea88b", sub: "#e39c3b", motif: "orbit" }
   ];
 
+  const PLATFORMS = ["codex", "claude", "antigravity", "cursor"];
+
   const state = {
     lang: loadSavedLang(),
+    platform: loadSavedPlatform(),
     templates: [],
     filtered: [],
     groups: [],
@@ -197,6 +214,8 @@
     statTotal: document.getElementById("stat-total"),
     statGroups: document.getElementById("stat-groups"),
     statShowing: document.getElementById("stat-showing"),
+    heroCommand: document.getElementById("hero-command"),
+    demoOpenSpec: document.getElementById("demo-open-spec"),
     searchInput: document.getElementById("search-input"),
     searchClear: document.getElementById("search-clear"),
     groupSelect: document.getElementById("group-select"),
@@ -214,6 +233,7 @@
     dialogId: document.getElementById("dialog-id"),
     dialogCommand: document.getElementById("dialog-command"),
     dialogCopy: document.getElementById("dialog-copy"),
+    dialogCopyLink: document.getElementById("dialog-copy-link"),
     dialogRawLink: document.getElementById("dialog-raw-link"),
     dialogDoc: document.getElementById("dialog-doc"),
     dialogPrev: document.getElementById("dialog-prev"),
@@ -221,8 +241,27 @@
     dialogClose: document.getElementById("dialog-close"),
     dialogCloseFooter: document.getElementById("dialog-close-footer"),
     toast: document.getElementById("toast"),
-    langButtons: Array.from(document.querySelectorAll(".lang-btn"))
+    langButtons: Array.from(document.querySelectorAll(".lang-btn")),
+    platformButtons: Array.from(document.querySelectorAll(".platform-btn"))
   };
+
+  function loadSavedPlatform() {
+    try {
+      const saved = localStorage.getItem("templatevid_platform");
+      if (PLATFORMS.includes(saved)) return saved;
+    } catch {
+      // Ignore storage access restrictions
+    }
+    return "codex";
+  }
+
+  function savePlatform(platform) {
+    try {
+      localStorage.setItem("templatevid_platform", platform);
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }
 
   function loadSavedLang() {
     try {
@@ -273,7 +312,35 @@
   }
 
   function buildPrompt(id) {
-    return `$templatevid --template ${id} --review`;
+    switch (state.platform) {
+      case "claude":
+        return `/templatevid --template ${id} --review`;
+      case "antigravity":
+        return state.lang === "en"
+          ? `Use the templatevid Skill (--template ${id} --review)`
+          : `Dùng Skill templatevid (--template ${id} --review)`;
+      case "cursor":
+        return state.lang === "en"
+          ? `Read skills/templatevid/SKILL.md and render style ${id} (--review)`
+          : `Đọc skills/templatevid/SKILL.md và dựng theo mẫu ${id} (--review)`;
+      default:
+        return `$templatevid --template ${id} --review`;
+    }
+  }
+
+  function syncPlatformUi() {
+    els.platformButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.platform === state.platform));
+    });
+    if (els.heroCommand) {
+      els.heroCommand.textContent = buildPrompt("<id>");
+    }
+    if (state.templates.length > 0) {
+      renderGallery();
+    }
+    if (els.dialog.open && state.activeId) {
+      els.dialogCommand.textContent = buildPrompt(state.activeId);
+    }
   }
 
   function getTheme(item) {
@@ -625,6 +692,12 @@
     els.langButtons.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
     });
+    els.platformButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.platform === state.platform));
+    });
+    if (els.heroCommand) {
+      els.heroCommand.textContent = buildPrompt("<id>");
+    }
   }
 
   function buildGroupControls() {
@@ -833,13 +906,12 @@
     return article;
   }
 
-  async function copyPromptFor(id, triggerBtn) {
-    const promptText = buildPrompt(id);
+  async function copyText(text, successMsg, triggerBtn) {
     let ok = false;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try {
-        await navigator.clipboard.writeText(promptText);
+        await navigator.clipboard.writeText(text);
         ok = true;
       } catch {
         ok = false;
@@ -849,7 +921,7 @@
     if (!ok) {
       try {
         const ta = document.createElement("textarea");
-        ta.value = promptText;
+        ta.value = text;
         ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
         ta.style.opacity = "0";
@@ -863,7 +935,7 @@
     }
 
     if (ok) {
-      showToast(t("toastCopied")(id));
+      showToast(successMsg);
       if (triggerBtn) {
         const original = triggerBtn.textContent;
         triggerBtn.classList.add("is-copied");
@@ -876,6 +948,10 @@
     } else {
       showToast(t("toastCopyFailed"));
     }
+  }
+
+  async function copyPromptFor(id, triggerBtn) {
+    return copyText(buildPrompt(id), t("toastCopied")(id), triggerBtn);
   }
 
   function showToast(message) {
@@ -1134,6 +1210,14 @@
     els.dialogId.textContent = `${item.id} · references/${item.file}`;
     els.dialogCommand.textContent = buildPrompt(item.id);
     els.dialogRawLink.href = `./references/${encodeURIComponent(item.file)}`;
+
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("template", item.id);
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch {
+      // Ignore history restrictions on non-standard origins
+    }
 
     updateDialogNavState();
     loadReferenceDoc(item);
@@ -1491,11 +1575,31 @@
             const active = state.templates.find((it) => it.id === state.activeId);
             if (active) {
               els.dialogGroup.textContent = groupLabel(active.group);
+              els.dialogCommand.textContent = buildPrompt(active.id);
             }
           }
         }
       });
     });
+
+    els.platformButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextPlatform = btn.dataset.platform;
+        if (!PLATFORMS.includes(nextPlatform)) return;
+        state.platform = nextPlatform;
+        savePlatform(nextPlatform);
+        syncPlatformUi();
+      });
+    });
+
+    if (els.demoOpenSpec) {
+      els.demoOpenSpec.addEventListener("click", () => {
+        const item = state.templates.find((it) => it.id === "san-khau-giay");
+        if (item) {
+          openDetails(item, els.demoOpenSpec);
+        }
+      });
+    }
 
     els.searchInput.addEventListener("input", () => {
       state.query = els.searchInput.value;
@@ -1528,6 +1632,21 @@
       }
     });
 
+    if (els.dialogCopyLink) {
+      els.dialogCopyLink.addEventListener("click", () => {
+        if (!state.activeId) return;
+        let shareUrl = window.location.href;
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("template", state.activeId);
+          shareUrl = url.toString();
+        } catch {
+          // Keep current location href
+        }
+        copyText(shareUrl, t("toastLinkCopied")(state.activeId), els.dialogCopyLink);
+      });
+    }
+
     els.dialogPrev.addEventListener("click", () => stepDialog(-1));
     els.dialogNext.addEventListener("click", () => stepDialog(1));
 
@@ -1546,6 +1665,16 @@
 
     els.dialog.addEventListener("close", () => {
       stopStyleDemo();
+      state.activeId = null;
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("template")) {
+          url.searchParams.delete("template");
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+      } catch {
+        // Ignore history restrictions
+      }
       if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
         state.lastTrigger.focus();
       }

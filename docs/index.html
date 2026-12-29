@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Thư viện phong cách video TemplateVid — khám phá, lọc, xem chi tiết và sao chép lệnh tạo video theo mẫu.">
   <meta name="theme-color" content="#f6f3ec">
+  <link rel="canonical" href="https://bihn29.github.io/TemplateVid/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TemplateVid">
+  <meta property="og:title" content="TemplateVid — Thư Viện Phong Cách Video">
+  <meta property="og:description" content="239 hồ sơ phong cách video mở cho Codex, Claude Code, Google Antigravity và Cursor. Dựng MP4 cục bộ bằng Canvas/Three.js + FFmpeg.">
+  <meta property="og:url" content="https://bihn29.github.io/TemplateVid/">
+  <meta property="og:image" content="https://bihn29.github.io/TemplateVid/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TemplateVid — Thư Viện Phong Cách Video">
+  <meta name="twitter:description" content="239 hồ sơ phong cách video mở cho tác nhân AI. Dựng MP4 cục bộ không cần API trả phí.">
+  <meta name="twitter:image" content="https://bihn29.github.io/TemplateVid/og-cover.png">
   <title>TemplateVid — Thư Viện Phong Cách Video</title>
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <link rel="stylesheet" href="./site.css">
@@ -51,10 +64,19 @@
           <p class="hero-lead" data-i18n="heroLead">
             Chọn mẫu, sao chép lệnh và thêm chủ đề của bạn khi gửi cho AI. Ảnh trên thẻ minh họa phong cách của từng nhóm.
           </p>
+          <div class="platform-bar">
+            <span class="platform-label" data-i18n="platformLabel">Nền tảng AI:</span>
+            <div class="platform-switch" role="group" aria-label="Chọn nền tảng AI">
+              <button type="button" class="platform-btn" data-platform="codex" aria-pressed="true">Codex</button>
+              <button type="button" class="platform-btn" data-platform="claude" aria-pressed="false">Claude Code</button>
+              <button type="button" class="platform-btn" data-platform="antigravity" aria-pressed="false">Antigravity</button>
+              <button type="button" class="platform-btn" data-platform="cursor" aria-pressed="false">Cursor</button>
+            </div>
+          </div>
           <div class="hero-actions">
             <div class="command-pill" aria-label="Cú pháp lệnh mẫu">
-              <span class="command-prefix" aria-hidden="true">$</span>
-              <code id="hero-command">templatevid --template &lt;id&gt; --review</code>
+              <span class="command-prefix" aria-hidden="true">›</span>
+              <code id="hero-command">$templatevid --template &lt;id&gt; --review</code>
             </div>
             <a class="btn btn-secondary" href="./demo.html" data-i18n="heroDemoCta">Xem trang demo</a>
             <a class="btn btn-ghost" href="https://github.com/Bihn29/TemplateVid" target="_blank" rel="noopener noreferrer" data-i18n="heroRepoCta">Kho mã nguồn</a>
@@ -78,6 +100,26 @@
             Cờ <code>--review</code> giúp tác nhân dừng ở bản duyệt để bạn xem và chỉnh trước khi xuất MP4.
           </p>
         </aside>
+      </div>
+    </section>
+
+    <section class="demo-section" aria-label="Xem thử hoạt cảnh Canvas 2D">
+      <div class="container">
+        <details class="demo-drawer">
+          <summary class="demo-drawer-summary">
+            <span class="demo-drawer-title" data-i18n="demoDrawerTitle">▶ Xem thử hoạt cảnh Canvas 2D chạy thật — Sân Khấu Giấy (9:16 &amp; 16:9)</span>
+            <span class="demo-drawer-hint" data-i18n="demoDrawerHint">Bấm để mở · chạy cục bộ trong trình duyệt</span>
+          </summary>
+          <div class="demo-drawer-body">
+            <div class="demo-frame-wrap">
+              <iframe class="demo-frame" src="./demo.html" loading="lazy" title="Hoạt cảnh mẫu Quạ và bình nước — Sân Khấu Giấy"></iframe>
+            </div>
+            <div class="demo-drawer-actions">
+              <a class="btn btn-secondary" href="./demo.html" target="_blank" rel="noopener noreferrer" data-i18n="openDemoFull">Mở demo toàn màn hình</a>
+              <button type="button" id="demo-open-spec" class="btn btn-primary" data-i18n="openDemoSpec">Xem đặc tả san-khau-giay</button>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -147,6 +189,7 @@
       <div class="footer-links">
         <a href="./demo.html" data-i18n="navDemo">Bản demo</a>
         <a href="./templates.json" target="_blank" rel="noopener noreferrer">templates.json</a>
+        <a href="./llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
         <a href="https://github.com/Bihn29/TemplateVid" target="_blank" rel="noopener noreferrer">github.com/Bihn29/TemplateVid</a>
       </div>
     </div>
@@ -176,6 +219,7 @@
 
         <div class="dialog-links">
           <a id="dialog-raw-link" class="inline-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openRawRef">Mở tệp đặc tả gốc</a>
+          <button type="button" id="dialog-copy-link" class="inline-link inline-link-btn" data-i18n="copyLink">Sao chép liên kết</button>
           <a class="inline-link" href="./demo.html" data-i18n="navDemo">Bản demo</a>
           <a class="inline-link" href="https://github.com/Bihn29/TemplateVid" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>

@@ -1,14 +1,51 @@
-name: TemplateVid
-on: [push, pull_request]
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
 permissions:
   contents: read
+
 jobs:
-  library:
-    runs-on: ubuntu-latest
+  verify:
+    name: Verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -B -X utf8 skills/check.py
-      - run: node --check ui/app.js
-      - run: node --check skills/templatevid/scripts/render.cjs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Ensure FFmpeg on Linux
+        if: runner.os == 'Linux'
+        run: command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+
+      - name: Check catalog and public ZIP integrity
+        run: python -B -X utf8 skills/check.py
+
+      - name: Run Python unit and integration tests
+        run: python -B -X utf8 -m unittest -v skills/test_mcp.py skills/test_audio.py skills/test_install.py
+
+      - name: Check JavaScript syntax and layout tests
+        run: |
+          node --check ui/app.js
+          node --check docs/site.js
+          node --check skills/templatevid/scripts/render.cjs
+          node --check skills/templatevid/scripts/layout.cjs
+          node --test skills/templatevid/scripts/layout.test.cjs
+
+      - name: Verify public gallery build
+        run: python -B -X utf8 skills/build_site.py

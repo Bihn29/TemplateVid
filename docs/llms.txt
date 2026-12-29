@@ -1,0 +1,32 @@
+# TemplateVid
+
+> Thư viện mã nguồn mở gồm 239 hồ sơ phong cách video dành cho tác nhân AI (Codex, Claude Code, Google Antigravity, Cursor), dựng MP4 cục bộ bằng Canvas/Three.js + FFmpeg mà không cần API tạo video trả phí.
+>
+> Open-source library of 239 video style profiles for AI coding agents (Codex, Claude Code, Google Antigravity, Cursor). Renders MP4 locally with Canvas/Three.js and FFmpeg with zero paid video generation APIs.
+
+## Official Resources / Tài nguyên chính thức
+
+- [Live Style Gallery / Thư viện trực tuyến](https://bihn29.github.io/TemplateVid/)
+- [Interactive Canvas 2D Demo (Sân Khấu Giấy)](https://bihn29.github.io/TemplateVid/demo.html)
+- [Template Catalog JSON (`templates.json`)](https://bihn29.github.io/TemplateVid/templates.json)
+- [GitHub Repository (`Bihn29/TemplateVid`)](https://github.com/Bihn29/TemplateVid)
+- [Skill Specification (`SKILL.md`)](https://github.com/Bihn29/TemplateVid/blob/main/skills/templatevid/SKILL.md)
+- [MIT License (`LICENSE`)](https://github.com/Bihn29/TemplateVid/blob/main/LICENSE)
+- [Third-Party Notices (`THIRD_PARTY_NOTICES.md`)](https://github.com/Bihn29/TemplateVid/blob/main/THIRD_PARTY_NOTICES.md)
+
+## Capabilities / Khả năng chính
+
+- **239 style guidance profiles**: 106 Vietnamese topic templates + 133 additional styles (including 3 variants), each paired with a Markdown specification in `references/` and a JSON configuration in `styles/`.
+- **Multi-agent prompt support**: Works with Codex (`$templatevid`), Claude Code (`/templatevid`), Google Antigravity, and Cursor; supports `--template <id>` and `--review` (two-stage approval before final MP4 render).
+- **Local rendering pipeline (`scripts/run.py`)**: Orchestrates Canvas/Three.js scenes, Playwright Core (using local Chrome/Edge or Chromium), FFmpeg/FFprobe, procedural SFX (`scripts/audio.py`), and layout checks (`scripts/layout.cjs`).
+- **Read-only stdio MCP server (`scripts/mcp_server.py`)**: Exposes `search_templates` (accent-insensitive Vietnamese including `đ/Đ`) and `get_template` using only the Python standard library.
+- **Data & privacy boundary**: Personal reference videos, generated outputs, `.templatevid/`, `.agents/`, and `.claude/` stay strictly local outside Git and public packages.
+
+## Quick Usage / Sử dụng nhanh
+
+- Install project-locally: run `Cai-TemplateVid.cmd` (Windows) or `python3 skills/templatevid/install.py` (macOS/Linux).
+- Prompt examples:
+  - Codex: `$templatevid --template san-khau-giay --review Kể truyện Quạ và bình nước trong 20 giây.`
+  - Claude Code: `/templatevid --template san-khau-giay --review Kể truyện Quạ và bình nước trong 20 giây.`
+  - Antigravity: `Dùng Skill templatevid (--template san-khau-giay --review) Kể truyện Quạ và bình nước trong 20 giây.`
+  - Cursor: `Đọc skills/templatevid/SKILL.md và dựng theo mẫu san-khau-giay (--review).`
