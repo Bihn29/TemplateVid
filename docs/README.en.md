@@ -1,10 +1,10 @@
-![TemplateVid](docs/banner.svg)
+![TemplateVid](readme/hero.svg)
 
 # TemplateVid
 
 Turn a single prompt into an MP4 video using a code-executing AI agent that supports Skills. TemplateVid ([Bihn29/TemplateVid](https://github.com/Bihn29/TemplateVid)) includes 239 style guidance profiles for AI scene authoring: 106 topic templates and 133 additional styles (including three variants).
 
-For the full Vietnamese documentation, see [README.md](README.md).
+For the full Vietnamese documentation, see [README.md](../README.md).
 
 ## Quickstart
 
@@ -33,7 +33,7 @@ For the full Vietnamese documentation, see [README.md](README.md).
 
 ## Visual Template Browser
 
-Run `Mo-TemplateVid.pyw` on Windows or `python3 library.py` on any platform to launch the local catalog on `127.0.0.1`. From the browser UI you can:
+Run `app/Mo-TemplateVid.pyw` on Windows or `python3 app/library.py` on any platform to launch the local catalog on `127.0.0.1`. From the browser UI you can:
 
 - Pick a template, enter a topic, choose your agent platform, and copy the ready-to-send prompt.
 - Copy a standalone template's instructions for agents without the Skill installed, or download a bundled Skill ZIP.
@@ -56,7 +56,7 @@ python -B skills/templatevid/scripts/run.py review skills/templatevid/scripts/ex
 python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/examples/titan.json
 ```
 
-The `titan.json` example renders visuals and subtitles without voiceover into `outputs/titan`. Pass `--out` with a new folder on re-runs to avoid overwriting approved outputs. For voiceovers, provide an existing WAV/MP3 recording (such as externally generated VieNeu audio) or use local voice options; see [RENDER.md](skills/templatevid/scripts/RENDER.md) and [ui/Doi-giong-doc.html](ui/Doi-giong-doc.html).
+The `titan.json` example renders visuals and subtitles without voiceover into `outputs/titan`. Pass `--out` with a new folder on re-runs to avoid overwriting approved outputs. For voiceovers, provide an existing WAV/MP3 recording (such as externally generated VieNeu audio) or use local voice options; see [RENDER.md](../skills/templatevid/scripts/RENDER.md) and [app/ui/Doi-giong-doc.html](../app/ui/Doi-giong-doc.html).
 
 ## Verification & Project Docs
 
@@ -69,6 +69,6 @@ python -B skills/check.py
 Re-run the installer after editing files in `skills/templatevid/` to refresh local `.agents/` and `.claude/` copies.
 
 - Architecture & data boundaries (Vietnamese): [ARCHITECTURE.md](ARCHITECTURE.md)
-- AI coding agent rules (Vietnamese): [AGENTS.md](AGENTS.md)
+- AI coding agent rules (Vietnamese): [AGENTS.md](../AGENTS.md)
 - Contribution guide (Vietnamese): [CONTRIBUTING.md](CONTRIBUTING.md)
-- Third-party attributions & notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- Third-party attributions & notices: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)

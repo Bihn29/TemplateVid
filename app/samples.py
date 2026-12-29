@@ -7,12 +7,13 @@ import tempfile
 import threading
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG_DIR = ROOT / "app" / "catalog"
 SAMPLES = ROOT / "video-mau"
 
 
 def catalog():
-    entries = json.loads((SAMPLES / "danh-sach.json").read_text("utf8"))
+    entries = json.loads((CATALOG_DIR / "danh-sach.json").read_text("utf8"))
     files = {}
     for folder in (ROOT, SAMPLES):
         for path in folder.iterdir():
@@ -41,13 +42,13 @@ def skill_profiles():
 def show_library(handler):
     entries, files = catalog()
     skills = skill_profiles()
-    topics = json.loads((SAMPLES / "topics.json").read_text("utf8"))
+    topics = json.loads((CATALOG_DIR / "topics.json").read_text("utf8"))
     for item in entries:
         item["category"] = topics.get(item["topic"], item["topic"])
         item["skill"] = skills.get(item["video"])
         item["local"] = item["video"] in files
         item["cover"] = (SAMPLES/'covers'/(item['video']+'.png')).is_file()
-    page = (SAMPLES / "gallery.html").read_text("utf8")
+    page = (CATALOG_DIR / "gallery.html").read_text("utf8")
     data = json.dumps(entries, ensure_ascii=False).replace("<", r"\u003c")
     handler.send(page.replace("/*VIDEOS*/[]", data).encode(), "text/html; charset=utf-8")
 

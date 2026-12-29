@@ -1,21 +1,21 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="TemplateVid — Tạo video MP4 từ một câu nhắc trong AI Agent với 239 hồ sơ phong cách">
+  <img src="./docs/readme/hero.svg" width="100%" alt="TemplateVid — Tạo video MP4 từ một câu nhắc trong AI Agent với 239 hồ sơ phong cách">
 </p>
 
 <p align="center">
-  <a href="README.en.md">English</a> ·
+  <a href="docs/README.en.md">English</a> ·
   <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> ·
   <a href="#chọn-mẫu-bằng-hình-ảnh">Thư viện mẫu</a> ·
   <a href="#tích-hợp-với-ai">Tích hợp AI &amp; MCP</a> ·
-  <a href="CONTRIBUTING.md">Đóng góp</a> ·
-  <a href="CHANGELOG.md">Thay đổi</a> ·
+  <a href="docs/CONTRIBUTING.md">Đóng góp</a> ·
+  <a href="docs/CHANGELOG.md">Thay đổi</a> ·
   <a href="LICENSE">MIT License</a>
 </p>
 
 **TemplateVid** biến một câu nhắc thành video MP4 ngay trong các AI Agent có khả năng đọc Skill và chạy mã (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). Thư viện gồm **239 hồ sơ phong cách** — **106 mẫu theo chủ đề** và **133 phong cách bổ sung** (bao gồm ba biến thể) — chạy cục bộ bằng Canvas/Three.js + FFmpeg mà không cần API AI trả phí.
 
 <p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="Quy trình 3 bước của TemplateVid: Cài Skill và chọn mẫu, gửi câu nhắc hoặc duyệt khung mẫu, xuất phim MP4 cục bộ">
+  <img src="./docs/readme/workflow.svg" width="100%" alt="Quy trình 3 bước của TemplateVid: Cài Skill và chọn mẫu, gửi câu nhắc hoặc duyệt khung mẫu, xuất phim MP4 cục bộ">
 </p>
 
 ---
@@ -60,7 +60,7 @@ $templatevid --template san-khau-giay --review Kể truyện Quạ và bình nư
 
 ## Chọn mẫu bằng hình ảnh
 
-Mở **`Mo-TemplateVid.pyw`** trên Windows hoặc chạy `python3 library.py` để duyệt trực quan 239 hồ sơ trên máy:
+Mở **`app/Mo-TemplateVid.pyw`** trên Windows hoặc chạy `python3 app/library.py` để duyệt trực quan 239 hồ sơ trên máy:
 
 - **Sao chép lệnh:** chọn mẫu, nhập chủ đề, chọn nền tảng AI rồi sao chép câu lệnh sẵn sàng gửi.
 - **Toàn bộ Skill:** sao chép chỉ dẫn của từng mẫu riêng để dán vào AI chưa cài Skill.
@@ -87,7 +87,7 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 ```
 
 - Ví dụ `titan.json` xuất hình và phụ đề (không kèm thu âm) vào `outputs/titan`. Khi chạy lại, truyền `--out <thư mục mới>` để giữ nguyên bản cũ.
-- Xem thêm [hướng dẫn dựng chi tiết](skills/templatevid/scripts/RENDER.md) và [hướng dẫn đổi giọng đọc](ui/Doi-giong-doc.html).
+- Xem thêm [hướng dẫn dựng chi tiết](skills/templatevid/scripts/RENDER.md) và [hướng dẫn đổi giọng đọc](app/ui/Doi-giong-doc.html).
 - Nếu dùng **VieNeu** hoặc bản thu có sẵn, tạo file `WAV`/`MP3` riêng rồi đính kèm để AI căn nhịp cảnh theo giọng đọc.
 
 </details>
@@ -116,9 +116,9 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 
 </details>
 
-- **Kiến trúc & cấu trúc mã:** [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Kiến trúc & cấu trúc mã:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - **Hướng dẫn cho tác nhân lập trình:** [AGENTS.md](AGENTS.md)
-- **Đóng góp & lịch sử thay đổi:** [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
+- **Đóng góp & lịch sử thay đổi:** [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) · [docs/CHANGELOG.md](docs/CHANGELOG.md)
 - **Nguồn & giấy phép thành phần:** [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSE](LICENSE)
 
 > Video tham chiếu người dùng nhập chỉ lưu cục bộ trên máy. Khi chia sẻ dự án, chỉ dùng các tệp do Git quản lý.

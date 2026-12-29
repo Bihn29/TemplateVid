@@ -20,7 +20,7 @@ SRC = ROOT / "skills" / "templatevid"
 INSTALLER = SRC / "install.py"
 WORK_TEST_ROOT = ROOT / "work" / "tests" / "p0-1-r1"
 
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "app"))
 sys.path.insert(0, str(SRC))
 
 import install as tv_install  # noqa: E402
@@ -145,17 +145,12 @@ class _WorkDirTestCase(unittest.TestCase):
 
 
 def tearDownModule() -> None:
-    if WORK_TEST_ROOT.is_dir() and not any(WORK_TEST_ROOT.iterdir()):
-        try:
-            WORK_TEST_ROOT.rmdir()
-        except OSError:
-            pass
-    parent = WORK_TEST_ROOT.parent
-    if parent.is_dir() and not any(parent.iterdir()):
-        try:
-            parent.rmdir()
-        except OSError:
-            pass
+    for d in (WORK_TEST_ROOT, WORK_TEST_ROOT.parent, WORK_TEST_ROOT.parent.parent):
+        if d.is_dir() and not any(d.iterdir()):
+            try:
+                d.rmdir()
+            except OSError:
+                pass
 
 
 class TestTemplateVidInstaller(_WorkDirTestCase):
@@ -889,6 +884,35 @@ class TestBug04PublicZipPackaging(_WorkDirTestCase):
             err_msg = str(ctx.exception)
             self.assertNotIn(fake_token, err_msg)
             self.assertNotIn("MIIBVwIBADANBg==", err_msg)
+
+    def test_bug04_validator_handles_generic_ci_username_and_blocks_personal_username(self) -> None:
+        reg = samples.skill_profiles()
+        _, clean_zip = packs.archive("templatevid", reg, True)
+
+        # Generic CI home directory name like /home/runner must not trigger false positives on code/docs
+        with mock.patch.object(Path, "home", return_value=Path("/home/runner")):
+            packs.validate_public_zip(clean_zip, expect_master=True)
+
+        # Personal username must still be rejected whether standalone or inside a path
+        def mutate_skill(payload: str) -> bytes:
+            buf = io.BytesIO()
+            with zipfile.ZipFile(io.BytesIO(clean_zip), "r") as zin, zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zout:
+                for item in zin.infolist():
+                    if item.filename != "templatevid/SKILL.md":
+                        zout.writestr(item, zin.read(item.filename))
+                zout.writestr("templatevid/SKILL.md", payload)
+            return buf.getvalue()
+
+        with mock.patch.object(Path, "home", return_value=Path("/home/ngoth")):
+            with self.assertRaises(ValueError):
+                packs.validate_public_zip(mutate_skill("built by ngoth locally"), expect_master=True)
+            with self.assertRaises(ValueError):
+                packs.validate_public_zip(mutate_skill("path /opt/ngoth/secret"), expect_master=True)
+
+        # Generic username inside a path segment must still be rejected
+        with mock.patch.object(Path, "home", return_value=Path("/home/runner")):
+            with self.assertRaises(ValueError):
+                packs.validate_public_zip(mutate_skill("leaked /var/runner/data"), expect_master=True)
 
 
 if __name__ == "__main__":

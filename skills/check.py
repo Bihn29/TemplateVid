@@ -1,7 +1,7 @@
 import sys,subprocess as sp,json
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(root))
+sys.path.insert(0,str(root/'app'))
 import samples,packs
 reg=samples.skill_profiles()
 assert len(reg)==106

@@ -17,7 +17,7 @@ body:
         - Google Antigravity
         - Cursor
         - MCP Server (stdio)
-        - Thư viện trên máy (library.py / Mo-TemplateVid)
+        - Thư viện trên máy (app/library.py / app/Mo-TemplateVid)
         - Khác
     validations:
       required: true

@@ -12,8 +12,9 @@ from pathlib import Path
 from samples import catalog, import_sample, send_cover, show_library, skill_profiles, stream_sample
 
 EXPLAINER_PREVIEWS = {
-    "macbook-3d-showcase": Path(__file__).resolve().parent / "work" / "review" / "Titan-Laptop-3D.mp4",
+    "macbook-3d-showcase": packs.ROOT / "work" / "review" / "Titan-Laptop-3D.mp4",
 }
+UI_DIR = packs.ROOT / "app" / "ui"
 
 
 def stream_mp4(handler, path: Path):
@@ -67,7 +68,8 @@ class Library(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path in ("/ui/app.js","/ui/app.css"):
-            self.send((packs.ROOT/self.path[1:]).read_bytes(), "text/javascript; charset=utf-8" if self.path.endswith(".js") else "text/css; charset=utf-8")
+            name = self.path[4:]
+            self.send((UI_DIR/name).read_bytes(), "text/javascript; charset=utf-8" if name.endswith(".js") else "text/css; charset=utf-8")
         elif self.path=="/favorites":
             with save_lock:
                 data=sorted(favorites())
@@ -77,7 +79,7 @@ class Library(BaseHTTPRequestHandler):
         elif self.path=="/doi-giong":
             guide=packs.ROOT/'work'/'review'/'voice-guide.html'
             if not guide.is_file() or not (packs.ROOT/'ui'/'vieneu-tts'/'SKILL.md').is_file():
-                guide=packs.ROOT/'ui'/'Doi-giong-doc.html'
+                guide=UI_DIR/'Doi-giong-doc.html'
             self.send(guide.read_bytes(),"text/html; charset=utf-8")
         elif self.path=="/vieneu-tts.zip" and (packs.ROOT/"ui"/"vieneu-tts"/"SKILL.md").is_file():
             buf=packs.io.BytesIO()

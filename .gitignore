@@ -27,11 +27,10 @@ video-mau/covers/
 Thumbs.db
 
 # Personal library and optional local extensions
-/video-mau/*
-!/video-mau/gallery.html
-!/video-mau/danh-sach.json
-!/video-mau/topics.json
-/ui/vieneu-tts/
+/video-mau/
+/ui/
+/skills/generate_styles.py
+/docs/banner.svg
 .venv/
 venv/
 dist/

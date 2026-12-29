@@ -2,9 +2,16 @@
 from pathlib import Path
 import json, zipfile, io, re
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / 'skills' / 'templatevid'
 MASTER = 'templatevid'
+
+_GENERIC_USERNAMES = frozenset({
+    'runner', 'runneradmin', 'root', 'admin', 'administrator', 'user',
+    'ubuntu', 'debian', 'alpine', 'vscode', 'codespace', 'github',
+    'actions', 'build', 'builder', 'ci', 'default', 'guest', 'test',
+    'app', 'dev', 'owner', 'home', 'studio', 'video', 'player', 'stage',
+})
 
 _FORBIDDEN_ZIP_SEGMENTS = frozenset({
     'node_modules',
@@ -139,7 +146,7 @@ def archive(key, profiles, full=False, *, include_local_demo=False):
         else:
             return None
         if full:
-            add('guides/Doi-giong-doc.html', src_read(ROOT / 'ui' / 'Doi-giong-doc.html'))
+            add('guides/Doi-giong-doc.html', src_read(ROOT / 'app' / 'ui' / 'Doi-giong-doc.html'))
         if full and key in (MASTER, 'Y9O-YpKYCRE'):
             chosen_demo = demo_path(allow_local=include_local_demo)
             add('examples/quạ-và-bình-nước.html', src_read(chosen_demo))
@@ -154,7 +161,16 @@ def validate_public_zip(data: bytes, *, expect_master: bool = True) -> dict[str,
     Never includes matched secret values in error messages.
     """
     home_user = Path.home().name.strip()
-    user_pat = re.compile(rf'(?<![A-Za-z0-9]){re.escape(home_user)}(?![A-Za-z0-9])', re.I) if len(home_user) >= 3 else None
+    user_path_pat = (
+        re.compile(rf'(?:[\\/]|~){re.escape(home_user)}(?:[\\/]|$)', re.I)
+        if len(home_user) >= 3
+        else None
+    )
+    user_word_pat = (
+        re.compile(rf'(?<![A-Za-z0-9]){re.escape(home_user)}(?![A-Za-z0-9])', re.I)
+        if len(home_user) >= 4 and home_user.lower() not in _GENERIC_USERNAMES
+        else None
+    )
 
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         bad_crc = z.testzip()
@@ -193,7 +209,9 @@ def validate_public_zip(data: bytes, *, expect_master: bool = True) -> dict[str,
             for rule_name, pattern in _TEXT_SECURITY_RULES:
                 if pattern.search(text):
                     raise ValueError(f'Forbidden content ({rule_name}) in ZIP entry: {entry}')
-            if user_pat is not None and user_pat.search(text):
+            if (user_path_pat is not None and user_path_pat.search(text)) or (
+                user_word_pat is not None and user_word_pat.search(text)
+            ):
                 raise ValueError(f'Forbidden machine username reference in ZIP entry: {entry}')
 
             if suffix == '.json':

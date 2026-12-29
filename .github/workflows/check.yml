@@ -33,6 +33,14 @@ jobs:
         if: runner.os == 'Linux'
         run: command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
 
+      - name: Ensure FFmpeg on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+          }
+
       - name: Check catalog and public ZIP integrity
         run: python -B -X utf8 skills/check.py
 
@@ -41,7 +49,7 @@ jobs:
 
       - name: Check JavaScript syntax and layout tests
         run: |
-          node --check ui/app.js
+          node --check app/ui/app.js
           node --check docs/site.js
           node --check skills/templatevid/scripts/render.cjs
           node --check skills/templatevid/scripts/layout.cjs

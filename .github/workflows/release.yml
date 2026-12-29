@@ -37,8 +37,9 @@ jobs:
       - name: Build and validate public Skill ZIP
         run: |
           python -B -X utf8 - <<'PY'
-          import hashlib
+          import hashlib, sys
           from pathlib import Path
+          sys.path.insert(0, "app")
           import packs, samples
 
           _, data = packs.archive("templatevid", samples.skill_profiles(), True)

@@ -284,7 +284,7 @@ def _stage_skill(source: Path, new: Path) -> dict[str, str]:
             shutil.copyfile(source / f, new / f)
     if (source / 'LICENSE').is_file() and not (new / 'LICENSE-explainer-video.txt').is_file():
         shutil.copyfile(source / 'LICENSE', new / 'LICENSE-explainer-video.txt')
-    if (source.parent.parent / 'packs.py').is_file():
+    if (source.parent.parent / 'app' / 'packs.py').is_file() or (source.parent.parent / 'packs.py').is_file():
         for f, d in (('LICENSE', 'LICENSE-TemplateVid.txt'), ('THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md')):
             if (source.parent.parent / f).is_file():
                 shutil.copyfile(source.parent.parent / f, new / d)
