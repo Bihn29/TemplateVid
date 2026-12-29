@@ -83,10 +83,10 @@ All previews below are rendered directly from the repository's public Canvas 2D 
 ### 1. Install via your coding agent
 
 ```text
-Please install https://github.com/Bihn29/TemplateVid into the current project.
-Reuse an existing checkout if available, read skills/templatevid/SKILL.md, run
-python -B skills/templatevid/install.py --project <absolute path to my project>
-and verify with find "san khau giay". Ask before downloading rendering dependencies.
+Please install https://github.com/Bihn29/TemplateVid into the current project with
+python -B skills/templatevid/install.py --project .
+and verify the installation is ready so I can start a new session and call $templatevid or /templatevid.
+Ask me before downloading rendering dependencies.
 ```
 
 ### 2. Manual project-local install

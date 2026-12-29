@@ -83,10 +83,10 @@ Các bản xem trước dưới đây được kết xuất trực tiếp bằng
 Gửi câu sau cho AI có thể dùng Git và chạy Python trong thư mục làm việc của bạn:
 
 ```text
-Hãy cài https://github.com/Bihn29/TemplateVid vào dự án hiện tại.
-Dùng bản đã tải nếu có, đọc skills/templatevid/SKILL.md, chạy
-python -B skills/templatevid/install.py --project <đường dẫn tuyệt đối đến dự án của tôi>
-rồi kiểm tra bằng lệnh find "sân khấu giấy". Hỏi tôi trước khi tải thêm môi trường dựng.
+Hãy cài https://github.com/Bihn29/TemplateVid vào dự án hiện tại bằng
+python -B skills/templatevid/install.py --project .
+rồi kiểm tra cài đặt đã sẵn sàng để tôi mở phiên mới gọi $templatevid hoặc /templatevid.
+Hỏi tôi trước khi tải thêm môi trường dựng.
 ```
 
 ### Cách 2: Cài thủ công vào dự án
