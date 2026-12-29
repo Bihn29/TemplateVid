@@ -148,6 +148,16 @@
           </div>
 
           <div class="select-wrap">
+            <label class="sr-only" for="status-select" data-i18n="statusSelectLabel">Lọc theo trạng thái demo</label>
+            <select id="status-select" class="control-select">
+              <option value="all" data-i18n="statusAll">Mọi trạng thái</option>
+              <option value="standalone_verified" data-i18n="statusLive">▶ Demo chạy thật</option>
+              <option value="shared_preview" data-i18n="statusPreview">▶ Xem trước</option>
+              <option value="missing" data-i18n="statusGuide">Hồ sơ phong cách</option>
+            </select>
+          </div>
+
+          <div class="select-wrap">
             <label class="sr-only" for="sort-select" data-i18n="sortSelectLabel">Sắp xếp danh sách</label>
             <select id="sort-select" class="control-select">
               <option value="catalog" data-i18n="sortCatalog">Thứ tự thư viện</option>

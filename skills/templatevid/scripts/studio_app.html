@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TemplateVid Studio</title>
+  <style>
+    :root {
+      --bg-primary: var(--color-background-primary, #0b0f17);
+      --bg-secondary: var(--color-background-secondary, #131926);
+      --bg-tertiary: var(--color-background-tertiary, #1c2436);
+      --text-primary: var(--color-text-primary, #f8fafc);
+      --text-secondary: var(--color-text-secondary, #94a3b8);
+      --border-primary: var(--color-border-primary, rgba(148, 163, 184, 0.2));
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-fg: #4ade80;
+      --warn-bg: rgba(250, 204, 21, 0.15);
+      --warn-fg: #facc15;
+      --muted-bg: rgba(148, 163, 184, 0.14);
+      --muted-fg: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans, "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-primary);
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .pill-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .composer {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    input[type="text"], select {
+      flex: 1;
+      min-width: 140px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-primary);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: var(--accent); }
+    .toggle-group {
+      display: inline-flex;
+      border-radius: 8px;
+      border: 1px solid var(--border-primary);
+      overflow: hidden;
+    }
+    .toggle-group button {
+      border: none;
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-group button.active {
+      background: var(--accent-strong);
+      color: #ffffff;
+    }
+    label.chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .status-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .tab {
+      white-space: nowrap;
+      border: 1px solid var(--border-primary);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .swatches {
+      display: flex;
+      gap: 4px;
+      height: 10px;
+    }
+    .swatches span {
+      flex: 1;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .title {
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .badge {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .b-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .b-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .b-muted { background: var(--muted-bg); color: var(--muted-fg); }
+    .slug {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .btn {
+      flex: 1;
+      border: 1px solid var(--border-primary);
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #ffffff;
+    }
+    .empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-primary);
+      border-radius: 10px;
+    }
+    #toast {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <span>TemplateVid Studio</span>
+      <span id="count-badge" class="pill-count">239 mẫu</span>
+    </div>
+    <span class="slug">0$ API video · 16:9 &amp; 9:16</span>
+  </div>
+
+  <div class="composer">
+    <div class="row">
+      <input id="topic-input" type="text" placeholder="Nhập chủ đề video của bạn..." />
+      <div class="toggle-group" role="group" aria-label="Tỷ lệ khung hình">
+        <button id="asp-9" type="button" class="active">9:16</button>
+        <button id="asp-16" type="button">16:9</button>
+      </div>
+      <label class="chk">
+        <input id="review-toggle" type="checkbox" checked />
+        <span>--review</span>
+      </label>
+    </div>
+    <div class="row">
+      <input id="search-input" type="text" placeholder="Tìm tên, mã mẫu, nhóm (có/không dấu, đ/d)..." />
+      <select id="group-select" aria-label="Nhóm chủ đề"></select>
+    </div>
+  </div>
+
+  <div id="status-bar" class="status-bar" role="group" aria-label="Lọc trạng thái demo"></div>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden>Không tìm thấy mẫu phù hợp.</div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      let nextId = 1;
+      const state = {
+        allStyles: [],
+        groups: [],
+        summary: null,
+        aspect: "9:16",
+        status: "all",
+        group: "all",
+        query: "",
+        review: true,
+        canSendMessage: false,
+        pending: new Map(),
+      };
+
+      const STATUS_TABS = [
+        { id: "all", label: "Tất cả" },
+        { id: "standalone_verified", label: "Demo chạy ngay" },
+        { id: "shared_preview", label: "Xem trước" },
+        { id: "missing", label: "Hồ sơ phong cách" },
+      ];
+
+      function normalizeVi(text) {
+        return String(text || "")
+          .replace(/đ/g, "d")
+          .replace(/Đ/g, "D")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim();
+      }
+
+      function sendRpc(method, params) {
+        const id = nextId++;
+        return new Promise((resolve) => {
+          state.pending.set(id, resolve);
+          window.parent.postMessage({ jsonrpc: "2.0", id, method, params: params || {} }, "*");
+          setTimeout(() => {
+            if (state.pending.has(id)) {
+              state.pending.delete(id);
+              resolve(null);
+            }
+          }, 5000);
+        });
+      }
+
+      function sendNotification(method, params) {
+        window.parent.postMessage({ jsonrpc: "2.0", method, params: params || {} }, "*");
+      }
+
+      function applyHostContext(ctx) {
+        if (!ctx || !ctx.styles || !ctx.styles.variables) return;
+        const root = document.documentElement;
+        Object.entries(ctx.styles.variables).forEach(([k, v]) => {
+          if (typeof v === "string") root.style.setProperty(k, v);
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.display = "block";
+        window.clearTimeout(el._t);
+        el._t = window.setTimeout(() => { el.style.display = "none"; }, 2200);
+      }
+
+      function buildPrompt(item) {
+        const topic = document.getElementById("topic-input").value.trim() || "<chủ đề video của bạn>";
+        const rev = state.review ? " --review" : "";
+        return `$templatevid --template ${item.id}${rev} (${state.aspect}) ${topic}`;
+      }
+
+      function badgeFor(status) {
+        if (status === "standalone_verified") return { cls: "b-ok", text: "Demo chạy ngay" };
+        if (status === "standalone_unreviewed") return { cls: "b-warn", text: "Demo chưa soát" };
+        if (status === "shared_preview") return { cls: "b-warn", text: "Xem trước" };
+        return { cls: "b-muted", text: "Hồ sơ" };
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(label),
+            () => fallbackCopy(text, label)
+          );
+          return;
+        }
+        fallbackCopy(text, label);
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast(label); } catch {}
+        document.body.removeChild(ta);
+      }
+
+      function populateGroups() {
+        const sel = document.getElementById("group-select");
+        sel.textContent = "";
+        const optAll = document.createElement("option");
+        optAll.value = "all";
+        optAll.textContent = `Tất cả nhóm (${state.allStyles.length})`;
+        sel.appendChild(optAll);
+        for (const g of state.groups) {
+          const opt = document.createElement("option");
+          opt.value = g.name;
+          opt.textContent = `${g.name} (${g.count})`;
+          sel.appendChild(opt);
+        }
+        sel.value = state.group;
+      }
+
+      function renderStatusBar() {
+        const bar = document.getElementById("status-bar");
+        bar.textContent = "";
+        for (const tab of STATUS_TABS) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tab" + (state.status === tab.id ? " active" : "");
+          let count = state.allStyles.length;
+          if (tab.id !== "all") {
+            count = state.allStyles.filter((s) => s.demoStatus === tab.id).length;
+          }
+          b.textContent = `${tab.label} (${count})`;
+          b.onclick = () => {
+            state.status = tab.id;
+            renderStatusBar();
+            renderGrid();
+          };
+          bar.appendChild(b);
+        }
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById("grid");
+        const empty = document.getElementById("empty");
+        grid.textContent = "";
+        const q = normalizeVi(state.query);
+        const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+        const matched = state.allStyles.filter((s) => {
+          if (state.status !== "all" && s.demoStatus !== state.status) return false;
+          if (state.group !== "all" && s.group !== state.group) return false;
+          if (!tokens.length) return true;
+          const hay = normalizeVi(`${s.id} ${s.name} ${s.group} ${s.renderer || ""}`).replace(/-/g, " ");
+          return tokens.every((tk) => hay.includes(tk));
+        });
+
+        document.getElementById("count-badge").textContent = `${matched.length} / ${state.allStyles.length} mẫu`;
+        empty.hidden = matched.length > 0;
+
+        for (const item of matched) {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const sw = document.createElement("div");
+          sw.className = "swatches";
+          const colors = (item.swatches && item.swatches.length ? item.swatches : ["#0f172a", "#1e293b", "#38bdf8"]).slice(0, 5);
+          for (const c of colors) {
+            const dot = document.createElement("span");
+            dot.style.background = c;
+            sw.appendChild(dot);
+          }
+
+          const title = document.createElement("div");
+          title.className = "title";
+          title.textContent = item.name;
+
+          const slug = document.createElement("div");
+          slug.className = "slug";
+          slug.textContent = item.id;
+
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          const b = badgeFor(item.demoStatus);
+          const bEl = document.createElement("span");
+          bEl.className = `badge ${b.cls}`;
+          bEl.textContent = b.text;
+          const rEl = document.createElement("span");
+          rEl.textContent = `${item.renderer === "threejs" ? "3D" : "2D"} · ${item.group}`;
+          meta.append(bEl, rEl);
+
+          const actions = document.createElement("div");
+          actions.className = "actions";
+          if (state.canSendMessage) {
+            const sendBtn = document.createElement("button");
+            sendBtn.type = "button";
+            sendBtn.className = "btn btn-primary";
+            sendBtn.textContent = "Gửi vào Chat →";
+            sendBtn.onclick = () => {
+              sendRpc("ui/message", {
+                role: "user",
+                content: [{ type: "text", text: buildPrompt(item) }],
+              });
+              showToast(`Đã gửi ${item.id} vào chat`);
+            };
+            actions.appendChild(sendBtn);
+          }
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = state.canSendMessage ? "btn" : "btn btn-primary";
+          copyBtn.textContent = "Sao chép lệnh";
+          copyBtn.onclick = () => copyText(buildPrompt(item), `Đã sao chép lệnh ${item.id}`);
+          actions.appendChild(copyBtn);
+
+          card.append(sw, title, slug, meta, actions);
+          grid.appendChild(card);
+        }
+      }
+
+      function applyPayload(sc) {
+        if (!sc || !Array.isArray(sc.allStyles)) return;
+        state.allStyles = sc.allStyles;
+        state.groups = sc.groups || [];
+        state.summary = sc.summary || null;
+        if (sc.selectedAspect === "16:9" || sc.selectedAspect === "9:16") {
+          state.aspect = sc.selectedAspect;
+          document.getElementById("asp-9").classList.toggle("active", state.aspect === "9:16");
+          document.getElementById("asp-16").classList.toggle("active", state.aspect === "16:9");
+        }
+        if (typeof sc.initialStatus === "string") state.status = sc.initialStatus;
+        if (typeof sc.initialGroup === "string") state.group = sc.initialGroup;
+        if (typeof sc.initialQuery === "string") {
+          state.query = sc.initialQuery;
+          document.getElementById("search-input").value = sc.initialQuery;
+        }
+        populateGroups();
+        renderStatusBar();
+        renderGrid();
+      }
+
+      document.getElementById("asp-9").onclick = () => {
+        state.aspect = "9:16";
+        document.getElementById("asp-9").classList.add("active");
+        document.getElementById("asp-16").classList.remove("active");
+      };
+      document.getElementById("asp-16").onclick = () => {
+        state.aspect = "16:9";
+        document.getElementById("asp-16").classList.add("active");
+        document.getElementById("asp-9").classList.remove("active");
+      };
+      document.getElementById("review-toggle").onchange = (e) => {
+        state.review = Boolean(e.target.checked);
+      };
+      document.getElementById("search-input").oninput = (e) => {
+        state.query = e.target.value;
+        renderGrid();
+      };
+      document.getElementById("group-select").onchange = (e) => {
+        state.group = e.target.value;
+        renderGrid();
+      };
+
+      window.addEventListener("message", (event) => {
+        const msg = event.data;
+        if (!msg || msg.jsonrpc !== "2.0") return;
+        if (msg.id !== undefined && state.pending.has(msg.id)) {
+          const resolve = state.pending.get(msg.id);
+          state.pending.delete(msg.id);
+          resolve(msg.result);
+          return;
+        }
+        if (msg.method === "ui/notifications/tool-result") {
+          applyPayload(msg.params && msg.params.structuredContent);
+        } else if (msg.method === "ui/notifications/host-context-changed") {
+          applyHostContext(msg.params);
+        }
+      });
+
+      (async () => {
+        const initRes = await sendRpc("ui/initialize", {
+          appInfo: { name: "TemplateVid Studio", version: "1.0.0" },
+          appCapabilities: {},
+          protocolVersion: "2025-06-18",
+        });
+        if (initRes) {
+          if (initRes.hostCapabilities && initRes.hostCapabilities.message) {
+            state.canSendMessage = true;
+          }
+          applyHostContext(initRes.hostContext);
+          sendNotification("ui/notifications/initialized", {});
+          if (!state.allStyles.length) {
+            const res = await sendRpc("tools/call", { name: "open_templatevid_studio", arguments: {} });
+            if (res && res.structuredContent) {
+              applyPayload(res.structuredContent);
+            }
+          }
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -357,6 +357,7 @@ def _compute_fingerprints(
         "height": raw_job.get("height"),
         "autoSfx": raw_job.get("autoSfx"),
         "sfx": raw_job.get("sfx"),
+        "bgm": raw_job.get("bgm"),
         "loudnorm": raw_job.get("loudnorm"),
         "thumbnail": raw_job.get("thumbnail"),
     }
@@ -368,7 +369,7 @@ def main(argv: list[str] | None = None) -> None:
     a = argparse.ArgumentParser()
     a.add_argument(
         "action",
-        choices=["find", "check", "setup", "storyboard", "approve", "review", "render", "thumbnail"],
+        choices=["find", "check", "setup", "storyboard", "approve", "review", "render", "thumbnail", "thumb-pack"],
     )
     a.add_argument("value", nargs="?", default="")
     a.add_argument("--out", type=Path)
@@ -378,8 +379,16 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("--stage", choices=["script", "frames"], default=None)
     a.add_argument("--note", default="")
     a.add_argument("--overwrite", action="store_true")
-    a.add_argument("--at", type=float, default=None)
+    a.add_argument("--at", type=str, default=None)
     a.add_argument("--scene", type=int, default=None)
+    a.add_argument("--topic", default="")
+    a.add_argument("--template", default="")
+    a.add_argument("--video", type=Path, default=None)
+    a.add_argument("--image", type=Path, default=None)
+    a.add_argument("--badge", default="")
+    a.add_argument("--subline", default="")
+    a.add_argument("--hooks", default="")
+    a.add_argument("--jpg", action="store_true")
     args = a.parse_args(argv)
 
     if args.action == "find":
@@ -465,19 +474,95 @@ def main(argv: list[str] | None = None) -> None:
             dest = args.out.resolve()
         else:
             dest = (args.out / "thumbnail.jpg").resolve()
+        at_val: float | None = None
+        if args.at is not None:
+            try:
+                at_val = float(args.at)
+            except ValueError:
+                fail(f"Mốc thời gian --at không hợp lệ: {args.at!r}")
         import thumbnail as tv_thumb
 
         try:
             rep = tv_thumb.extract_thumbnail(
                 video_path,
                 dest,
-                at=args.at,
+                at=at_val,
                 scene=args.scene,
                 overwrite=bool(args.overwrite),
             )
         except tv_thumb.ThumbnailError as exc:
             fail(f"Lỗi thumbnail: {exc}")
         print(f"THUMB=OK {rep['path']} t={rep['timestamp']}s score={rep['score']} ({rep['width']}x{rep['height']})")
+        return
+
+    if args.action == "thumb-pack":
+        if not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
+            fail("Cần ffmpeg và ffprobe để tạo bộ thumbnail.")
+        if not args.topic.strip():
+            fail("Cần --topic để tạo bộ thumbnail.")
+        if args.out is None:
+            fail("Cần --out <thư mục mới> để xuất bộ thumbnail.")
+        if args.aspect == "both":
+            fail("thumb-pack hỗ trợ --aspect 16:9 hoặc 9:16.")
+        style_doc: dict[str, Any] = {}
+        if args.template.strip():
+            style_doc = load_style(args.template.strip(), BASE)
+        asp = args.aspect or (style_doc.get("aspect") if style_doc.get("aspect") in ("16:9", "9:16") else "16:9")
+        pal = style_doc.get("palette") if isinstance(style_doc.get("palette"), dict) else None
+        hook_list: list[str] | None = None
+        if args.hooks.strip():
+            hp = Path(args.hooks.strip())
+            if hp.is_file():
+                loaded = parse(hp)
+                if not isinstance(loaded, list):
+                    fail("Tệp --hooks phải là mảng JSON chuỗi.")
+                hook_list = [str(x) for x in loaded]
+            else:
+                hook_list = [x.strip() for x in args.hooks.split("|") if x.strip()]
+        at_list: list[float] | None = None
+        if args.at is not None:
+            try:
+                at_list = [float(x.strip()) for x in args.at.split(",") if x.strip()]
+            except ValueError:
+                fail(f"Tham số --at không hợp lệ: {args.at!r} (ví dụ 2,5,8).")
+        if args.jpg:
+            if deps():
+                fail("Cần bổ sung " + ", ".join(deps()) + " để xuất --jpg.")
+            for f in ("package.json", "package-lock.json"):
+                shutil.copyfile(HERE / f, root / f)
+            expected = parse(root / "package.json")["dependencies"]
+            ready = all(
+                (root / "node_modules" / n / "package.json").is_file()
+                and parse(root / "node_modules" / n / "package.json")["version"] == v
+                for n, v in expected.items()
+            )
+            if not ready:
+                if not args.setup:
+                    fail("Chưa có thư viện dựng cho --jpg. Chạy `run.py setup` hoặc thêm --setup.")
+                call([shutil.which("npm"), "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=root)
+        import thumbnail as tv_thumb
+
+        try:
+            manifest = tv_thumb.build_thumbnail_pack(
+                args.out.resolve(),
+                topic=args.topic,
+                hooks=hook_list,
+                badge=args.badge,
+                subline=args.subline,
+                aspect=asp,
+                palette=pal,
+                video_path=args.video.resolve() if args.video else None,
+                image_path=args.image.resolve() if args.image else None,
+                at=at_list,
+                export_jpg=bool(args.jpg),
+                render_root=root,
+            )
+        except tv_thumb.ThumbnailError as exc:
+            fail(f"Lỗi thumb-pack: {exc}")
+        files = [v["svg"] for v in manifest["variants"]]
+        if args.jpg:
+            files += [v["jpg"] for v in manifest["variants"] if v.get("jpg")]
+        print(f"THUMB_PACK=OK {args.out.resolve()} ({manifest['width']}x{manifest['height']}) {' '.join(files)}")
         return
 
     if deps():
@@ -744,6 +829,7 @@ def main(argv: list[str] | None = None) -> None:
                 "duration": report["duration"],
                 "streams": report["streams"],
                 "qa": report,
+                "bgm": job.get("bgmReport"),
                 "loudnorm": job.get("loudnormReport"),
                 "subtitles": sub_report,
                 "thumbnail": thumb_report,

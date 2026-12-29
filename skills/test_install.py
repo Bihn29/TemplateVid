@@ -49,6 +49,7 @@ REQUIRED_FILES = (
     "scripts/layout.cjs",
     "scripts/qa.py",
     "scripts/mcp_server.py",
+    "scripts/studio_app.html",
     "scripts/RENDER.md",
     "scripts/package.json",
     "scripts/package-lock.json",
@@ -124,7 +125,10 @@ def run_mcp_smoke(testcase: unittest.TestCase, skill_dir: Path) -> None:
         testcase.assertEqual(init["result"]["serverInfo"]["name"], "templatevid")
 
         tools = req(2, "tools/list", {})
-        testcase.assertEqual([t["name"] for t in tools["result"]["tools"]], ["search_templates", "get_template"])
+        testcase.assertEqual(
+            [t["name"] for t in tools["result"]["tools"]],
+            ["search_templates", "get_template", "list_demos", "open_templatevid_studio"],
+        )
 
         search = req(3, "tools/call", {"name": "search_templates", "arguments": {"query": "sân khấu giấy", "limit": 5}})
         search_payload = json.loads(search["result"]["content"][0]["text"])

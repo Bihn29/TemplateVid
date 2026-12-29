@@ -1,4 +1,4 @@
-import sys,subprocess as sp,json
+import sys,subprocess as sp,json,re
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'app'))
@@ -24,6 +24,7 @@ for req_rel in (
     'guides/hook-tieng-viet.md',
     'guides/demo-doc-lap-va-kiem-ke.md',
     'scripts/demos.py',
+    'scripts/studio_app.html',
     'scripts/subtitles.py',
     'scripts/storyboard.py',
     'scripts/thumbnail.py',
@@ -39,6 +40,23 @@ for req_rel in (
     p=packs.PACK/req_rel
     assert p.is_file() and p.stat().st_size>0, f'Missing {req_rel}'
 assert 'demos.json' in skill_md and 'demos.py' in skill_md and 'guides/demo-doc-lap-va-kiem-ke.md' in skill_md
+# Verify every relative guide/script path referenced in SKILL.md exists inside skills/templatevid/
+for rel_ref in sorted(set(re.findall(r'\b((?:guides|scripts)/[A-Za-z0-9_./-]+\.(?:md|py|js|cjs))\b', skill_md))):
+    target = packs.PACK / rel_ref
+    assert target.is_file() and target.stat().st_size > 0, f'SKILL.md references missing file: {rel_ref}'
+# Verify plugin & root package manifests exist and agree on version 1.0.0
+expected_version = '1.0.0'
+manifest_docs = {}
+for m_rel in ('plugin.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.cursor-plugin/plugin.json', 'package.json'):
+    mp = root / m_rel
+    assert mp.is_file(), f'Missing manifest: {m_rel}'
+    manifest_docs[m_rel] = json.loads(mp.read_text(encoding='utf-8-sig'))
+for m_rel in ('plugin.json', '.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'package.json'):
+    assert manifest_docs[m_rel].get('version') == expected_version, f'{m_rel} version mismatch: {manifest_docs[m_rel].get("version")!r}'
+assert manifest_docs['.claude-plugin/plugin.json'].get('skills') == './skills/'
+assert manifest_docs['.cursor-plugin/plugin.json'].get('skills') == ['./skills/templatevid']
+mkt_plugins = manifest_docs['.claude-plugin/marketplace.json'].get('plugins') or []
+assert any(isinstance(p, dict) and p.get('name') == 'templatevid' and p.get('source') == './' for p in mkt_plugins), 'marketplace.json missing templatevid plugin'
 banned_word='vie'+'neu'
 for check_rel in ('SKILL.md','scripts/RENDER.md','guides/dao-dien.md','guides/hook-tieng-viet.md','guides/demo-doc-lap-va-kiem-ke.md','scripts/demos.py','scripts/audio.py','scripts/subtitles.py','scripts/storyboard.py','scripts/thumbnail.py','scripts/run.py','scripts/render.cjs','scripts/core/runtime/reflow.js'):
     content_lc=packs.read(packs.PACK/check_rel).lower()

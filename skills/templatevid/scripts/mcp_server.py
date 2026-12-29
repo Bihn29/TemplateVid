@@ -40,6 +40,16 @@ _VI_CHAR_MAP = str.maketrans({"đ": "d", "Đ": "D"})
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPT_DIR.parent
+APP_URI = "ui://templatevid/studio.html"
+APP_HTML_PATH = SCRIPT_DIR / "studio_app.html"
+VALID_DEMO_STATUSES = (
+    "standalone_verified",
+    "standalone_unreviewed",
+    "shared_preview",
+    "missing",
+)
+VALID_DEMO_SOURCES = ("explainer-video", "vidai")
+VALID_ASPECTS = ("9:16", "16:9")
 
 TOOLS_SPEC: list[dict[str, Any]] = [
     {
@@ -80,7 +90,7 @@ TOOLS_SPEC: list[dict[str, Any]] = [
     },
     {
         "name": "get_template",
-        "description": "Get metadata and Markdown specification for an exact template id.",
+        "description": "Get metadata, style JSON, demo status, and Markdown specification for an exact template id.",
         "annotations": {
             "readOnlyHint": True,
             "destructiveHint": False,
@@ -100,6 +110,100 @@ TOOLS_SPEC: list[dict[str, Any]] = [
             },
             "required": ["id"],
             "additionalProperties": False,
+        },
+    },
+    {
+        "name": "list_demos",
+        "description": (
+            "List standalone demo availability and review status from demos.json "
+            "across all 239 TemplateVid styles."
+        ),
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": list(VALID_DEMO_STATUSES),
+                    "description": "Filter by demo status.",
+                },
+                "source": {
+                    "type": "string",
+                    "enum": list(VALID_DEMO_SOURCES),
+                    "description": "Filter by source collection.",
+                },
+                "group": {
+                    "type": "string",
+                    "description": "Filter by exact group name (case-insensitive).",
+                    "minLength": 1,
+                    "maxLength": MAX_QUERY_LENGTH,
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum entries to return (1..239, default 50).",
+                    "minimum": 1,
+                    "maximum": 239,
+                    "default": 50,
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "open_templatevid_studio",
+        "description": (
+            "Open the interactive TemplateVid Studio picker (Antigravity MCP App) to browse "
+            "all 239 styles (133 runnable standalone demos), filter by category or demo status, "
+            "pick 9:16 or 16:9, and launch a --review prompt."
+        ),
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Optional search keyword (Vietnamese accented or unaccented).",
+                    "maxLength": MAX_QUERY_LENGTH,
+                },
+                "group": {
+                    "type": "string",
+                    "description": "Optional group name or 'all'.",
+                    "maxLength": MAX_QUERY_LENGTH,
+                },
+                "status": {
+                    "type": "string",
+                    "enum": ["all", *VALID_DEMO_STATUSES],
+                    "description": "Optional demo status filter.",
+                },
+                "aspect": {
+                    "type": "string",
+                    "enum": list(VALID_ASPECTS),
+                    "description": "Preferred default aspect ratio.",
+                },
+            },
+            "additionalProperties": False,
+        },
+        "_meta": {
+            "ui": {
+                "resourceUri": APP_URI,
+                "visibility": ["model", "app"],
+            },
+            "com.google.antigravity/ui": {
+                "entrypoints": [
+                    {"type": "aux_pane", "title": "TemplateVid Studio"},
+                    {"type": "global", "title": "TemplateVid Studio"},
+                ]
+            },
         },
     },
 ]
@@ -165,6 +269,91 @@ class TemplateCatalog:
         self._references_dir_raw = self._skill_dir / "references"
         self._items: list[IndexedTemplate] | None = None
         self._by_id: dict[str, IndexedTemplate] | None = None
+        self._demos_summary: dict[str, Any] | None = None
+        self._demos_by_id: dict[str, dict[str, Any]] | None = None
+        self._demos_list: list[dict[str, Any]] | None = None
+
+    def _ensure_demos_loaded(self) -> None:
+        if self._demos_by_id is not None:
+            return
+        self._demos_by_id = {}
+        self._demos_list = []
+        self._demos_summary = {}
+        demos_raw = self._skill_dir / "demos.json"
+        if not demos_raw.exists() or demos_raw.is_symlink():
+            return
+        try:
+            demos_path = demos_raw.resolve(strict=True)
+        except OSError:
+            return
+        if (
+            demos_path.parent != self._skill_dir
+            or not demos_path.is_file()
+            or demos_path.stat().st_size > MAX_CATALOG_BYTES
+        ):
+            return
+        try:
+            doc = json.loads(demos_path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return
+        if not isinstance(doc, dict):
+            return
+        summary = doc.get("summary")
+        if isinstance(summary, dict):
+            self._demos_summary = summary
+        entries = doc.get("entries")
+        if isinstance(entries, list):
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    continue
+                tid = entry.get("id")
+                if not isinstance(tid, str) or not SLUG_RE.fullmatch(tid):
+                    continue
+                slim = {
+                    "id": tid,
+                    "name": entry.get("name"),
+                    "group": entry.get("group"),
+                    "source": entry.get("source"),
+                    "renderer": entry.get("renderer"),
+                    "status": entry.get("status"),
+                    "technicalCheck": entry.get("technicalCheck"),
+                    "approvalStatus": entry.get("approvalStatus"),
+                    "editableSource": bool(entry.get("editableSource")),
+                    "html": entry.get("html"),
+                    "project": entry.get("project"),
+                    "assets": entry.get("assets") or [],
+                }
+                self._demos_by_id[tid] = slim
+                self._demos_list.append(slim)
+
+    def _read_style_json(self, template_id: str) -> dict[str, Any] | None:
+        styles_dir_raw = self._skill_dir / "styles"
+        if not styles_dir_raw.exists() or styles_dir_raw.is_symlink():
+            return None
+        try:
+            styles_dir = styles_dir_raw.resolve(strict=True)
+        except OSError:
+            return None
+        if styles_dir.parent != self._skill_dir or not styles_dir.is_dir():
+            return None
+        style_raw = styles_dir_raw / f"{template_id}.json"
+        if not style_raw.exists() or style_raw.is_symlink():
+            return None
+        try:
+            style_path = style_raw.resolve(strict=True)
+        except OSError:
+            return None
+        if (
+            style_path.parent != styles_dir
+            or not style_path.is_file()
+            or style_path.stat().st_size > MAX_TEMPLATE_BYTES
+        ):
+            return None
+        try:
+            doc = json.loads(style_path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return None
+        return doc if isinstance(doc, dict) else None
 
     def _ensure_loaded(self) -> None:
         if self._items is not None and self._by_id is not None:
@@ -383,20 +572,10 @@ class TemplateCatalog:
         except (OSError, UnicodeDecodeError) as exc:
             raise CatalogError("Reference file is unreadable") from exc
 
-        style_data: dict[str, Any] | None = None
-        styles_dir_raw = self._skill_dir / "styles"
-        if styles_dir_raw.exists() and not styles_dir_raw.is_symlink():
-            styles_dir = styles_dir_raw.resolve(strict=True)
-            if styles_dir.parent == self._skill_dir and styles_dir.is_dir():
-                style_raw = styles_dir_raw / f"{item.id}.json"
-                if style_raw.exists() and not style_raw.is_symlink():
-                    style_path = style_raw.resolve(strict=True)
-                    if (
-                        style_path.parent == styles_dir
-                        and style_path.is_file()
-                        and style_path.stat().st_size <= MAX_TEMPLATE_BYTES
-                    ):
-                        style_data = json.loads(style_path.read_text(encoding="utf-8"))
+        style_data = self._read_style_json(item.id)
+        self._ensure_demos_loaded()
+        assert self._demos_by_id is not None
+        demo_info = self._demos_by_id.get(item.id)
 
         payload: dict[str, Any] = {
             "id": item.id,
@@ -407,7 +586,114 @@ class TemplateCatalog:
         }
         if style_data is not None:
             payload["style"] = style_data
+        if demo_info is not None:
+            payload["demo"] = {
+                "status": demo_info["status"],
+                "approvalStatus": demo_info["approvalStatus"],
+                "editableSource": demo_info["editableSource"],
+                "html": demo_info["html"],
+                "project": demo_info["project"],
+                "assets": demo_info["assets"],
+            }
         return payload
+
+    def list_demos(
+        self,
+        *,
+        status: str | None = None,
+        source: str | None = None,
+        group: str | None = None,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        self._ensure_demos_loaded()
+        assert self._demos_list is not None
+        items = self._demos_list
+        if status is not None:
+            items = [e for e in items if e.get("status") == status]
+        if source is not None:
+            items = [e for e in items if e.get("source") == source]
+        if group is not None:
+            g_fold = unicodedata.normalize("NFC", group.strip()).casefold()
+            items = [
+                e for e in items
+                if unicodedata.normalize("NFC", str(e.get("group") or "")).casefold() == g_fold
+            ]
+        return {
+            "summary": self._demos_summary or {},
+            "total": len(items),
+            "limit": limit,
+            "results": items[:limit],
+        }
+
+    def studio_payload(
+        self,
+        *,
+        query: str = "",
+        group: str = "all",
+        status: str = "all",
+        aspect: str = "9:16",
+    ) -> dict[str, Any]:
+        self._ensure_loaded()
+        self._ensure_demos_loaded()
+        assert self._items is not None and self._demos_by_id is not None
+
+        group_counts: dict[str, int] = {}
+        all_styles: list[dict[str, Any]] = []
+        for item in self._items:
+            group_counts[item.group] = group_counts.get(item.group, 0) + 1
+            demo = self._demos_by_id.get(item.id)
+            style = self._read_style_json(item.id) or {}
+            pal = style.get("palette") if isinstance(style.get("palette"), dict) else {}
+            swatches = pal.get("swatches") if isinstance(pal.get("swatches"), list) else []
+            if not swatches:
+                swatches = [
+                    c for c in (pal.get("background"), pal.get("surface"), pal.get("accent"), pal.get("text"))
+                    if isinstance(c, str) and c
+                ]
+            all_styles.append(
+                {
+                    "id": item.id,
+                    "name": item.name,
+                    "group": item.group,
+                    "renderer": (demo.get("renderer") if demo else None) or style.get("renderer") or "canvas2d",
+                    "aspect": style.get("aspect") or "9:16",
+                    "duration": style.get("duration") or 30,
+                    "swatches": swatches[:5],
+                    "demoStatus": demo.get("status") if demo else "missing",
+                    "editableSource": bool(demo.get("editableSource")) if demo else False,
+                    "source": demo.get("source") if demo else None,
+                }
+            )
+
+        q_norm = normalize_vi(query.strip()) if query.strip() else ""
+        q_tokens = TOKEN_RE.findall(q_norm)
+        g_fold = unicodedata.normalize("NFC", group.strip()).casefold() if group and group != "all" else ""
+        matched = []
+        for s in all_styles:
+            if status != "all" and s["demoStatus"] != status:
+                continue
+            if g_fold and unicodedata.normalize("NFC", s["group"]).casefold() != g_fold:
+                continue
+            if q_tokens:
+                hay = normalize_vi(f"{s['id']} {s['name']} {s['group']} {s['renderer']}").replace("-", " ")
+                if not all(tk in hay for tk in q_tokens):
+                    continue
+            matched.append(s)
+
+        groups = [
+            {"name": name, "count": count}
+            for name, count in sorted(group_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+        ]
+        return {
+            "summary": self._demos_summary or {},
+            "groups": groups,
+            "selectedAspect": aspect,
+            "initialQuery": query,
+            "initialGroup": group or "all",
+            "initialStatus": status or "all",
+            "styles": matched,
+            "allStyles": all_styles,
+        }
 
 
 def validate_search_arguments(arguments: Any) -> tuple[str, int]:
@@ -462,6 +748,78 @@ def validate_get_arguments(arguments: Any) -> str:
     ):
         raise InvalidParamsError("id must be a valid lowercase template slug")
     return template_id
+
+
+def validate_list_demos_arguments(arguments: Any) -> dict[str, Any]:
+    if not isinstance(arguments, dict):
+        raise InvalidParamsError("arguments must be an object")
+    unknown = set(arguments.keys()) - {"status", "source", "group", "limit"}
+    if unknown:
+        raise InvalidParamsError(
+            f"Unexpected arguments: {', '.join(sorted(str(k) for k in unknown))}"
+        )
+    status = arguments.get("status")
+    if status is not None:
+        if not isinstance(status, str) or status not in VALID_DEMO_STATUSES:
+            raise InvalidParamsError(f"status must be one of {list(VALID_DEMO_STATUSES)}")
+    source = arguments.get("source")
+    if source is not None:
+        if not isinstance(source, str) or source not in VALID_DEMO_SOURCES:
+            raise InvalidParamsError(f"source must be one of {list(VALID_DEMO_SOURCES)}")
+    group = arguments.get("group")
+    if group is not None:
+        if not isinstance(group, str) or not group.strip() or len(group) > MAX_QUERY_LENGTH:
+            raise InvalidParamsError("group must be a non-empty string")
+        if any(ord(ch) < 32 or ord(ch) == 127 for ch in group):
+            raise InvalidParamsError("group must not contain control characters")
+    limit = 50
+    if "limit" in arguments:
+        raw_limit = arguments["limit"]
+        if isinstance(raw_limit, bool) or not isinstance(raw_limit, int):
+            raise InvalidParamsError("limit must be an integer")
+        if not (1 <= raw_limit <= 239):
+            raise InvalidParamsError("limit must be between 1 and 239")
+        limit = raw_limit
+    return {"status": status, "source": source, "group": group, "limit": limit}
+
+
+def validate_studio_arguments(arguments: Any) -> dict[str, str]:
+    if not isinstance(arguments, dict):
+        raise InvalidParamsError("arguments must be an object")
+    unknown = set(arguments.keys()) - {"query", "group", "status", "aspect"}
+    if unknown:
+        raise InvalidParamsError(
+            f"Unexpected arguments: {', '.join(sorted(str(k) for k in unknown))}"
+        )
+    query = arguments.get("query", "")
+    if not isinstance(query, str) or len(query) > MAX_QUERY_LENGTH:
+        raise InvalidParamsError("query must be a string within length limits")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in query):
+        raise InvalidParamsError("query must not contain control characters")
+    group = arguments.get("group", "all")
+    if not isinstance(group, str) or len(group) > MAX_QUERY_LENGTH:
+        raise InvalidParamsError("group must be a string within length limits")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in group):
+        raise InvalidParamsError("group must not contain control characters")
+    status = arguments.get("status", "all")
+    if not isinstance(status, str) or status not in ("all", *VALID_DEMO_STATUSES):
+        raise InvalidParamsError(f"status must be 'all' or one of {list(VALID_DEMO_STATUSES)}")
+    aspect = arguments.get("aspect", "9:16")
+    if not isinstance(aspect, str) or aspect not in VALID_ASPECTS:
+        raise InvalidParamsError(f"aspect must be one of {list(VALID_ASPECTS)}")
+    return {"query": query, "group": group or "all", "status": status, "aspect": aspect}
+
+
+def _load_studio_html() -> str:
+    if APP_HTML_PATH.is_symlink() or not APP_HTML_PATH.is_file():
+        raise CatalogError("Studio UI resource is unavailable")
+    resolved = APP_HTML_PATH.resolve(strict=True)
+    if resolved.parent != SCRIPT_DIR or resolved.stat().st_size > MAX_CATALOG_BYTES:
+        raise CatalogError("Studio UI resource path or size is invalid")
+    try:
+        return resolved.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise CatalogError("Studio UI resource is unreadable") from exc
 
 
 def _is_valid_request_id(value: Any) -> bool:
@@ -539,6 +897,10 @@ class MCPServer:
                 return _result_response(req_id, self._handle_initialize(params))
             if method == "ping":
                 return _result_response(req_id, {})
+            if method == "resources/list":
+                return _result_response(req_id, self._handle_resources_list(params))
+            if method == "resources/read":
+                return _result_response(req_id, self._handle_resources_read(params))
             if method == "tools/list":
                 return _result_response(req_id, self._handle_tools_list(params))
             if method == "tools/call":
@@ -567,11 +929,45 @@ class MCPServer:
         self._initialized = True
         return {
             "protocolVersion": negotiated,
-            "capabilities": {"tools": {}},
+            "capabilities": {"tools": {}, "resources": {}},
             "serverInfo": {
                 "name": SERVER_NAME,
                 "version": SERVER_VERSION,
             },
+        }
+
+    def _handle_resources_list(self, params: dict[str, Any]) -> dict[str, Any]:
+        if "cursor" in params and params["cursor"] is not None:
+            raise InvalidParamsError("Invalid pagination cursor")
+        return {
+            "resources": [
+                {
+                    "uri": APP_URI,
+                    "name": "TemplateVid Studio",
+                    "description": (
+                        "Interactive picker for 239 TemplateVid styles (133 runnable standalone demos) "
+                        "with accent-insensitive Vietnamese search, status filtering, and --review prompt builder."
+                    ),
+                    "mimeType": "text/html;profile=mcp-app",
+                    "_meta": {"ui": {"prefersBorder": False}},
+                }
+            ]
+        }
+
+    def _handle_resources_read(self, params: dict[str, Any]) -> dict[str, Any]:
+        uri = params.get("uri")
+        if not isinstance(uri, str) or uri != APP_URI:
+            raise InvalidParamsError(f"Unknown resource URI: {uri!r}")
+        html = _load_studio_html()
+        return {
+            "contents": [
+                {
+                    "uri": APP_URI,
+                    "mimeType": "text/html;profile=mcp-app",
+                    "text": html,
+                    "_meta": {"ui": {"prefersBorder": False}},
+                }
+            ]
         }
 
     def _handle_tools_list(self, params: dict[str, Any]) -> dict[str, Any]:
@@ -603,6 +999,28 @@ class MCPServer:
             except TemplateNotFoundError as exc:
                 return _tool_result({"error": str(exc)}, is_error=True)
             return _tool_result(payload)
+
+        if tool_name == "list_demos":
+            opts = validate_list_demos_arguments(arguments)
+            payload = self._catalog.list_demos(**opts)
+            return _tool_result(payload)
+
+        if tool_name == "open_templatevid_studio":
+            opts = validate_studio_arguments(arguments)
+            sc = self._catalog.studio_payload(**opts)
+            preview_lines = [
+                f"- `{s['id']}` ({s['name']}) [{s['demoStatus']}]"
+                for s in sc["styles"][:25]
+            ]
+            summary_text = (
+                f"TemplateVid Studio loaded {len(sc['styles'])} of {len(sc['allStyles'])} styles "
+                f"(aspect={sc['selectedAspect']}).\n"
+                + "\n".join(preview_lines)
+            )
+            return {
+                "content": [{"type": "text", "text": summary_text}],
+                "structuredContent": sc,
+            }
 
         raise InvalidParamsError(f"Unknown tool: {tool_name}")
 

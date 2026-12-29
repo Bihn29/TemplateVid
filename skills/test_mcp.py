@@ -133,18 +133,73 @@ class TestTemplateVidMCPServer(unittest.TestCase):
         ping_resp = self.client.request(2, "ping")
         self.assertEqual(ping_resp, {"jsonrpc": "2.0", "id": 2, "result": {}})
 
-    def test_tools_list_exposes_two_readonly_tools(self) -> None:
+    def test_tools_list_exposes_four_readonly_tools(self) -> None:
         resp = self.client.request(10, "tools/list", {})
         self.assertEqual(resp["id"], 10)
         tools = resp["result"]["tools"]
-        self.assertEqual([t["name"] for t in tools], ["search_templates", "get_template"])
+        self.assertEqual(
+            [t["name"] for t in tools],
+            ["search_templates", "get_template", "list_demos", "open_templatevid_studio"],
+        )
         for tool in tools:
             self.assertTrue(tool["annotations"]["readOnlyHint"])
             self.assertFalse(tool["annotations"]["destructiveHint"])
             self.assertIs(tool["inputSchema"]["additionalProperties"], False)
 
+        studio_tool = tools[3]
+        self.assertEqual(studio_tool["_meta"]["ui"]["resourceUri"], "ui://templatevid/studio.html")
+
         bad_cursor = self.client.request(11, "tools/list", {"cursor": "invalid"})
         self.assertEqual(bad_cursor["error"]["code"], -32602)
+
+    def test_resources_and_studio_tools(self) -> None:
+        res_list = self.client.request(50, "resources/list", {})
+        resources = res_list["result"]["resources"]
+        self.assertEqual(len(resources), 1)
+        self.assertEqual(resources[0]["uri"], "ui://templatevid/studio.html")
+        self.assertEqual(resources[0]["mimeType"], "text/html;profile=mcp-app")
+
+        res_read = self.client.request(51, "resources/read", {"uri": "ui://templatevid/studio.html"})
+        contents = res_read["result"]["contents"]
+        self.assertEqual(len(contents), 1)
+        self.assertIn("TemplateVid Studio", contents[0]["text"])
+        self.assertIn("ui/initialize", contents[0]["text"])
+
+        bad_uri = self.client.request(52, "resources/read", {"uri": "ui://templatevid/unknown.html"})
+        self.assertEqual(bad_uri["error"]["code"], -32602)
+
+        demos = self._call_tool_ok(53, "list_demos", {"status": "standalone_verified", "limit": 200})
+        self.assertEqual(demos["total"], 135)
+        self.assertEqual(len(demos["results"]), 135)
+        self.assertEqual(demos["summary"]["total"], 239)
+
+        tpl = self._call_tool_ok(54, "get_template", {"id": "vox-halftone"})
+        self.assertIn("demo", tpl)
+        self.assertEqual(tpl["demo"]["status"], "standalone_verified")
+        self.assertTrue(tpl["demo"]["editableSource"])
+
+        studio_resp = self.client.request(
+            55,
+            "tools/call",
+            {
+                "name": "open_templatevid_studio",
+                "arguments": {"query": "vox", "status": "standalone_verified", "aspect": "16:9"},
+            },
+        )
+        sc = studio_resp["result"]["structuredContent"]
+        self.assertEqual(len(sc["allStyles"]), 239)
+        self.assertEqual(sc["selectedAspect"], "16:9")
+        self.assertTrue(any(s["id"] == "vox-halftone" for s in sc["styles"]))
+
+        for bad_call in (
+            ("list_demos", {"status": "bogus"}),
+            ("list_demos", {"limit": 0}),
+            ("list_demos", {"extra": 1}),
+            ("open_templatevid_studio", {"aspect": "4:3"}),
+            ("open_templatevid_studio", {"status": "bogus"}),
+        ):
+            r = self.client.request(56, "tools/call", {"name": bad_call[0], "arguments": bad_call[1]})
+            self.assertEqual(r["error"]["code"], -32602, f"Expected -32602 for {bad_call}")
 
     def _call_tool_ok(self, req_id: int, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         resp = self.client.request(
@@ -233,6 +288,8 @@ class TestTemplateVidMCPServer(unittest.TestCase):
         self.assertIn("style", tpl)
         self.assertEqual(tpl["style"]["id"], "sach-giay-bat-3d")
         self.assertIn("palette", tpl["style"])
+        self.assertIn("demo", tpl)
+        self.assertEqual(tpl["demo"]["status"], "standalone_verified")
 
         # Digit-leading slug id from templates.json.
         tpl_digit = self._call_tool_ok(
@@ -342,7 +399,7 @@ class TestTemplateVidMCPServer(unittest.TestCase):
         self.assertEqual(ver_err["error"]["code"], -32600)
 
         # Unknown method -> -32601 Method not found.
-        unknown_method = self.client.request(302, "resources/list", {})
+        unknown_method = self.client.request(302, "prompts/nonexistent", {})
         self.assertEqual(unknown_method["error"]["code"], -32601)
 
         # Unknown tool -> -32602 Invalid params.

@@ -1,6 +1,6 @@
 ---
 name: templatevid
-description: "Tạo video từ một câu, chủ đề hoặc kịch bản. Dùng khi được gọi bằng $templatevid, khi người dùng chọn mẫu TemplateVid hoặc yêu cầu dựng, duyệt và xuất video MP4 theo phong cách mẫu."
+description: "Tạo video MP4 cục bộ từ một câu, chủ đề hoặc kịch bản với 239 hồ sơ phong cách (135 demo độc lập chạy ngay). Turn any prompt, topic, or script into a local 1080p MP4 video (16:9 & 9:16) with Canvas/Three.js, word-synced subtitles, two-pass LUFS audio, and two-step --review approval at $0 video API cost."
 ---
 
 # TemplateVid
@@ -49,8 +49,18 @@ Giọng Việt có `nam-minh` và `hoai-my`. Giọng Anh có `christopher` và `
 
 ## Demo độc lập, bản quyền & duyệt từng video
 
-- Trạng thái demo của đủ 239 mẫu nằm trong `demos.json`, tách rõ `standalone_verified`, `standalone_unreviewed`, `shared_preview`, `missing` và trường `approvalStatus` (`pending_review` / `approved`). Không giả 239 demo và không sao chép nguồn pilot (`macbook-3d-showcase`) sang mẫu khác.
+- Trạng thái demo của đủ 239 mẫu nằm trong `demos.json`, tách rõ `standalone_verified`, `standalone_unreviewed`, `shared_preview`, `missing` và trường `approvalStatus` (`pending_review` / `approved`). Hiện có **135 demo độc lập chạy ngay** (`standalone_verified`, giữ `pending_review`: 133 mẫu `explainer-video` MIT + 2 mẫu `vidai` gốc TemplateVid `san-khau-giay`, `sach-giay-bat-3d`) và **104 mẫu `vidai` chưa có demo** (`missing`). Không giả 239 demo và không sao chép nguồn pilot (`macbook-3d-showcase`) sang mẫu khác.
 - Tra cứu hoặc tạo bản nguồn chỉnh sửa ở thư mục mới (không ghi đè, chặn path traversal) bằng:
   `python -B -X utf8 "S/scripts/demos.py" list|status <id>|init <id> --out <thu-muc-moi>|check|inventory`
-- Giữ nguyên tệp ghi công và giấy phép (`LICENSE-TemplateVid.txt`, `LICENSE-explainer-video.txt`, `scripts/core/LICENSE`, `THIRD_PARTY_NOTICES.md`) khi tạo hoặc chia sẻ bản nguồn.
+- Giữ nguyên tệp ghi công và giấy phép khi tạo hoặc chia sẻ bản nguồn: trong gói cài/ZIP/`demos.py init` là `LICENSE-TemplateVid.txt`, `LICENSE-explainer-video.txt`, `THIRD_PARTY_NOTICES.md`; trong kho nguồn là `LICENSE` (gốc), `demos/LICENSE`, `scripts/core/LICENSE` và `THIRD_PARTY_NOTICES.md` (gốc).
 - Đọc `guides/demo-doc-lap-va-kiem-ke.md` để áp dụng checklist đánh giá phong cách nhiều chủ đề, quy trình duyệt từng video (không tự duyệt) và thứ tự công việc theo nhóm (không nhập hàng loạt).
+
+## English Quick Reference
+
+- **Catalog:** 239 style profiles (`135` runnable standalone demos: `133` `explainer-video` MIT styles + `2` native TemplateVid `vidai` demos `san-khau-giay` and `sach-giay-bat-3d`; `104` Vietnamese topic profiles pending demos). Tracked honestly in `demos.json`; all demos stay `pending_review` until accepted by the user.
+- **Parameter precedence:** User request > Actual narration duration (warn on conflict with locked duration) > `styles/<id>.json` (`referenceDuration` never overrides `duration`) > `SKILL.md` defaults (Vietnamese, `9:16`, `30s`, `30 fps`, no BGM).
+- **CLI entry points** (replace `S` with the absolute path to this skill directory):
+  - `python -B -X utf8 "S/scripts/run.py" find|check|setup|storyboard|approve|review|render|thumbnail|thumb-pack ...`
+  - `python -B -X utf8 "S/scripts/demos.py" list|status <id>|init <id> --out <new-dir>|check|inventory`
+- **Safety & QA:** `--review` enforces a two-step SHA-256 approval gate (`--stage script` -> `--stage frames`). QA auto-repair is capped at **3 passes**. Never overwrite existing `video.mp4` outputs.
+- **Privacy & audio:** Prefer the user's own audio file or local AI voice. Never send scripts to external paid/online TTS services (including optional Edge TTS via `scripts/narrate_edge.py --allow-online`) without explicit user consent. Includes 17 procedural Foley SFX, 6 optional procedural BGM beds (off by default) with real sidechain ducking (`-9 dB`), two-pass FFmpeg `loudnorm`, UTF-8 `subtitles.srt` / `subtitles.vtt` (explicitly marking `estimated` / `mixed` timing when real word timestamps are absent), and editable SVG/JPG thumbnail packs (`run.py thumb-pack`).

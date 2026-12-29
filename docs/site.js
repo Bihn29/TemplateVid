@@ -36,6 +36,17 @@
       sortCatalog: "Thứ tự thư viện",
       sortName: "Tên mẫu (A–Z)",
       sortGroup: "Nhóm chủ đề (A–Z)",
+      statusSelectLabel: "Lọc theo trạng thái demo",
+      statusAll: "Mọi trạng thái",
+      statusLive: "▶ Demo chạy thật",
+      statusPreview: "▶ Xem trước",
+      statusGuide: "Hồ sơ phong cách",
+      badgeLive: "▶ Demo chạy thật",
+      badgePreview: "▶ Xem trước",
+      badgeGuide: "Hồ sơ",
+      runLiveDemo: "▶ Chạy demo thật",
+      backToPalette: "Quay về bảng màu",
+      openLiveFull: "Mở toàn màn hình ↗",
       resetFilters: "Đặt lại",
       loadingState: "Đang tải danh mục mẫu…",
       specimenDisclaimer:
@@ -96,6 +107,17 @@
       sortCatalog: "Catalog order",
       sortName: "Name (A–Z)",
       sortGroup: "Category (A–Z)",
+      statusSelectLabel: "Filter by demo status",
+      statusAll: "All statuses",
+      statusLive: "▶ Live demo",
+      statusPreview: "▶ Preview",
+      statusGuide: "Style guide",
+      badgeLive: "▶ Live demo",
+      badgePreview: "▶ Preview",
+      badgeGuide: "Guide",
+      runLiveDemo: "▶ Run live demo",
+      backToPalette: "Back to palette",
+      openLiveFull: "Open full screen ↗",
       resetFilters: "Reset",
       loadingState: "Loading style catalog…",
       specimenDisclaimer:
@@ -199,12 +221,16 @@
     lang: loadSavedLang(),
     platform: loadSavedPlatform(),
     templates: [],
+    demosById: new Map(),
     filtered: [],
     groups: [],
     query: "",
     group: "all",
+    status: "all",
     sort: "catalog",
     activeId: null,
+    liveDemoActive: false,
+    liveDemoAspect: "16:9",
     docCache: new Map(),
     lastTrigger: null,
     toastTimer: null
@@ -219,6 +245,7 @@
     searchInput: document.getElementById("search-input"),
     searchClear: document.getElementById("search-clear"),
     groupSelect: document.getElementById("group-select"),
+    statusSelect: document.getElementById("status-select"),
     sortSelect: document.getElementById("sort-select"),
     resetFilters: document.getElementById("reset-filters"),
     groupPills: document.getElementById("group-pills"),
@@ -772,6 +799,9 @@
       if (state.group !== "all" && item.group !== state.group) {
         return false;
       }
+      if (state.status !== "all" && item.demoStatus !== state.status) {
+        return false;
+      }
       if (!q) return true;
       const haystack = `${item.normName} ${item.normId} ${item.normGroup} ${item.normGroupEn} ${item.normFile}`;
       return haystack.includes(q);
@@ -789,7 +819,11 @@
 
     state.filtered = list;
     els.searchClear.hidden = state.query.length === 0;
-    els.resetFilters.hidden = state.query.length === 0 && state.group === "all" && state.sort === "catalog";
+    els.resetFilters.hidden =
+      state.query.length === 0 &&
+      state.group === "all" &&
+      state.status === "all" &&
+      state.sort === "catalog";
 
     updateMetrics();
     renderGallery();
@@ -863,7 +897,19 @@
     idxBadge.className = "badge badge-index";
     idxBadge.textContent = `#${String(item.index).padStart(3, "0")}`;
 
-    meta.append(grpBadge, idxBadge);
+    const stBadge = document.createElement("span");
+    if (item.demoStatus === "standalone_verified" || item.demoStatus === "standalone_unreviewed") {
+      stBadge.className = "badge badge-live";
+      stBadge.textContent = t("badgeLive");
+    } else if (item.demoStatus === "shared_preview") {
+      stBadge.className = "badge badge-preview";
+      stBadge.textContent = t("badgePreview");
+    } else {
+      stBadge.className = "badge badge-guide";
+      stBadge.textContent = t("badgeGuide");
+    }
+
+    meta.append(grpBadge, stBadge, idxBadge);
 
     const title = document.createElement("h3");
     title.className = "card-title";
@@ -971,6 +1017,87 @@
       window.cancelAnimationFrame(activeDemoRaf);
       activeDemoRaf = 0;
     }
+    const existingFrame = els.dialogArtwork.querySelector("iframe.live-demo-frame");
+    if (existingFrame) {
+      existingFrame.src = "about:blank";
+      existingFrame.remove();
+    }
+  }
+
+  function liveDemoUrlFor(item, aspect) {
+    if (item.demoStatus === "standalone_verified" || item.demoStatus === "standalone_unreviewed") {
+      return `./demos/${encodeURIComponent(item.id)}/index.html?aspect=${encodeURIComponent(aspect)}&hud=1`;
+    }
+    if (item.demoStatus === "shared_preview") {
+      return `./demo.html?aspect=${encodeURIComponent(aspect)}`;
+    }
+    return null;
+  }
+
+  function renderDialogPreviewControls(item) {
+    let bar = document.getElementById("dialog-demo-controls");
+    if (bar) bar.remove();
+    const hasLive = Boolean(liveDemoUrlFor(item, state.liveDemoAspect));
+    if (!hasLive) return;
+
+    bar = document.createElement("div");
+    bar.id = "dialog-demo-controls";
+    bar.className = "demo-controls-bar";
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "btn btn-sm " + (state.liveDemoActive ? "btn-secondary" : "btn-primary");
+    toggleBtn.textContent = state.liveDemoActive ? t("backToPalette") : t("runLiveDemo");
+    toggleBtn.addEventListener("click", () => {
+      state.liveDemoActive = !state.liveDemoActive;
+      if (state.liveDemoActive) {
+        mountLiveDemoFrame(item);
+      } else {
+        stopStyleDemo();
+        els.dialogArtwork.textContent = "";
+        els.dialogArtwork.appendChild(createSpecimenSvg(item, true));
+        loadStyleDemo(item);
+      }
+      renderDialogPreviewControls(item);
+    });
+    bar.appendChild(toggleBtn);
+
+    if (state.liveDemoActive) {
+      for (const asp of ["16:9", "9:16"]) {
+        const aBtn = document.createElement("button");
+        aBtn.type = "button";
+        aBtn.className = "btn btn-sm " + (state.liveDemoAspect === asp ? "btn-primary" : "btn-ghost");
+        aBtn.textContent = asp;
+        aBtn.addEventListener("click", () => {
+          state.liveDemoAspect = asp;
+          mountLiveDemoFrame(item);
+          renderDialogPreviewControls(item);
+        });
+        bar.appendChild(aBtn);
+      }
+      const fullLink = document.createElement("a");
+      fullLink.className = "inline-link";
+      fullLink.href = liveDemoUrlFor(item, state.liveDemoAspect);
+      fullLink.target = "_blank";
+      fullLink.rel = "noopener noreferrer";
+      fullLink.textContent = t("openLiveFull");
+      bar.appendChild(fullLink);
+    }
+
+    els.dialogArtwork.parentElement.insertAdjacentElement("afterend", bar);
+  }
+
+  function mountLiveDemoFrame(item) {
+    stopStyleDemo();
+    const url = liveDemoUrlFor(item, state.liveDemoAspect);
+    if (!url) return;
+    els.dialogArtwork.textContent = "";
+    const iframe = document.createElement("iframe");
+    iframe.className = "live-demo-frame";
+    iframe.src = url;
+    iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
+    iframe.setAttribute("title", `${item.name} (${state.liveDemoAspect})`);
+    els.dialogArtwork.appendChild(iframe);
   }
 
   function hashSeed(str) {
@@ -1186,7 +1313,14 @@
       if (!res.ok) return;
       const style = await res.json();
       styleCache.set(item.id, style);
+      if (style && (style.aspect === "16:9" || style.aspect === "9:16")) {
+        item.defaultAspect = style.aspect;
+      }
       if (state.activeId === item.id && els.dialog.open) {
+        if (!state.liveDemoActive && style && (style.aspect === "16:9" || style.aspect === "9:16")) {
+          state.liveDemoAspect = style.aspect;
+          renderDialogPreviewControls(item);
+        }
         mountStyleDemo(els.dialogArtwork, item, style);
       }
     } catch {
@@ -1196,6 +1330,8 @@
 
   function openDetails(item, triggerEl) {
     state.activeId = item.id;
+    state.liveDemoActive = false;
+    state.liveDemoAspect = item.defaultAspect === "16:9" ? "16:9" : "9:16";
     if (triggerEl) {
       state.lastTrigger = triggerEl;
     }
@@ -1220,6 +1356,7 @@
     }
 
     updateDialogNavState();
+    renderDialogPreviewControls(item);
     loadReferenceDoc(item);
 
     if (!els.dialog.open) {
@@ -1487,9 +1624,11 @@
   function resetAllFilters() {
     state.query = "";
     state.group = "all";
+    state.status = "all";
     state.sort = "catalog";
     els.searchInput.value = "";
     els.groupSelect.value = "all";
+    if (els.statusSelect) els.statusSelect.value = "all";
     els.sortSelect.value = "catalog";
     syncPillSelection();
     applyFilters();
@@ -1521,22 +1660,44 @@
     els.resultsSummary.textContent = t("loadingState");
 
     try {
-      const res = await fetch("./templates.json", {
-        headers: { Accept: "application/json" }
-      });
+      const [res, demosRes] = await Promise.all([
+        fetch("./templates.json", { headers: { Accept: "application/json" } }),
+        fetch("./demos.json", { headers: { Accept: "application/json" } }).catch(() => null)
+      ]);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!Array.isArray(data)) throw new Error("Invalid schema");
 
+      state.demosById = new Map();
+      if (demosRes && demosRes.ok) {
+        try {
+          const demosDoc = await demosRes.json();
+          if (demosDoc && Array.isArray(demosDoc.entries)) {
+            for (const entry of demosDoc.entries) {
+              if (entry && typeof entry.id === "string") {
+                state.demosById.set(entry.id, entry);
+              }
+            }
+          }
+        } catch {
+          // Optional metadata; gallery stays functional without demos.json
+        }
+      }
+
       state.templates = data.map((raw, idx) => {
         const group = String(raw.group || "");
         const groupEn = GROUP_EN[group] || group;
+        const id = String(raw.id || "");
+        const demoEntry = state.demosById.get(id);
         return {
           index: idx + 1,
-          id: String(raw.id || ""),
+          id,
           name: String(raw.name || raw.id || ""),
           group,
           file: String(raw.file || ""),
+          demoStatus: demoEntry ? String(demoEntry.status || "missing") : "missing",
+          renderer: demoEntry ? String(demoEntry.renderer || "") : "",
+          defaultAspect: demoEntry && demoEntry.source === "explainer-video" ? "16:9" : "9:16",
           normName: normalizeText(raw.name),
           normId: normalizeText(raw.id),
           normGroup: normalizeText(group),
@@ -1618,6 +1779,13 @@
       syncPillSelection();
       applyFilters();
     });
+
+    if (els.statusSelect) {
+      els.statusSelect.addEventListener("change", () => {
+        state.status = els.statusSelect.value;
+        applyFilters();
+      });
+    }
 
     els.sortSelect.addEventListener("change", () => {
       state.sort = els.sortSelect.value;

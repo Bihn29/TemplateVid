@@ -18,7 +18,7 @@
   <a href="#faq">FAQ</a>
 </p>
 
-**TemplateVid** turns a single prompt into a local MP4 video inside code-executing AI agents that support Skills (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). It ships **239 style guidance profiles** — **106 topic templates** and **133 additional styles** (including three variants) — rendered locally with Canvas/Three.js and FFmpeg at **$0 video-generation API cost**.
+**TemplateVid** turns a single prompt into a local MP4 video inside code-executing AI agents that support Skills (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). It ships **239 style guidance profiles** — **135 styles with ready-to-run standalone demos** (133 MIT styles from `explainer-video` with all 12 runtime modules + a `.glb` 3D model, plus 2 native TemplateVid Vietnamese demos `san-khau-giay` & `sach-giay-bat-3d`, kept `pending_review`) and **104 Vietnamese topic profiles** pending demos — rendered locally with Canvas/Three.js and FFmpeg at **$0 video-generation API cost**.
 
 <p align="center">
   <a href="https://bihn29.github.io/TemplateVid/"><b>▶ Browse 239 styles live &amp; copy prompts ↗</b></a> &nbsp;·&nbsp;
@@ -116,7 +116,7 @@ $templatevid --template san-khau-giay --review Tell the fable The Crow and the P
 
 ## Visual Template Browser
 
-- **Online (no install):** open **[https://bihn29.github.io/TemplateVid/](https://bihn29.github.io/TemplateVid/)** to search 239 styles (accent-insensitive), test the live Canvas 2D demo, switch prompt syntax for **Codex / Claude Code / Antigravity / Cursor**, and copy deep links.
+- **Online (no install):** open **[https://bihn29.github.io/TemplateVid/](https://bihn29.github.io/TemplateVid/)** to search 239 styles (accent-insensitive), filter by category or demo status, **run all 135 live standalone demos (`16:9` / `9:16`) directly inside the detail dialog**, switch prompt syntax for **Codex / Claude Code / Antigravity / Cursor**, and copy deep links.
 - **Local:** run `app/Mo-TemplateVid.pyw` on Windows or `python3 app/library.py` on any platform to browse locally, save favorites, download Skill ZIP packs, or import personal reference videos (kept strictly outside Git).
 
 ---
@@ -134,6 +134,8 @@ $templatevid --template san-khau-giay --review Tell the fable The Crow and the P
 python -B skills/templatevid/scripts/run.py setup
 python -B skills/templatevid/scripts/run.py check
 python -B skills/templatevid/scripts/run.py find "san khau giay"
+python -B skills/templatevid/scripts/demos.py list --status standalone_verified --limit 10
+python -B skills/templatevid/scripts/demos.py init vox-halftone --out outputs/my-vox
 python -B skills/templatevid/scripts/run.py review skills/templatevid/scripts/examples/titan.json
 python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/examples/titan.json
 ```
@@ -152,9 +154,10 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 | Platform | Integration |
 | :--- | :--- |
 | **Antigravity** | Run `agy plugin validate .` from a clean clone; install with `agy plugin install .`. |
-| **Claude Code** | Run `claude --plugin-dir .` in a clean clone (use either plugin mode or project-local Skill). |
+| **Claude Code** | Marketplace: `/plugin marketplace add Bihn29/TemplateVid` then `/plugin install templatevid@bihn29-templatevid`; or run `claude --plugin-dir .` in a clean clone (use one method). |
+| **Codex / Skills CLI** | One-line install: `npx skills add Bihn29/TemplateVid` or run `python -B skills/templatevid/install.py --project .` from a clone. |
 | **Cursor** | Manifest included at `.cursor-plugin/plugin.json`, or point directly to `skills/templatevid/SKILL.md`. |
-| **MCP (read-only)** | Stdio server: `python -B -X utf8 <abs-path>/skills/templatevid/scripts/mcp_server.py`. Exposes `search_templates` and `get_template`. |
+| **MCP & Studio App** | Stdio server: `python -B -X utf8 <abs-path>/skills/templatevid/scripts/mcp_server.py`. Exposes **4 read-only tools** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) plus the **TemplateVid Studio** MCP App (`ui://templatevid/studio.html`) for Antigravity. |
 
 ---
 
@@ -172,7 +175,7 @@ Yes. Released under MIT; frames render locally via Canvas/Three.js, headless Chr
 <details>
 <summary><b>Does it handle Vietnamese diacritics and voiceover sync?</b></summary>
 
-Yes. Text renders in Unicode NFC, template search is accent-insensitive (including `đ/Đ`), and `scripts/audio.py` aligns scenes to real `WAV`/`MP3` voice tracks with procedural SFX and ducking.
+Yes. Text renders in Unicode NFC, template search is accent-insensitive (including `đ/Đ`), and `scripts/audio.py` aligns scenes to real `WAV`/`MP3` voice tracks with **17 procedural Foley SFX**, **6 optional procedural BGM beds** (off by default), **real sidechain ducking** (`-9 dB`) under narration, and two-pass LUFS loudness normalization (`loudnorm`).
 
 </details>
 
@@ -202,8 +205,8 @@ No. `work/`, `outputs/`, `video-mau/`, `ui/`, `.templatevid/`, `.agents/`, and `
 ## Verification &amp; Project Docs
 
 ```sh
-python -B -X utf8 skills/check.py
-python -B -X utf8 -m unittest -v skills/test_mcp.py skills/test_audio.py skills/test_install.py
+npm run check
+npm test
 ```
 
 - Architecture & data boundaries (Vietnamese): [ARCHITECTURE.md](ARCHITECTURE.md)

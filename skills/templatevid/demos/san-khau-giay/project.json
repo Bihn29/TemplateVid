@@ -1,0 +1,14 @@
+{
+  "template": "san-khau-giay",
+  "html": "index.html",
+  "aspect": "9:16",
+  "fps": 30,
+  "seconds": 20,
+  "scenes": [
+    { "start": 0 },
+    { "start": 5 },
+    { "start": 8 },
+    { "start": 12 },
+    { "start": 15 }
+  ]
+}

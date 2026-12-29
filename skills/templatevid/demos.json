@@ -16,12 +16,12 @@
   },
   "summary": {
     "total": 239,
-    "standalone_verified": 133,
+    "standalone_verified": 135,
     "standalone_unreviewed": 0,
-    "shared_preview": 1,
-    "missing": 105,
+    "shared_preview": 0,
+    "missing": 104,
     "approved": 0,
-    "pending_review": 134,
+    "pending_review": 135,
     "bySource": {
       "explainer-video": 133,
       "vidai": 106
@@ -36,20 +36,20 @@
       "renderer": "threejs",
       "styleFile": "styles/sach-giay-bat-3d.json",
       "referenceFile": "references/vidai-sach-giay-bat-3d.md",
-      "status": "missing",
-      "technicalCheck": "none",
-      "technicalCheckScope": null,
-      "approvalStatus": "not_applicable",
+      "status": "standalone_verified",
+      "technicalCheck": "passed",
+      "technicalCheckScope": "Cấu trúc JSON/HTML + kiểm tra ngoại tuyến 16:9 và 9:16 + kiểm thử đổi chủ đề (0 pageerror, qua readcheck + chống kéo méo; chưa tạo MP4)",
+      "approvalStatus": "pending_review",
       "pilot": false,
-      "editableSource": false,
-      "html": null,
-      "project": null,
+      "editableSource": true,
+      "html": "demos/sach-giay-bat-3d/index.html",
+      "project": "demos/sach-giay-bat-3d/project.json",
       "previewRef": null,
-      "license": "MIT (TemplateVid / Bihn29 2026; chỉ tham khảo mô tả phong cách, phải dựng nội dung mới 100%)",
+      "license": "MIT (TemplateVid / Bihn29 2026; dùng module runtime MIT của explainer-video / Crazy Mei 2026)",
       "licenseFiles": [
         "scripts/core/LICENSE"
       ],
-      "note": "Chưa có demo độc lập; chỉ mới có hồ sơ phong cách trong styles/ và references/."
+      "note": "Demo độc lập Three.js 3D gốc TemplateVid (16:9 & 9:16, sách bật 3D đa chủ đề; chưa tạo MP4). Chờ nghiệm thu từng video."
     },
     {
       "id": "mat-cat-ke-chuyen",
@@ -243,21 +243,20 @@
       "renderer": "canvas2d",
       "styleFile": "styles/san-khau-giay.json",
       "referenceFile": "references/vidai-san-khau-giay.md",
-      "status": "shared_preview",
-      "technicalCheck": "not_applicable",
-      "technicalCheckScope": null,
+      "status": "standalone_verified",
+      "technicalCheck": "passed",
+      "technicalCheckScope": "Cấu trúc JSON/HTML + kiểm tra ngoại tuyến 9:16 và 16:9 + kiểm thử đổi chủ đề (0 pageerror, qua readcheck + chống kéo méo; chưa tạo MP4)",
       "approvalStatus": "pending_review",
       "pilot": false,
-      "editableSource": false,
-      "html": null,
-      "project": null,
-      "previewRef": "demo.html",
-      "zipPreviewRef": "examples/quạ-và-bình-nước.html",
-      "license": "MIT (explainer-video motion helpers / Crazy Mei 2026; TemplateVid / Bihn29 2026)",
+      "editableSource": true,
+      "html": "demos/san-khau-giay/index.html",
+      "project": "demos/san-khau-giay/project.json",
+      "previewRef": null,
+      "license": "MIT (TemplateVid / Bihn29 2026; dùng module runtime MIT của explainer-video / Crazy Mei 2026)",
       "licenseFiles": [
         "scripts/core/LICENSE"
       ],
-      "note": "Chỉ có bản xem trước HTML trình duyệt dùng chung (demo.html / examples/quạ-và-bình-nước.html), chưa có bộ nguồn project.json + film.html độc lập."
+      "note": "Demo độc lập Canvas 2D gốc TemplateVid (9:16 & 16:9, hỗ trợ đổi chủ đề qua JSON; chưa tạo MP4). Chờ nghiệm thu từng video."
     },
     {
       "id": "mot-ngay-lam",

@@ -15,11 +15,11 @@ TemplateVid **không giả 239 demo dựng sẵn**. Mọi mẫu phải được 
 | `shared_preview` | `false` | `not_applicable` | `pending_review` hoặc `not_applicable` | Chỉ có bản xem trước HTML trình duyệt dùng chung (ví dụ `demo.html`), chưa có nguồn `project.json` + `film.html` độc lập. |
 | `missing` | `false` | `none` | `not_applicable` | Mới có hồ sơ phong cách (`styles/` + `references/`), chưa có demo độc lập. |
 
-Hiện trạng sau khi chuyển đủ 133 demo gốc `explainer-video` (MIT, giữ ghi công):
-- **133 `standalone_verified`:** 132 demo gốc `explainer-video` trong `demos/<id>/` (kèm `demos/LICENSE` và `demos/glb-3d-showcase/assets/orbital-relay.glb`) + 1 pilot `macbook-3d-showcase` (`scripts/examples/titan.html` + `scripts/examples/titan.json`), tất cả giữ **`approvalStatus: "pending_review"`** — dừng chờ nghiệm thu từng video.
+Hiện trạng sau khi chuyển đủ 133 demo gốc `explainer-video` (MIT, giữ ghi công) và dựng 2 demo độc lập đầu tiên nhóm `vidai`:
+- **135 `standalone_verified`:** 132 demo gốc `explainer-video` trong `demos/<id>/` (kèm `demos/LICENSE` và `demos/glb-3d-showcase/assets/orbital-relay.glb`), 1 pilot `macbook-3d-showcase` (`scripts/examples/titan.html` + `scripts/examples/titan.json`), và **2 demo `vidai` gốc TemplateVid** (`san-khau-giay` Canvas 2D + `sach-giay-bat-3d` Three.js 3D); tất cả giữ **`approvalStatus: "pending_review"`** — dừng chờ nghiệm thu từng video.
 - **0 `standalone_unreviewed`.**
-- **1 `shared_preview`:** `san-khau-giay` (`demo.html` / trong ZIP là `examples/quạ-và-bình-nước.html`).
-- **105 `missing`:** các mẫu `vidai` chưa có demo độc lập.
+- **0 `shared_preview`.**
+- **104 `missing`:** các mẫu `vidai` chưa có demo độc lập.
 
 ### Lệnh CLI (`scripts/demos.py`)
 
@@ -87,7 +87,7 @@ Không nhập hàng loạt. Mỗi đợt chỉ chọn **1–2 mẫu đại diệ
 
 | Nhóm | Số mẫu | 3D / 2D | 9:16 / 16:9 | Trạng thái hiện tại | Ghi chú nền tảng đối chiếu (`skills/index.json`) |
 | --- | ---: | ---: | ---: | --- | --- |
-| Kể Chuyện Như Phim | 13 | 6 / 7 | 12 / 1 | 1 `shared_preview`, 12 `missing` | `san-khau-giay` (`sampled` + `demo.html`) |
+| Kể Chuyện Như Phim | 13 | 6 / 7 | 12 / 1 | 2 `standalone_verified`, 11 `missing` | `san-khau-giay` (Canvas 2D) & `sach-giay-bat-3d` (Three.js 3D), đều `pending_review` |
 | Vẽ Tay Kể Chuyện | 11 | 0 / 11 | 9 / 2 | 11 `missing` | — |
 | Bất động sản | 9 | 1 / 8 | 9 / 0 | 9 `missing` | — |
 | AI tự sáng tạo | 8 | 1 / 7 | 8 / 0 | 8 `missing` | — |

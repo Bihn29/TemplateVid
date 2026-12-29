@@ -4,6 +4,16 @@ Mọi thay đổi đáng chú ý của [Bihn29/TemplateVid](https://github.com/B
 
 ## [Unreleased]
 
+- Chuyển đủ 132 demo gốc MIT từ `explainer-video` vào `skills/templatevid/demos/` (kèm `demos/LICENSE` và mô hình `orbital-relay.glb`) cùng 6 module runtime còn thiếu (`cinema.js`, `cinema-fx.js`, `glb-loader.js`, `primitives.js`, `shaders.js`, `sketch-fx.js`).
+- Hoàn thiện quản lý demo độc lập (`demos.json`, `scripts/demos.py`), nâng cấp `render.cjs` hỗ trợ tài nguyên `/assets`, Draco, `__EXPLAINER_READCHECK__` và ghép lớp WebGL `glContainer`.
+- Đồng bộ phiên bản `1.0.0` trên `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, bổ sung `.claude-plugin/marketplace.json` và `package.json` gốc.
+- Nâng cấp `SKILL.md` song ngữ VI/EN, cập nhật `README.md`, `docs/README.en.md`, `docs/ARCHITECTURE.md` khớp thực tế mã nguồn và siết kiểm tra bản clone sạch trong `skills/check.py` / CI.
+- Mở rộng `scripts/audio.py` lên **17 SFX thủ tục** (kèm alias tương thích), **6 BGM thủ tục tùy chọn** (mặc định tắt) và **sidechain ducking thật** (`-9 dB` dưới giọng đọc, tích hợp fingerprint duyệt & `render-report.json`).
+- Bổ sung lệnh `run.py thumb-pack` tạo **5 câu hook + 3 bố cục ảnh bìa SVG chỉnh sửa được** (`A/B/C.svg`, `preview.html`, `choices.txt`, `thumbnail-pack.json`) cho cả `16:9` và `9:16`, hỗ trợ nền vector/ảnh/video và tùy chọn `--jpg` qua Chromium cục bộ (`render.cjs svg2jpg`).
+- Mở rộng `mcp_server.py` (thuần Python stdlib, chỉ đọc) lên **4 công cụ** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`), gắn metadata `demo` vào `get_template` và tích hợp giao diện **TemplateVid Studio** (`scripts/studio_app.html`, SEP-1865 `ui://templatevid/studio.html`).
+- Nâng cấp Gallery web (`skills/build_site.py`, `docs/index.html`, `docs/site.js`, `docs/site.css`, `pages.yml`): xuất bản 135 demo chạy thật kèm `runtime/` và `demos.json`, lọc theo trạng thái demo, gắn huy hiệu trên thẻ và chạy thử trực tiếp `16:9` / `9:16` ngay trong hộp thoại chi tiết.
+- Đợt 4 — Bắt đầu dựng demo độc lập gốc TemplateVid cho nhóm `vidai` (`Kể Chuyện Như Phim`): nâng `san-khau-giay` (Canvas 2D, `9:16` & `16:9`) từ `shared_preview` lên `standalone_verified` và dựng mới `sach-giay-bat-3d` (Three.js 3D sách bật, `16:9` & `9:16`), cả hai hỗ trợ đổi chủ đề qua JSON và giữ `approvalStatus: "pending_review"`.
+
 ## [1.0.0] - 2026-12-29
 
 ### Thêm mới
@@ -11,7 +21,7 @@ Mọi thay đổi đáng chú ý của [Bihn29/TemplateVid](https://github.com/B
 - Skill chính `skills/templatevid/` hỗ trợ AI có khả năng đọc Skill và chạy mã tạo video từ một câu yêu cầu, hỗ trợ chọn mẫu (`--template`) và dừng duyệt kịch bản, khung mẫu (`--review`).
 - Danh mục 239 hồ sơ hướng dẫn phong cách: 106 mẫu theo chủ đề (`app/catalog/danh-sach.json`, `skills/index.json`) và 133 phong cách bổ sung bao gồm ba biến thể (`skills/templatevid/catalog.json`), tra cứu chung qua `skills/templatevid/templates.json`, `references/` và 239 cấu hình JSON trong `styles/`.
 - Trình điều phối `skills/templatevid/scripts/run.py` với các lệnh `setup`, `check`, `find`, `review`, `render` kết hợp Canvas/Three.js, Playwright Core và FFmpeg để xuất MP4 vào `outputs/`.
-- Bộ xử lý giọng đọc & SFX thủ tục `skills/templatevid/scripts/audio.py` (tự căn mốc cảnh, ducking dưới giọng đọc, kiểm thử trong `skills/test_audio.py`) và bộ kiểm tra bố cục `skills/templatevid/scripts/layout.cjs` (`layout.test.cjs`).
+- Bộ xử lý giọng đọc & SFX thủ tục `skills/templatevid/scripts/audio.py` (tự căn mốc cảnh, hạ mức SFX dưới giọng đọc, kiểm thử trong `skills/test_audio.py`) và bộ kiểm tra bố cục `skills/templatevid/scripts/layout.cjs` (`layout.test.cjs`).
 - Máy chủ MCP chỉ đọc `skills/templatevid/scripts/mcp_server.py` (thuần Python stdlib, tìm kiếm tiếng Việt có/không dấu gồm `đ/Đ`, kiểm thử trong `skills/test_mcp.py`).
 - Kịch bản ví dụ `skills/templatevid/scripts/examples/titan.json` (hình và phụ đề, không kèm thu âm) cùng tài liệu hướng dẫn dựng `RENDER.md`.
 - Thư viện giao diện cục bộ trên `127.0.0.1` (`app/library.py`, `app/Mo-TemplateVid.pyw`, `app/samples.py`, `app/packs.py`, `app/ui/`) để duyệt mẫu, nhập video tham chiếu trên máy, sao chép lệnh/Skill lẻ và đóng gói ZIP Skill sạch (`validate_public_zip`).

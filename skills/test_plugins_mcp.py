@@ -18,9 +18,12 @@ def _validate_manifest_set(repo_root: Path) -> list[str]:
     manifest_paths = (
         ("plugin.json", repo_root / "plugin.json"),
         (".claude-plugin/plugin.json", repo_root / ".claude-plugin" / "plugin.json"),
+        (".claude-plugin/marketplace.json", repo_root / ".claude-plugin" / "marketplace.json"),
         (".cursor-plugin/plugin.json", repo_root / ".cursor-plugin" / "plugin.json"),
+        ("package.json", repo_root / "package.json"),
         ("mcp_config.json", repo_root / "mcp_config.json"),
     )
+    versions: dict[str, str] = {}
     for label, path in manifest_paths:
         if not path.is_file():
             errors.append(f"Missing manifest: {label}")
@@ -43,22 +46,46 @@ def _validate_manifest_set(repo_root: Path) -> list[str]:
                 errors.append(f"{label}: missing mcp_server.py path in args")
             if not (repo_root / "skills" / "templatevid" / "scripts" / "mcp_server.py").is_file():
                 errors.append(f"{label}: target mcp_server.py does not exist")
+        elif label == ".claude-plugin/marketplace.json":
+            plugins = doc.get("plugins")
+            if not isinstance(plugins, list) or not any(
+                isinstance(p, dict) and p.get("name") == "templatevid" and p.get("source") == "./"
+                for p in plugins
+            ):
+                errors.append(f"{label}: missing templatevid plugin entry with source './'")
         else:
             if doc.get("name") != "templatevid":
                 errors.append(f"{label}: expected name='templatevid', got {doc.get('name')!r}")
-            if not isinstance(doc.get("version"), str) or not doc["version"].strip():
+            ver = doc.get("version")
+            if not isinstance(ver, str) or not ver.strip():
                 errors.append(f"{label}: missing version")
+            else:
+                versions[label] = ver.strip()
             if label == "plugin.json":
                 logo = doc.get("logo")
                 if not isinstance(logo, str) or not (repo_root / logo).is_file():
                     errors.append(f"{label}: logo file missing ({logo!r})")
             if label == ".claude-plugin/plugin.json":
+                if doc.get("skills") != "./skills/":
+                    errors.append(f"{label}: expected skills='./skills/', got {doc.get('skills')!r}")
                 srv = ((doc.get("mcpServers") or {}).get("templatevid")) or {}
                 args = srv.get("args") or []
                 if not any(isinstance(a, str) and "${CLAUDE_PLUGIN_ROOT}/skills/templatevid/scripts/mcp_server.py" in a for a in args):
                     errors.append(f"{label}: missing CLAUDE_PLUGIN_ROOT mcp_server.py path")
                 if not (repo_root / "skills" / "templatevid" / "scripts" / "mcp_server.py").is_file():
                     errors.append(f"{label}: target mcp_server.py does not exist")
+            if label == ".cursor-plugin/plugin.json":
+                if doc.get("skills") != ["./skills/templatevid"]:
+                    errors.append(f"{label}: expected skills=['./skills/templatevid'], got {doc.get('skills')!r}")
+
+    if len(set(versions.values())) > 1:
+        errors.append(f"Version mismatch across manifests: {versions}")
+    mcp_srv_path = repo_root / "skills" / "templatevid" / "scripts" / "mcp_server.py"
+    if mcp_srv_path.is_file() and versions:
+        import re as _re
+        m = _re.search(r'^SERVER_VERSION\s*=\s*"([^"]+)"', mcp_srv_path.read_text(encoding="utf-8-sig"), _re.M)
+        if m and any(v != m.group(1) for v in versions.values()):
+            errors.append(f"Manifest versions {versions} do not match mcp_server.SERVER_VERSION ({m.group(1)!r})")
     return errors
 
 
@@ -73,12 +100,16 @@ class TestPluginsAndTempInstallMCP(unittest.TestCase):
             (fake / ".claude-plugin").mkdir()
             (fake / ".cursor-plugin").mkdir()
             (fake / "plugin.json").write_text(json.dumps({"name": "wrong", "version": "0.1.0", "logo": "nope.svg"}), encoding="utf-8")
-            (fake / ".claude-plugin" / "plugin.json").write_text(json.dumps({"name": "templatevid", "version": "0.1.0"}), encoding="utf-8")
+            (fake / ".claude-plugin" / "plugin.json").write_text(json.dumps({"name": "templatevid", "version": "0.2.0"}), encoding="utf-8")
             (fake / ".cursor-plugin" / "plugin.json").write_text("{bad json", encoding="utf-8")
             (fake / "mcp_config.json").write_text(json.dumps({"mcpServers": {"templatevid": {"command": "badcmd", "args": []}}}), encoding="utf-8")
 
             errs = _validate_manifest_set(fake)
-            self.assertGreaterEqual(len(errs), 5)
+            joined = "\n".join(errs)
+            self.assertIn("Missing manifest: .claude-plugin/marketplace.json", joined)
+            self.assertIn("Missing manifest: package.json", joined)
+            self.assertIn("Version mismatch across manifests", joined)
+            self.assertGreaterEqual(len(errs), 8)
 
     def test_temp_dual_install_find_and_mcp_stdio(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -134,7 +165,10 @@ class TestPluginsAndTempInstallMCP(unittest.TestCase):
                 self.assertEqual(rc, 0, err)
                 self.assertEqual(err, "")
                 self.assertEqual(r_init["result"]["serverInfo"]["name"], "templatevid")
-                self.assertEqual([t["name"] for t in r_tools["result"]["tools"]], ["search_templates", "get_template"])
+                self.assertEqual(
+                    [t["name"] for t in r_tools["result"]["tools"]],
+                    ["search_templates", "get_template", "list_demos", "open_templatevid_studio"],
+                )
                 self.assertEqual(json.loads(r_search["result"]["content"][0]["text"])["results"][0]["id"], "bds-do-thi-toi")
                 tpl = json.loads(r_get["result"]["content"][0]["text"])
                 self.assertEqual(tpl["style"]["duration"], 30)

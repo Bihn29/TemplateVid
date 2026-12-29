@@ -41,11 +41,15 @@ jobs:
             choco install ffmpeg -y --no-progress
           }
 
+      - name: Check core files are tracked in Git (clean-clone guard)
+        run: |
+          python -B -X utf8 -c "import subprocess, json; tracked = set(subprocess.check_output(['git','ls-files']).decode('utf-8').splitlines()); req = ['package.json','plugin.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.cursor-plugin/plugin.json','skills/templatevid/demos.json','skills/templatevid/demos/LICENSE','skills/templatevid/guides/dao-dien.md','skills/templatevid/guides/hook-tieng-viet.md','skills/templatevid/guides/demo-doc-lap-va-kiem-ke.md','skills/templatevid/scripts/demos.py','skills/templatevid/scripts/subtitles.py','skills/templatevid/scripts/storyboard.py','skills/templatevid/scripts/thumbnail.py','skills/templatevid/scripts/narrate_edge.py','skills/templatevid/scripts/core/runtime/reflow.js','skills/templatevid/scripts/core/runtime/cinema.js','skills/templatevid/scripts/core/runtime/cinema-fx.js','skills/templatevid/scripts/core/runtime/glb-loader.js','skills/templatevid/scripts/core/runtime/primitives.js','skills/templatevid/scripts/core/runtime/shaders.js','skills/templatevid/scripts/core/runtime/sketch-fx.js']; missing = [p for p in req if p not in tracked]; assert not missing, f'Untracked required files: {missing}'; [json.load(open(p, encoding='utf-8-sig')) for p in req[:5]]; print('Clean-clone tracking OK:', len(req), 'core files')"
+
       - name: Check catalog and public ZIP integrity
         run: python -B -X utf8 skills/check.py
 
       - name: Run Python unit and integration tests
-        run: python -B -X utf8 -m unittest -v skills/test_validate_styles.py skills/test_qa.py skills/test_plugins_mcp.py skills/test_mcp.py skills/test_audio.py skills/test_install.py skills/test_edge_voice.py skills/test_p1_subtitles.py skills/test_p1_audio_loudnorm.py skills/test_p1_storyboard_thumb.py
+        run: python -B -X utf8 -m unittest -v skills/test_validate_styles.py skills/test_qa.py skills/test_plugins_mcp.py skills/test_mcp.py skills/test_audio.py skills/test_install.py skills/test_edge_voice.py skills/test_p1_subtitles.py skills/test_p1_audio_loudnorm.py skills/test_p1_storyboard_thumb.py skills/test_p2_demos.py skills/test_p2_audio_thumb_pack.py
 
       - name: Render real offline MP4 fixture (Linux)
         if: runner.os == 'Linux'

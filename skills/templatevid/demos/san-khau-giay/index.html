@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sân Khấu Giấy · TemplateVid</title>
+</head>
+<body>
+<script type="module">
+/* MIT License
+ *
+ * Copyright (c) 2026 Bihn29 (TemplateVid)
+ * Uses MIT runtime modules from explainer-video (Copyright 2026 Crazy Mei).
+ * See scripts/core/LICENSE and THIRD_PARTY_NOTICES.md.
+ */
+import { ExplainerStage } from '/core/runtime/stage.js';
+import { clamp, lerp, smoothstep, smootherstep } from '/core/runtime/motion.js';
+
+const DEFAULT_DURATION = 20;
+const DEFAULT_TITLE = 'QUẠ VÀ BÌNH NƯỚC';
+const DEFAULT_CUES = [
+  [0.0, 'Quạ khát lắm.', 'khát'],
+  [2.3, 'Nước ở ngay đây, sao chẳng uống được?', 'uống'],
+  [5.0, 'Dưới chân có mấy viên sỏi.', 'sỏi'],
+  [8.0, 'Nó thả từng viên vào bình.', 'bình'],
+  [10.5, 'Từng tiếng tõm vang lên.', 'tõm'],
+  [12.0, 'Nước cứ dâng dần lên!', 'dâng'],
+  [15.0, 'Giờ thì quạ đã uống được rồi.', 'uống'],
+  [17.6, 'Kiên trì sẽ mở ra lối đi.', 'Kiên trì'],
+];
+
+const stage = new ExplainerStage({
+  id: 'san-khau-giay',
+  title: 'Sân Khấu Giấy · TemplateVid',
+  duration: DEFAULT_DURATION,
+  fps: 30,
+  aspect: '9:16',
+  bg: '#160E0D',
+  events: [
+    { t: 0.4, sfx: 'paper' },
+    { t: 5.1, sfx: 'pop' },
+    { t: 9.0, sfx: 'pop' },
+    { t: 11.0, sfx: 'pop' },
+    { t: 13.0, sfx: 'pop' },
+    { t: 19.5, sfx: 'paper' },
+  ],
+});
+
+// Build deterministic offscreen paper-grain texture once (zero shimmer between frames).
+function createPaperGrain(seed = 2026) {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext('2d');
+  let s = seed >>> 0;
+  const rand = () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+  g.fillStyle = '#FFFFFF';
+  g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 4200; i++) {
+    const x = rand() * 256;
+    const y = rand() * 256;
+    const v = rand() > 0.5 ? 'rgba(85,55,35,0.045)' : 'rgba(255,244,214,0.09)';
+    g.fillStyle = v;
+    g.fillRect(x, y, 1 + rand() * 2, 1 + rand() * 1.5);
+  }
+  for (let i = 0; i < 160; i++) {
+    const x = rand() * 256;
+    const y = rand() * 256;
+    const len = 6 + rand() * 14;
+    const ang = rand() * Math.PI * 2;
+    g.strokeStyle = rand() > 0.45 ? 'rgba(110,72,40,0.055)' : 'rgba(255,250,236,0.08)';
+    g.lineWidth = 0.7;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+    g.stroke();
+  }
+  return c;
+}
+
+const paperTile = createPaperGrain(202604);
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function lerpHex(a, b, t) {
+  const ca = hexToRgb(a);
+  const cb = hexToRgb(b);
+  const k = clamp(t, 0, 1);
+  return `rgb(${Math.round(lerp(ca[0], cb[0], k))},${Math.round(lerp(ca[1], cb[1], k))},${Math.round(lerp(ca[2], cb[2], k))})`;
+}
+
+function getConfig() {
+  const proj = (window.TV && window.TV.project) || {};
+  const rawTitle = typeof proj.stageTitle === 'string' && proj.stageTitle.trim()
+    ? proj.stageTitle.trim().normalize('NFC')
+    : DEFAULT_TITLE;
+  let cues = DEFAULT_CUES;
+  if (Array.isArray(proj.cues) && proj.cues.length > 0) {
+    const normalized = proj.cues
+      .map((item) => {
+        if (Array.isArray(item) && item.length >= 2) {
+          return [Number(item[0]) || 0, String(item[1]).normalize('NFC'), item[2] ? String(item[2]).normalize('NFC') : ''];
+        }
+        if (item && typeof item === 'object' && item.text) {
+          return [Number(item.start ?? item.t ?? 0) || 0, String(item.text).normalize('NFC'), item.highlight ? String(item.highlight).normalize('NFC') : ''];
+        }
+        return null;
+      })
+      .filter(Boolean);
+    if (normalized.length > 0) {
+      normalized.sort((a, b) => a[0] - b[0]);
+      cues = normalized;
+    }
+  }
+  return { title: rawTitle, cues };
+}
+
+function drawOval(ctx, x, y, rx, ry, color, rot = 0) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawPoly(ctx, color, pts) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(pts[0], pts[1]);
+  for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawCardboardTree(ctx, x, y, scale, tint, shadowAlpha = 0.25) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  // Drop shadow down-right
+  ctx.fillStyle = `rgba(22,14,13,${shadowAlpha})`;
+  ctx.beginPath();
+  ctx.moveTo(4, -56);
+  ctx.lineTo(25, -16);
+  ctx.lineTo(18, -16);
+  ctx.lineTo(29, 0);
+  ctx.lineTo(-16, 0);
+  ctx.lineTo(-8, -16);
+  ctx.lineTo(-14, -16);
+  ctx.closePath();
+  ctx.fill();
+  // Trunk
+  ctx.fillStyle = '#4A2B1D';
+  ctx.fillRect(-4, -14, 8, 16);
+  // 3 layered cardboard canopy triangles
+  drawPoly(ctx, tint, [0, -38, 24, -10, -24, -10]);
+  drawPoly(ctx, tint, [0, -54, 19, -27, -19, -27]);
+  drawPoly(ctx, lerpHex(tint, '#FFF0CC', 0.14), [0, -64, 13, -43, -13, -43]);
+  // Crisp cut-paper rim highlight
+  ctx.strokeStyle = 'rgba(255,240,204,0.22)';
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  ctx.moveTo(0, -64);
+  ctx.lineTo(-13, -43);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawWingLantern(ctx, x, y, t, phase) {
+  const sway = Math.sin(t * 1.45 + phase) * 0.05;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(sway);
+  ctx.strokeStyle = '#E3B757';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(0, -22);
+  ctx.lineTo(0, 0);
+  ctx.stroke();
+  // Warm glow halo
+  const glow = ctx.createRadialGradient(0, 12, 2, 0, 12, 28);
+  glow.addColorStop(0, 'rgba(255,220,126,0.42)');
+  glow.addColorStop(1, 'rgba(255,220,126,0)');
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(0, 12, 28, 0, Math.PI * 2);
+  ctx.fill();
+  // Lantern body
+  drawOval(ctx, 0, 12, 10, 12, '#B32A20');
+  drawOval(ctx, 0, 12, 6, 11, '#DC4A2C');
+  ctx.fillStyle = '#46251C';
+  ctx.fillRect(-5, -1, 10, 3);
+  ctx.fillRect(-4, 22, 8, 2.5);
+  ctx.fillStyle = '#E3B757';
+  ctx.fillRect(-1.5, 24.5, 3, 6);
+  ctx.restore();
+}
+
+function drawCrowAndPitcher(ctx, t) {
+  // Subtle stage drop shadow pool beneath actors
+  drawOval(ctx, 10, 299, 108, 8.5, 'rgba(22,14,13,0.42)');
+
+  const drops = [9.0, 11.0, 13.0];
+  const waterUnits = drops.reduce((s, x) => s + smoothstep(x + 0.35, x + 0.85, t), 0);
+
+  // Discovery golden aura behind pebbles (t = 5..7.6)
+  const pebbleAura = smoothstep(5.05, 5.4, t) * (1 - smoothstep(6.2, 7.6, t));
+  if (pebbleAura > 0.01) {
+    const grad = ctx.createRadialGradient(-24, 288, 4, -24, 288, 42);
+    grad.addColorStop(0, `rgba(255,232,145,${0.72 * pebbleAura})`);
+    grad.addColorStop(1, 'rgba(255,232,145,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(-24, 288, 42, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Discovery aura behind rising water (t = 12..14.6)
+  const waterAura = smoothstep(12.1, 12.45, t) * (1 - smoothstep(13.2, 14.8, t));
+  if (waterAura > 0.01) {
+    const grad = ctx.createRadialGradient(54, 246, 6, 54, 246, 62);
+    grad.addColorStop(0, `rgba(255,232,150,${0.62 * waterAura})`);
+    grad.addColorStop(1, 'rgba(255,232,150,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(54, 246, 62, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Clay pitcher cardboard drop shadow (down-right)
+  drawOval(ctx, 59, 260, 34, 42, 'rgba(22,14,13,0.32)');
+  ctx.fillStyle = 'rgba(22,14,13,0.28)';
+  ctx.fillRect(38, 213, 42, 48);
+
+  // Clay pitcher body
+  drawOval(ctx, 54, 257, 34, 42, '#993E26');
+  drawOval(ctx, 44, 254, 14, 34, '#B55233', -0.1);
+  ctx.fillStyle = '#993E26';
+  ctx.fillRect(33, 209, 42, 48);
+  ctx.fillStyle = '#B55233';
+  ctx.fillRect(36, 212, 14, 42);
+  // Pitcher neck rim
+  drawOval(ctx, 54, 209, 27, 7.5, '#CE6940');
+  drawOval(ctx, 54, 208, 21.5, 4.5, '#48261F');
+  // Subtle decorative clay bands
+  ctx.fillStyle = '#E3B757';
+  ctx.fillRect(33, 215, 42, 2.2);
+
+  // Cutaway glass window showing interior clay & rising teal water
+  ctx.save();
+  drawRoundRect(ctx, 38, 219, 32, 65, 6);
+  ctx.fillStyle = '#F2B97A';
+  ctx.fill();
+  ctx.clip();
+  const waterH = 13 + waterUnits * 17.5;
+  const waterTop = 284 - waterH;
+  ctx.fillStyle = '#408591';
+  ctx.fillRect(38, waterTop, 32, waterH + 4);
+  // Water meniscus highlight
+  const wave = Math.sin(t * 5.2) * 1.1;
+  ctx.fillStyle = '#7ED2D9';
+  ctx.fillRect(38, waterTop + wave * 0.4, 32, 3.2);
+  // Splash rings right after each pebble lands
+  drops.forEach((u) => {
+    const dt = t - (u + 0.42);
+    if (dt >= 0 && dt < 0.75) {
+      const k = dt / 0.75;
+      ctx.strokeStyle = `rgba(255,248,214,${(1 - k) * 0.85})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(54, waterTop + 2, 3 + k * 13, 1.5 + k * 4.5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  });
+  ctx.restore();
+  // Window rim stroke
+  ctx.strokeStyle = '#5F2618';
+  ctx.lineWidth = 1.6;
+  drawRoundRect(ctx, 38, 219, 32, 65, 6);
+  ctx.stroke();
+
+  // Three pebbles (sit on floor -> carried in arc -> drop inside cutaway window)
+  for (let i = 0; i < 3; i++) {
+    const u = drops[i];
+    const startX = -26 + i * 14;
+    if (t < u) {
+      const lift = smoothstep(u - 0.9, u - 0.12, t);
+      const arc = Math.sin(Math.PI * lift) * 14;
+      const px = lerp(startX, 54, lift);
+      const py = lerp(296, 202, lift) - arc;
+      drawOval(ctx, px + 2, py + 2.5, 7, 4.5, 'rgba(22,14,13,0.28)');
+      drawOval(ctx, px, py, 7, 5, t >= 5 && t < 8.6 ? '#F4DCB6' : '#9E7D6A');
+      drawOval(ctx, px - 1.5, py - 1.5, 2.5, 1.5, 'rgba(255,248,225,0.45)');
+    } else {
+      const fall = smoothstep(u, u + 0.52, t);
+      const py = lerp(202, 277 - i * 6.5, fall);
+      drawOval(ctx, 54 + (i - 1) * 5, py, 6, 4.6, '#655049');
+    }
+  }
+
+  // Articulated crow puppet
+  const dip = smoothstep(1.0, 2.0, t) - smoothstep(3.0, 4.0, t)
+    + smoothstep(15.0, 16.0, t) - smoothstep(17.1, 17.9, t);
+  const reach = smoothstep(7.6, 8.15, t) - smoothstep(17.0, 18.0, t);
+  const walkBob = Math.abs(Math.sin(t * 9.5)) * 2.8 * (smoothstep(7.5, 7.65, t) * (1 - smoothstep(8.15, 8.3, t)));
+  const crowX = -56 + 48 * reach - 11 * dip * reach;
+  const crowY = 286 + 5 * dip * reach - walkBob;
+  const crowRot = 0.16 * dip
+    + 0.34 * (smoothstep(5.0, 5.9, t) - smoothstep(7.0, 7.55, t))
+    + 0.40 * Math.sin(Math.PI * smoothstep(18.0, 19.3, t));
+
+  ctx.save();
+  ctx.translate(crowX, crowY);
+  ctx.rotate(crowRot);
+  // Subtle puppet shadow
+  ctx.save();
+  ctx.translate(4, 3);
+  drawOval(ctx, -4, -48, 28, 42, 'rgba(22,14,13,0.28)', 0.3);
+  drawOval(ctx, 9, -91, 24, 24, 'rgba(22,14,13,0.28)');
+  ctx.restore();
+
+  // Legs (jointed pins)
+  for (const lx of [-10, 8]) {
+    ctx.fillStyle = '#241627';
+    ctx.fillRect(lx, -23, 3.2, 28);
+    ctx.fillRect(lx - 2, 3, 9, 2.5);
+  }
+  // Tail feathers
+  drawPoly(ctx, '#17192A', [-12, -58, -68, -22, -23, -25]);
+  // Torso
+  drawOval(ctx, -4, -48, 28, 42, '#17192A', 0.3);
+  // Neck & head
+  drawOval(ctx, 9, -91, 24, 24, '#17192A');
+  // Brass neck joint rivet (paper puppet detail)
+  drawOval(ctx, 3, -72, 2.4, 2.4, '#E3B757');
+  // Golden beak (opens briefly when releasing pebble)
+  const beakOpen = drops.some((u) => t >= u - 0.12 && t <= u + 0.18) ? 3.5 : 0;
+  drawPoly(ctx, '#FCB23E', [24, -96, 61, -86 - beakOpen * 0.35, 26, -86]);
+  drawPoly(ctx, '#DE8D24', [25, -86, 56, -79 + beakOpen, 25, -78]);
+  // Eye
+  drawOval(ctx, 16, -96, 6.2, 6.2, '#FFF1BA');
+  drawOval(ctx, 18.2, -96, 3.1, 4.1, '#17192A');
+  // Articulated wing with brass shoulder pin
+  const wingFlap = 0.9 + 0.08 * Math.sin(t * 3.8) + 0.18 * Math.sin(Math.PI * smoothstep(15.8, 17.0, t));
+  drawOval(ctx, -14, -50, 17, 34, '#343452', wingFlap);
+  drawOval(ctx, -9, -63, 2.5, 2.5, '#E3B757');
+  ctx.restore();
+}
+
+function drawCaptionSegments(ctx, line, cx, cy, highlightWord, fontSize, fontSpec) {
+  ctx.font = fontSpec;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+
+  const segments = [];
+  if (highlightWord && line.includes(highlightWord)) {
+    const idx = line.indexOf(highlightWord);
+    const before = line.slice(0, idx);
+    const mid = line.slice(idx, idx + highlightWord.length);
+    const after = line.slice(idx + highlightWord.length);
+    if (before) segments.push({ text: before, color: '#1B1412' });
+    if (mid) segments.push({ text: mid, color: '#A61D17' });
+    if (after) segments.push({ text: after, color: '#1B1412' });
+  } else {
+    segments.push({ text: line, color: '#1B1412' });
+  }
+
+  let totalW = 0;
+  for (const seg of segments) {
+    seg.w = ctx.measureText(seg.text).width;
+    totalW += seg.w;
+  }
+
+  let x = cx - totalW / 2;
+  for (const seg of segments) {
+    ctx.fillStyle = seg.color;
+    ctx.fillText(seg.text, x, cy);
+    x += seg.w;
+  }
+}
+
+function wrapLines(ctx, text, maxW, fontSpec) {
+  ctx.font = fontSpec;
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines = [];
+  for (const w of words) {
+    if (lines.length === 0) {
+      lines.push(w);
+    } else {
+      const candidate = lines[lines.length - 1] + ' ' + w;
+      if (ctx.measureText(candidate).width <= maxW) {
+        lines[lines.length - 1] = candidate;
+      } else {
+        lines.push(w);
+      }
+    }
+  }
+  return lines.slice(0, 2);
+}
+
+function renderFrame(t, st) {
+  const ctx = st.ctx;
+  const W = st.W;
+  const H = st.H;
+  const wide = !st.isPortrait;
+  const cfg = getConfig();
+
+  // Compute uniform scale (scaleX === scaleY) so puppets never distort in 9:16 or 16:9
+  const unit = wide ? H / 360 : W / 315;
+  const logicalW = W / unit;
+  const logicalH = H / unit;
+
+  ctx.save();
+  ctx.scale(unit, unit);
+
+  // Dark theater background
+  ctx.fillStyle = '#160E0D';
+  ctx.fillRect(0, 0, logicalW, logicalH);
+
+  // Center X axis at 0
+  ctx.translate(logicalW / 2, 0);
+
+  // Stage geometry tailored per aspect ratio
+  const apertureHalfW = wide ? 290 : 146;
+  const plaqueY = wide ? 8 : 22;
+  const plaqueH = wide ? 26 : 30;
+  const stageTopY = plaqueY + plaqueH;
+  const skyBottomY = wide ? 216 : 268;
+  const floorBottomY = wide ? 274 : 338;
+  const apronH = wide ? 12 : 16;
+
+  // Sky mood gradient across 5 acts
+  let skyTop = '#D97B48';
+  let skyBot = '#FFE8A7';
+  if (t >= 4.7 && t < 8.3) {
+    const k = smoothstep(4.7, 5.4, t) * (1 - smoothstep(7.6, 8.3, t));
+    skyTop = lerpHex('#D97B48', '#4F8F92', k);
+    skyBot = lerpHex('#FFE8A7', '#F2E7BE', k);
+  } else if (t >= 14.7) {
+    const k = smoothstep(14.7, 16.0, t);
+    skyTop = lerpHex('#D97B48', '#B86A42', k);
+    skyBot = lerpHex('#FFE8A7', '#FFF1BD', k);
+  }
+
+  // Stage backdrop aperture
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(-apertureHalfW, stageTopY, apertureHalfW * 2, floorBottomY - stageTopY);
+  ctx.clip();
+
+  const skyGrad = ctx.createLinearGradient(0, stageTopY, 0, skyBottomY);
+  skyGrad.addColorStop(0, skyTop);
+  skyGrad.addColorStop(1, skyBot);
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(-apertureHalfW, stageTopY, apertureHalfW * 2, skyBottomY - stageTopY + 12);
+
+  // Paper sun disc
+  const sunX = wide ? 92 : 60;
+  const sunY = lerp(wide ? 92 : 124, wide ? 78 : 108, smoothstep(0, 20, t));
+  drawOval(ctx, sunX + 3, sunY + 3, wide ? 26 : 33, wide ? 26 : 33, 'rgba(130,68,38,0.16)');
+  drawOval(ctx, sunX, sunY, wide ? 26 : 33, wide ? 26 : 33, '#FFE8AA');
+
+  // Layered paper-cut hills (3 depths with subtle rim lighting)
+  const hillBase = skyBottomY + 16;
+  const hillCols = ['#AC7351', '#626E50', '#344939'];
+  for (let j = 0; j < 3; j++) {
+    const count = wide ? 5 : 3;
+    for (let i = -count; i <= count; i++) {
+      const hx = i * 116 + j * 42;
+      const rx = wide ? 124 : 128;
+      const ry = (wide ? 62 : 76) + 22 * Math.cos(i * 2.7 + j);
+      drawOval(ctx, hx + 3, hillBase + 3, rx, ry, 'rgba(22,14,13,0.16)');
+      drawOval(ctx, hx, hillBase, rx, ry, hillCols[j]);
+    }
+  }
+
+  // Extra layered cardboard pines & lanterns in the wide 16:9 wings
+  if (wide) {
+    drawCardboardTree(ctx, -236, skyBottomY + 2, 1.08, '#2C4233');
+    drawCardboardTree(ctx, -196, skyBottomY + 4, 0.85, '#4A6144');
+    drawCardboardTree(ctx, -158, skyBottomY + 6, 0.68, '#5E754D');
+    drawCardboardTree(ctx, 232, skyBottomY + 2, 1.12, '#2C4233');
+    drawCardboardTree(ctx, 190, skyBottomY + 4, 0.82, '#4A6144');
+    drawCardboardTree(ctx, 156, skyBottomY + 6, 0.66, '#5E754D');
+    drawWingLantern(ctx, -225, stageTopY + 24, t, 0.2);
+    drawWingLantern(ctx, -162, stageTopY + 18, t, 1.8);
+    drawWingLantern(ctx, 224, stageTopY + 24, t, 3.1);
+    drawWingLantern(ctx, 160, stageTopY + 18, t, 4.4);
+  } else {
+    // Subtle corner cardboard trees flanking the narrow portrait frame
+    drawCardboardTree(ctx, -126, skyBottomY + 4, 0.72, '#344939');
+    drawCardboardTree(ctx, 128, skyBottomY + 4, 0.68, '#344939');
+  }
+
+  // Wooden stage floor with perspective planks
+  const floorTopY = skyBottomY - 2;
+  ctx.fillStyle = '#A35431';
+  ctx.fillRect(-apertureHalfW, floorTopY, apertureHalfW * 2, floorBottomY - floorTopY);
+  const plankCount = wide ? 14 : 9;
+  for (let i = -plankCount; i <= plankCount; i++) {
+    drawPoly(ctx, '#5E2D23', [i * 30, floorTopY, i * 44, floorBottomY, i * 44 + 1.8, floorBottomY]);
+  }
+  const seamCount = 3;
+  for (let k = 1; k <= seamCount; k++) {
+    const sy = lerp(floorTopY, floorBottomY, k / (seamCount + 1));
+    ctx.fillStyle = 'rgba(70,37,28,0.65)';
+    ctx.fillRect(-apertureHalfW, sy, apertureHalfW * 2, 1.1);
+  }
+
+  // Actors (uniformly scaled around the exact floor anchor so zero distortion occurs!)
+  ctx.save();
+  const actorScale = wide ? 0.80 : 1.0;
+  const actorAnchorY = wide ? floorBottomY - 12 : floorBottomY - 6;
+  ctx.translate(0, actorAnchorY - 299 * actorScale);
+  ctx.scale(actorScale, actorScale);
+  drawCrowAndPitcher(ctx, t);
+  ctx.restore();
+
+  // Warm pleated red theater curtains closing/opening between acts (0.35s transitions)
+  const actCuts = [5, 8, 12, 15];
+  const shut = Math.max(
+    1 - smoothstep(0.0, 0.45, t),
+    smoothstep(19.45, 19.9, t),
+    ...actCuts.map((c) => 1 - smoothstep(0.08, 0.42, Math.abs(t - c)))
+  );
+  const pleatColors = ['#67131A', '#8D181F', '#B43229', '#7A151A'];
+  const edgePad = wide ? 44 : 26;
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.scale(side, 1);
+    const innerEdge = (apertureHalfW - edgePad) * (1 - shut);
+    const curtainW = apertureHalfW - innerEdge;
+    const numPleats = wide ? 18 : 14;
+    const pw = curtainW / numPleats;
+    for (let i = 0; i < numPleats; i++) {
+      ctx.fillStyle = pleatColors[i % pleatColors.length];
+      ctx.fillRect(innerEdge + pw * i, stageTopY, pw + 0.8, floorBottomY - stageTopY);
+    }
+    // Gold vertical curtain trim
+    ctx.fillStyle = '#E3B757';
+    ctx.fillRect(innerEdge, stageTopY, 2.2, floorBottomY - stageTopY);
+    ctx.restore();
+  }
+
+  // Deterministic paper-grain overlay inside the proscenium stage
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.globalAlpha = 0.28;
+  const pat = ctx.createPattern(paperTile, 'repeat');
+  if (pat) {
+    ctx.fillStyle = pat;
+    ctx.fillRect(-apertureHalfW, stageTopY, apertureHalfW * 2, floorBottomY - stageTopY);
+  }
+  ctx.restore();
+
+  // Gentle vignette keeping attention in center stage
+  const vig = ctx.createRadialGradient(0, (stageTopY + floorBottomY) * 0.5, apertureHalfW * 0.45, 0, (stageTopY + floorBottomY) * 0.5, apertureHalfW * 1.15);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(22,14,13,0.46)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(-apertureHalfW, stageTopY, apertureHalfW * 2, floorBottomY - stageTopY);
+
+  ctx.restore(); // end aperture clip
+
+  // Outer carved wood side posts
+  const postW = wide ? 22 : 12;
+  ctx.fillStyle = '#46251C';
+  ctx.fillRect(-apertureHalfW - postW, stageTopY - 2, postW + 1, floorBottomY - stageTopY + apronH + 4);
+  ctx.fillRect(apertureHalfW - 1, stageTopY - 2, postW + 1, floorBottomY - stageTopY + apronH + 4);
+  ctx.fillStyle = '#E3B757';
+  ctx.fillRect(-apertureHalfW - 1.5, stageTopY, 1.8, floorBottomY - stageTopY);
+  ctx.fillRect(apertureHalfW - 0.3, stageTopY, 1.8, floorBottomY - stageTopY);
+
+  // Wooden title plaque
+  ctx.fillStyle = '#46251C';
+  ctx.fillRect(-apertureHalfW - postW, plaqueY, (apertureHalfW + postW) * 2, plaqueH);
+  ctx.fillStyle = '#E3B757';
+  ctx.fillRect(-apertureHalfW - postW, plaqueY + plaqueH - 2, (apertureHalfW + postW) * 2, 2);
+  ctx.font = `700 ${wide ? 12.5 : 14}px "Segoe UI", Arial, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#FFF0CC';
+  ctx.fillText(cfg.title, 0, plaqueY + plaqueH * 0.5);
+
+  // Stage apron & 9 glowing footlights
+  ctx.fillStyle = '#46251C';
+  ctx.fillRect(-apertureHalfW - postW, floorBottomY, (apertureHalfW + postW) * 2, apronH);
+  const footY = floorBottomY + apronH * 0.5;
+  ctx.save();
+  for (let i = -4; i <= 4; i++) {
+    const fx = (i * (apertureHalfW * 0.9)) / 4;
+    const glow = ctx.createRadialGradient(fx, footY, 0.5, fx, footY, wide ? 14 : 18);
+    glow.addColorStop(0, 'rgba(255,236,166,0.65)');
+    glow.addColorStop(1, 'rgba(255,236,166,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(fx, footY, wide ? 14 : 18, 0, Math.PI * 2);
+    ctx.fill();
+    drawOval(ctx, fx, footY, wide ? 4.5 : 5, wide ? 2.4 : 3, '#FFEDA9');
+  }
+  ctx.restore();
+
+  // Audience silhouettes (front row reacts subtly at t = 12.2..13.6s)
+  const audienceStartY = floorBottomY + apronH + (wide ? 22 : 30);
+  const rows = wide ? 2 : 4;
+  const rowStep = wide ? 26 : 44;
+  const cheer = Math.sin(t * 14) * 2.5 * smoothstep(12.2, 12.45, t) * (1 - smoothstep(13.2, 13.7, t));
+  const halfCols = wide ? 11 : 6;
+  for (let r = 0; r < rows; r++) {
+    for (let i = -halfCols; i <= halfCols; i++) {
+      const ax = i * (wide ? 30 : 32) + (r % 2) * 14;
+      const ay = audienceStartY + r * rowStep + (r === 0 ? cheer * ((i & 1) ? 1 : -0.6) : 0);
+      drawOval(ctx, ax, ay, wide ? 11 : 13, wide ? 11 : 14, r === 0 ? '#241614' : '#150C0B');
+      drawOval(ctx, ax, ay + (wide ? 24 : 31), wide ? 16 : 19, wide ? 18 : 23, r === 0 ? '#241614' : '#150C0B');
+    }
+  }
+
+  // Ivory paper subtitle card (single non-overlapping fillText per word-segment!)
+  let activeCue = cfg.cues[0];
+  for (const cue of cfg.cues) {
+    if (cue[0] <= t) activeCue = cue;
+  }
+  if (activeCue && t < 19.45) {
+    const [cueStart, cueText, highlightWord] = activeCue;
+    const isHlActive = Boolean(highlightWord) && t >= cueStart + 0.18 && t <= cueStart + 2.75;
+    const fontSize = wide ? 13 : 15;
+    const fontSpec = `700 ${fontSize}px "Segoe UI", Arial, sans-serif`;
+    const maxTextW = wide ? 340 : 238;
+    const lines = wrapLines(ctx, cueText, maxTextW, fontSpec);
+    const lineH = fontSize * 1.38;
+    ctx.font = fontSpec;
+    const cardW = Math.max(wide ? 220 : 206, Math.max(...lines.map((ln) => ctx.measureText(ln).width)) + 34);
+    const cardH = lines.length * lineH + 16;
+    const cardCenterY = wide ? 324 : 434;
+    const cardX = -cardW / 2;
+    const cardY = cardCenterY - cardH / 2;
+
+    // Drop shadow down-right
+    ctx.fillStyle = 'rgba(10,5,5,0.55)';
+    drawRoundRect(ctx, cardX + 2.5, cardY + 3, cardW, cardH, 6);
+    ctx.fill();
+
+    // Ivory paper fill & gold trim border
+    ctx.fillStyle = '#FFF0CC';
+    drawRoundRect(ctx, cardX, cardY, cardW, cardH, 6);
+    ctx.fill();
+    ctx.strokeStyle = '#C99E46';
+    ctx.lineWidth = 1.2;
+    drawRoundRect(ctx, cardX, cardY, cardW, cardH, 6);
+    ctx.stroke();
+
+    lines.forEach((line, idx) => {
+      const ly = cardY + 8 + lineH * (idx + 0.5);
+      drawCaptionSegments(ctx, line, 0, ly, isHlActive ? highlightWord : '', fontSize, fontSpec);
+    });
+  }
+
+  ctx.restore();
+}
+
+stage.start((t, st) => renderFrame(t, st));
+window.render = (t) => {
+  const secs = (window.TV && window.TV.project && window.TV.project.seconds) || DEFAULT_DURATION;
+  stage.seekTo((t * DEFAULT_DURATION) / secs);
+};
+</script>
+</body>
+</html>

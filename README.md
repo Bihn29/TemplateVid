@@ -18,7 +18,7 @@
   <a href="#faq">FAQ</a>
 </p>
 
-**TemplateVid** biến một câu nhắc thành video MP4 ngay trong các AI Agent có khả năng đọc Skill và chạy mã (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). Thư viện gồm **239 hồ sơ phong cách** — **106 mẫu theo chủ đề** và **133 phong cách bổ sung** (bao gồm ba biến thể) — chạy cục bộ bằng Canvas/Three.js + FFmpeg với **$0 chi phí API tạo video**.
+**TemplateVid** biến một câu nhắc thành video MP4 ngay trong các AI Agent có khả năng đọc Skill và chạy mã (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). Thư viện gồm **239 hồ sơ phong cách** — trong đó **135 mẫu đã có demo độc lập chạy ngay** (133 mẫu MIT từ `explainer-video` kèm đủ 12 module runtime + `.glb`, cộng 2 demo gốc TemplateVid `san-khau-giay` & `sach-giay-bat-3d`, giữ `pending_review`) và **104 mẫu theo chủ đề tiếng Việt** đang phát triển demo — chạy cục bộ bằng Canvas/Three.js + FFmpeg với **$0 chi phí API tạo video**.
 
 <p align="center">
   <a href="https://bihn29.github.io/TemplateVid/"><b>▶ Duyệt trực tuyến 239 phong cách &amp; sao chép lệnh ↗</b></a> &nbsp;·&nbsp;
@@ -116,7 +116,7 @@ $templatevid --template san-khau-giay --review Kể truyện Quạ và bình nư
 
 ## Chọn mẫu bằng hình ảnh
 
-- **Trực tuyến (không cần cài):** mở **[https://bihn29.github.io/TemplateVid/](https://bihn29.github.io/TemplateVid/)** để lọc 239 phong cách không dấu, xem thử demo Canvas 2D, chọn đúng cú pháp cho **Codex / Claude Code / Antigravity / Cursor** và sao chép liên kết mẫu.
+- **Trực tuyến (không cần cài):** mở **[https://bihn29.github.io/TemplateVid/](https://bihn29.github.io/TemplateVid/)** để lọc 239 phong cách không dấu theo nhóm hoặc trạng thái demo, **chạy thử trực tiếp 135 demo thật (`16:9` / `9:16`) ngay trong modal chi tiết**, chọn đúng cú pháp cho **Codex / Claude Code / Antigravity / Cursor** và sao chép liên kết mẫu.
 - **Trên máy:** mở **`app/Mo-TemplateVid.pyw`** trên Windows hoặc chạy `python3 app/library.py` để duyệt cục bộ, lưu mẫu yêu thích, tải gói Skill ZIP hoặc nhập video tham chiếu riêng (tệp nhập chỉ lưu trên máy, không đưa lên Git).
 
 ---
@@ -134,6 +134,8 @@ $templatevid --template san-khau-giay --review Kể truyện Quạ và bình nư
 python -B skills/templatevid/scripts/run.py setup
 python -B skills/templatevid/scripts/run.py check
 python -B skills/templatevid/scripts/run.py find "san khau giay"
+python -B skills/templatevid/scripts/demos.py list --status standalone_verified --limit 10
+python -B skills/templatevid/scripts/demos.py init vox-halftone --out outputs/my-vox
 python -B skills/templatevid/scripts/run.py review skills/templatevid/scripts/examples/titan.json
 python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/examples/titan.json
 ```
@@ -151,9 +153,10 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 | Nền tảng | Cách tích hợp |
 | :--- | :--- |
 | **Antigravity** | Chạy `agy plugin validate .` từ bản clone sạch; cài dạng plugin bằng `agy plugin install .`. |
-| **Claude Code** | Chạy `claude --plugin-dir .` trong bản clone sạch (nếu đã cài Skill cục bộ thì chỉ cần một cách). |
+| **Claude Code** | Marketplace: `/plugin marketplace add Bihn29/TemplateVid` rồi `/plugin install templatevid@bihn29-templatevid`; hoặc chạy `claude --plugin-dir .` trong bản clone sạch (chỉ cần một cách). |
+| **Codex / Skills CLI** | Cài một dòng: `npx skills add Bihn29/TemplateVid` hoặc chạy `python -B skills/templatevid/install.py --project .` từ bản clone. |
 | **Cursor** | Kho có sẵn manifest tại `.cursor-plugin/plugin.json`, hoặc yêu cầu đọc trực tiếp `skills/templatevid/SKILL.md`. |
-| **MCP (chỉ đọc)** | Cấu hình stdio với lệnh `python` (hoặc `python3`), tham số `-B`, `-X`, `utf8` và đường dẫn tuyệt đối tới `skills/templatevid/scripts/mcp_server.py`. Cung cấp hai công cụ chỉ đọc `search_templates` và `get_template`. |
+| **MCP & Studio App** | Cấu hình stdio với lệnh `python` (hoặc `python3`), tham số `-B`, `-X`, `utf8` và đường dẫn tuyệt đối tới `skills/templatevid/scripts/mcp_server.py`. Cung cấp **4 công cụ chỉ đọc** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) kèm giao diện **TemplateVid Studio** (`ui://templatevid/studio.html`) cho Antigravity. |
 
 ---
 
@@ -171,7 +174,7 @@ Có. Mã nguồn phát hành theo giấy phép MIT. Hình ảnh và chuyển đ�
 <details>
 <summary><b>Có giữ đúng dấu tiếng Việt và căn cảnh theo giọng đọc không?</b></summary>
 
-Có. Bộ dựng sử dụng phông hệ thống Unicode NFC để vẽ tiêu đề/phụ đề sắc nét, bộ tìm kiếm hỗ trợ cả tiếng Việt có dấu và không dấu (gồm `đ/Đ`), còn `scripts/audio.py` tự căn mốc cảnh theo tệp `WAV`/`MP3` thực tế kèm hiệu ứng âm thanh thủ tục và ducking.
+Có. Bộ dựng sử dụng phông hệ thống Unicode NFC để vẽ tiêu đề/phụ đề sắc nét, bộ tìm kiếm hỗ trợ cả tiếng Việt có dấu và không dấu (gồm `đ/Đ`), còn `scripts/audio.py` tự căn mốc cảnh theo tệp `WAV`/`MP3` thực tế kèm **17 hiệu ứng âm thanh thủ tục**, **6 nền nhạc thủ tục tùy chọn** (mặc định tắt), **sidechain ducking thật** (`-9 dB`) dưới giọng đọc và chuẩn hóa âm lượng LUFS hai lượt (`loudnorm`).
 
 </details>
 
@@ -205,7 +208,7 @@ Không. `work/`, `outputs/`, `video-mau/`, `ui/`, `.templatevid/`, `.agents/`, `
 
 - **Thư viện web cục bộ:** chạy `python -B -X utf8 skills/build_site.py` rồi `python -m http.server 8000 --bind 127.0.0.1 --directory dist`, sau đó mở `http://127.0.0.1:8000` (di chuyển bản `dist` cũ trước khi dựng lại).
 - **GitHub Pages:** tự động xuất bản qua `.github/workflows/pages.yml` khi cập nhật `docs/` hoặc `skills/templatevid/` trên nhánh `main`.
-- **Kiểm tra đầy đủ:** chạy `python -B -X utf8 skills/check.py` và `python -B -X utf8 -m unittest -v skills/test_mcp.py skills/test_audio.py skills/test_install.py`.
+- **Kiểm tra đầy đủ:** chạy `npm run check` (hoặc `python -B -X utf8 skills/check.py`) và `npm test` (chạy kiểm tra danh mục, test JS và toàn bộ test Python).
 
 </details>
 

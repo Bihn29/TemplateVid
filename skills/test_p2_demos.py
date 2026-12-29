@@ -74,12 +74,12 @@ class TestP2DemoRegistryAndCLI(unittest.TestCase):
             reg["summary"],
             {
                 "total": 239,
-                "standalone_verified": 133,
+                "standalone_verified": 135,
                 "standalone_unreviewed": 0,
-                "shared_preview": 1,
-                "missing": 105,
+                "shared_preview": 0,
+                "missing": 104,
                 "approved": 0,
-                "pending_review": 134,
+                "pending_review": 135,
                 "bySource": {"explainer-video": 133, "vidai": 106},
             },
         )
@@ -107,12 +107,18 @@ class TestP2DemoRegistryAndCLI(unittest.TestCase):
         glb = tv_demos.get_demo_status("glb-3d-showcase", PACK)
         self.assertEqual(glb["assets"], ["demos/glb-3d-showcase/assets/orbital-relay.glb"])
 
-        shared = tv_demos.get_demo_status("san-khau-giay", PACK)
-        self.assertEqual(shared["status"], "shared_preview")
-        self.assertFalse(shared["editableSource"])
-        self.assertEqual(shared["approvalStatus"], "pending_review")
+        for vidai_id in ("san-khau-giay", "sach-giay-bat-3d"):
+            vd = tv_demos.get_demo_status(vidai_id, PACK)
+            self.assertEqual(vd["status"], "standalone_verified", vidai_id)
+            self.assertEqual(vd["technicalCheck"], "passed", vidai_id)
+            self.assertEqual(vd["approvalStatus"], "pending_review", vidai_id)
+            self.assertTrue(vd["editableSource"], vidai_id)
+            self.assertEqual(vd["html"], f"demos/{vidai_id}/index.html", vidai_id)
+            self.assertEqual(vd["project"], f"demos/{vidai_id}/project.json", vidai_id)
+            self.assertTrue((PACK / vd["html"]).is_file(), f"Missing html for {vidai_id}")
+            self.assertTrue((PACK / vd["project"]).is_file(), f"Missing project for {vidai_id}")
 
-        missing = tv_demos.get_demo_status("sach-giay-bat-3d", PACK)
+        missing = tv_demos.get_demo_status("comparison-boy-dark", PACK)
         self.assertEqual(missing["status"], "missing")
         self.assertFalse(missing["editableSource"])
         self.assertEqual(missing["approvalStatus"], "not_applicable")
@@ -125,16 +131,18 @@ class TestP2DemoRegistryAndCLI(unittest.TestCase):
         r_ver = _run_demos(DEMOS_PY, "list", "--status", "standalone_verified", "--json", cwd=self.tmp)
         self.assertEqual(r_ver.returncode, 0, r_ver.stderr)
         d_ver = json.loads(r_ver.stdout)
-        self.assertEqual(d_ver["totalMatched"], 133)
-        self.assertIn("macbook-3d-showcase", {e["id"] for e in d_ver["entries"]})
-        self.assertIn("vox-halftone", {e["id"] for e in d_ver["entries"]})
-        self.assertIn("glb-3d-showcase", {e["id"] for e in d_ver["entries"]})
+        self.assertEqual(d_ver["totalMatched"], 135)
+        ver_ids = {e["id"] for e in d_ver["entries"]}
+        self.assertIn("macbook-3d-showcase", ver_ids)
+        self.assertIn("vox-halftone", ver_ids)
+        self.assertIn("glb-3d-showcase", ver_ids)
+        self.assertIn("san-khau-giay", ver_ids)
+        self.assertIn("sach-giay-bat-3d", ver_ids)
 
         r_sh = _run_demos(DEMOS_PY, "list", "--status", "shared_preview", "--json", cwd=self.tmp)
         self.assertEqual(r_sh.returncode, 0, r_sh.stderr)
         d_sh = json.loads(r_sh.stdout)
-        self.assertEqual(d_sh["totalMatched"], 1)
-        self.assertEqual(d_sh["entries"][0]["id"], "san-khau-giay")
+        self.assertEqual(d_sh["totalMatched"], 0)
 
         r_miss = _run_demos(
             DEMOS_PY, "list", "--status", "missing", "--source", "vidai", "--group", "So Sánh", "--json", cwd=self.tmp
@@ -211,6 +219,21 @@ class TestP2DemoRegistryAndCLI(unittest.TestCase):
         self.assertTrue((vox_out / "index.html").is_file())
         self.assertTrue((vox_out / "project.json").is_file())
         self.assertTrue((vox_out / "LICENSE-explainer-video.txt").is_file())
+
+        # Also test init for native TemplateVid vidai standalone demos
+        for vidai_id in ("san-khau-giay", "sach-giay-bat-3d"):
+            vd_out = self.tmp / f"{vidai_id}-edit"
+            r_vd = _run_demos(DEMOS_PY, "init", vidai_id, "--out", str(vd_out), cwd=self.tmp)
+            self.assertEqual(r_vd.returncode, 0, r_vd.stderr + r_vd.stdout)
+            for req in (
+                "index.html",
+                "project.json",
+                "README.md",
+                "LICENSE-TemplateVid.txt",
+                "THIRD_PARTY_NOTICES.md",
+                "LICENSE-explainer-video.txt",
+            ):
+                self.assertTrue((vd_out / req).is_file(), f"Missing {req} in {vidai_id}-edit")
 
     def test_positive_zip_and_temp_dual_install_compatibility(self) -> None:
         reg = samples.skill_profiles()
@@ -302,7 +325,7 @@ class TestP2DemoRegistryAndCLI(unittest.TestCase):
         clone4 = self._clone_skill_for_mutation(self.tmp / "m-fake-dup")
         d4 = copy.deepcopy(base_doc)
         for e in d4["entries"]:
-            if e["id"] == "sach-giay-bat-3d":
+            if e["id"] == "mat-cat-ke-chuyen":
                 e.update(
                     status="standalone_verified",
                     technicalCheck="passed",
@@ -311,18 +334,18 @@ class TestP2DemoRegistryAndCLI(unittest.TestCase):
                     html="scripts/examples/titan.html",
                     project="scripts/examples/titan.json",
                 )
-        d4["summary"]["standalone_verified"] = 2
-        d4["summary"]["missing"] = 236
+        d4["summary"]["standalone_verified"] = 136
+        d4["summary"]["missing"] = 103
         (clone4 / "demos.json").write_text(json.dumps(d4), encoding="utf-8")
         errs4 = "\n".join(tv_demos.validate_demo_registry(clone4))
         self.assertIn("duplicate standalone html source", errs4)
         self.assertIn("project.template mismatch", errs4)
 
-        # 5. Missing/shared_preview claimed as standalone without files + path traversal
+        # 5. Missing template claimed as standalone without files + path traversal
         clone5 = self._clone_skill_for_mutation(self.tmp / "m-trav")
         d5 = copy.deepcopy(base_doc)
         for e in d5["entries"]:
-            if e["id"] == "san-khau-giay":
+            if e["id"] == "comparison-boy-dark":
                 e.update(
                     status="standalone_verified",
                     technicalCheck="passed",
@@ -337,7 +360,7 @@ class TestP2DemoRegistryAndCLI(unittest.TestCase):
         self.assertIn("invalid standalone project", errs5)
 
     def test_negative_init_rejects_missing_shared_and_bad_ids(self) -> None:
-        for bad_id in ("sach-giay-bat-3d", "san-khau-giay", "../titan", "macbook/3d", "MACBOOK", "khong-ton-tai"):
+        for bad_id in ("mat-cat-ke-chuyen", "comparison-boy-dark", "../titan", "macbook/3d", "MACBOOK", "khong-ton-tai"):
             target = self.tmp / f"neg-{hashlib.md5(bad_id.encode()).hexdigest()[:6]}"
             res = _run_demos(DEMOS_PY, "init", bad_id, "--out", str(target), cwd=self.tmp)
             self.assertNotEqual(res.returncode, 0, f"Should fail for {bad_id}")

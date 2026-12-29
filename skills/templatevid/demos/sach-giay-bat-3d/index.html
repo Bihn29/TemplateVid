@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sách Giấy Bật 3D · TemplateVid</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+/* MIT License
+ *
+ * Copyright (c) 2026 Bihn29 (TemplateVid)
+ * Uses MIT runtime modules from explainer-video (Copyright 2026 Crazy Mei).
+ * See scripts/core/LICENSE and THIRD_PARTY_NOTICES.md.
+ */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from '/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { ExplainerStage } from '/core/runtime/stage.js';
+import { createPhysicalWorld } from '/core/runtime/physical-world.js';
+import { clamp, lerp, smoothstep, smootherstep } from '/core/runtime/motion.js';
+
+const DEFAULT_DURATION = 20;
+const DEFAULT_BOOK_TITLE = 'HƠI THỞ NON SÔNG';
+const DEFAULT_BOOK_SUBTITLE = 'Sách Giấy Bật 3D';
+const DEFAULT_ACTS = [
+  { start: 0, tag: 'CHƯƠNG I · MỞ BÌA', caption: 'Từng trang giấy mở ra, đánh thức miền non sông thu nhỏ.' },
+  { start: 5, tag: 'CHƯƠNG II · NON CAO', caption: 'Núi giấy và ruộng bậc thang bật đứng dọc theo nếp gấp.' },
+  { start: 10, tag: 'CHƯƠNG III · PHỐ ĐÈN', caption: 'Nắng tắt dần, mái ngói cổ và đèn lồng vàng thắp sáng dòng sông.' },
+  { start: 15, tag: 'CHƯƠNG IV · KHÉP SÁCH', caption: 'Cả một hành trình di sản gói gọn trong nhịp gập giấy tinh xảo.' },
+];
+
+const stage = new ExplainerStage({
+  id: 'sach-giay-bat-3d',
+  title: 'Sách Giấy Bật 3D · TemplateVid',
+  duration: DEFAULT_DURATION,
+  fps: 30,
+  aspect: '16:9',
+  bg: '#3B3221',
+  events: [
+    { t: 0.6, sfx: 'paper' },
+    { t: 4.8, sfx: 'paper' },
+    { t: 10.2, sfx: 'paper' },
+    { t: 13.0, sfx: 'chime' },
+    { t: 17.6, sfx: 'paper' },
+  ],
+});
+
+function getConfig() {
+  const proj = (window.TV && window.TV.project) || {};
+  const bookTitle = typeof proj.bookTitle === 'string' && proj.bookTitle.trim()
+    ? proj.bookTitle.trim().normalize('NFC')
+    : DEFAULT_BOOK_TITLE;
+  const bookSubtitle = typeof proj.bookSubtitle === 'string' && proj.bookSubtitle.trim()
+    ? proj.bookSubtitle.trim().normalize('NFC')
+    : DEFAULT_BOOK_SUBTITLE;
+  let acts = DEFAULT_ACTS;
+  if (Array.isArray(proj.acts) && proj.acts.length > 0) {
+    const clean = proj.acts
+      .filter((a) => a && typeof a === 'object' && (a.caption || a.tag))
+      .map((a, idx) => ({
+        start: Number.isFinite(Number(a.start)) ? Number(a.start) : idx * 5,
+        tag: String(a.tag || '').normalize('NFC'),
+        caption: String(a.caption || '').normalize('NFC'),
+      }))
+      .sort((a, b) => a.start - b.start);
+    if (clean.length > 0) acts = clean;
+  }
+  return { bookTitle, bookSubtitle, acts };
+}
+
+const CFG = getConfig();
+
+// Deterministic paper & linen textures
+function createPaperTexture(baseHex, fiberAlpha = 0.06, isPageEdge = false) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = baseHex;
+  g.fillRect(0, 0, 512, 512);
+  let s = 133791;
+  const rand = () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+  for (let i = 0; i < 4200; i++) {
+    const x = rand() * 512;
+    const y = rand() * 512;
+    g.fillStyle = rand() > 0.5 ? `rgba(92,68,42,${fiberAlpha})` : `rgba(255,255,248,${fiberAlpha * 1.4})`;
+    g.fillRect(x, y, 1 + rand() * 2.5, 1 + rand() * 1.5);
+  }
+  if (isPageEdge) {
+    for (let y = 8; y < 512; y += 7) {
+      g.fillStyle = 'rgba(110,85,55,0.28)';
+      g.fillRect(0, y, 512, 1.5);
+    }
+  } else {
+    // Subtle fold crease shadow along left edge
+    const crease = g.createLinearGradient(0, 0, 64, 0);
+    crease.addColorStop(0, 'rgba(65,45,28,0.20)');
+    crease.addColorStop(1, 'rgba(65,45,28,0)');
+    g.fillStyle = crease;
+    g.fillRect(0, 0, 64, 512);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createCoverTexture(title, subtitle) {
+  const c = document.createElement('canvas');
+  c.width = 768;
+  c.height = 1024;
+  const g = c.getContext('2d');
+  g.fillStyle = '#3B3221';
+  g.fillRect(0, 0, 768, 1024);
+
+  // Subtle linen weave
+  g.strokeStyle = 'rgba(255,240,200,0.035)';
+  g.lineWidth = 2;
+  for (let i = 0; i < 1024; i += 6) {
+    g.beginPath();
+    g.moveTo(0, i);
+    g.lineTo(768, i);
+    g.stroke();
+  }
+  for (let i = 0; i < 768; i += 6) {
+    g.beginPath();
+    g.moveTo(i, 0);
+    g.lineTo(i, 1024);
+    g.stroke();
+  }
+
+  // Embossed gold frame
+  g.strokeStyle = '#FACB68';
+  g.lineWidth = 10;
+  g.strokeRect(58, 66, 652, 892);
+  g.lineWidth = 3;
+  g.strokeRect(78, 86, 612, 852);
+
+  // Minimal mountain emblem
+  g.fillStyle = '#FACB68';
+  g.beginPath();
+  g.moveTo(220, 440);
+  g.lineTo(350, 290);
+  g.lineTo(430, 385);
+  g.lineTo(495, 325);
+  g.lineTo(560, 440);
+  g.closePath();
+  g.fill();
+  g.fillStyle = '#3B3221';
+  g.beginPath();
+  g.arc(465, 255, 28, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#FACB68';
+  g.beginPath();
+  g.arc(465, 255, 22, 0, Math.PI * 2);
+  g.fill();
+
+  // Title text wrapped safely
+  g.fillStyle = '#FFFDF7';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = '700 62px "Segoe UI", Arial, sans-serif';
+  const words = title.split(/\s+/).filter(Boolean);
+  const lines = [];
+  for (const w of words) {
+    const last = lines[lines.length - 1];
+    if (last && g.measureText(last + ' ' + w).width <= 540) lines[lines.length - 1] = last + ' ' + w;
+    else lines.push(w);
+  }
+  lines.slice(0, 3).forEach((ln, idx) => {
+    g.fillText(ln, 384, 585 + idx * 78, 550);
+  });
+
+  // Subtitle
+  g.fillStyle = '#FACB68';
+  g.font = '600 32px "Segoe UI", Arial, sans-serif';
+  g.fillText(subtitle, 384, 835, 520);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createDeskTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#533E2B';
+  g.fillRect(0, 0, 512, 512);
+  let s = 424242;
+  const rand = () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+  for (let i = 0; i < 180; i++) {
+    const y = rand() * 512;
+    g.fillStyle = rand() > 0.5 ? 'rgba(35,23,14,0.16)' : 'rgba(135,102,70,0.10)';
+    g.fillRect(0, y, 512, 1 + rand() * 4);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  return tex;
+}
+
+const world = createPhysicalWorld('gallery-daylight', {
+  fov: 32,
+  floor: false,
+  shadowSpan: 8,
+  fogDensity: 0.048,
+});
+const { scene, camera } = world;
+scene.background = new THREE.Color('#E3D2B6');
+scene.fog.color.set('#E3D2B6');
+scene.environmentIntensity = 0.42;
+
+// Cozy warm dusk point light for Spread B paper lanterns
+const lanternLight = new THREE.PointLight(0xffb340, 0, 9.0, 1.45);
+lanternLight.position.set(0, 1.55, 0.2);
+scene.add(lanternLight);
+
+// Wooden desk surface (softly fades into atmospheric horizon fog)
+const desk = new THREE.Mesh(
+  new THREE.PlaneGeometry(56, 56),
+  new THREE.MeshStandardMaterial({ map: createDeskTexture(), roughness: 0.9, metalness: 0.02 })
+);
+desk.rotation.x = -Math.PI / 2;
+desk.position.y = 0;
+desk.receiveShadow = true;
+scene.add(desk);
+
+// Shared materials
+const paperTex = createPaperTexture('#F7F1E3', 0.065, false);
+const edgeTex = createPaperTexture('#EAE0C8', 0.055, true);
+const coverFrontTex = createCoverTexture(CFG.bookTitle, CFG.bookSubtitle);
+
+const coverMat = new THREE.MeshStandardMaterial({ color: '#3B3221', roughness: 0.78, metalness: 0.08 });
+const spineMat = new THREE.MeshStandardMaterial({ color: '#282015', roughness: 0.82, metalness: 0.08 });
+const pageTopMat = new THREE.MeshStandardMaterial({ map: paperTex, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide });
+const pageEdgeMat = new THREE.MeshStandardMaterial({ map: edgeTex, roughness: 0.94 });
+const goldMat = new THREE.MeshStandardMaterial({ color: '#FACB68', roughness: 0.42, metalness: 0.45 });
+
+// Hardcover Pop-Up Book Root
+const book = new THREE.Group();
+scene.add(book);
+
+const HALF_W = 2.65;
+const BOOK_D = 3.6;
+const COVER_T = 0.08;
+const PAGE_T = 0.18;
+const PAGE_TOP_Y = COVER_T + PAGE_T;
+
+// Spine piece at x = 0
+const spine = new THREE.Mesh(new RoundedBoxGeometry(0.28, COVER_T + 0.02, BOOK_D + 0.08, 3, 0.03), spineMat);
+spine.position.set(0, COVER_T * 0.5, 0);
+spine.castShadow = spine.receiveShadow = true;
+book.add(spine);
+
+// Right cover + right page block (stationary base)
+const rightCover = new THREE.Mesh(new RoundedBoxGeometry(HALF_W, COVER_T, BOOK_D, 3, 0.02), coverMat);
+rightCover.position.set(HALF_W * 0.5 + 0.04, COVER_T * 0.5, 0);
+rightCover.castShadow = rightCover.receiveShadow = true;
+book.add(rightCover);
+
+const rightPages = new THREE.Mesh(
+  new THREE.BoxGeometry(HALF_W - 0.14, PAGE_T, BOOK_D - 0.18),
+  [pageEdgeMat, pageEdgeMat, pageTopMat, pageEdgeMat, pageEdgeMat, pageEdgeMat]
+);
+rightPages.position.set((HALF_W - 0.14) * 0.5 + 0.02, COVER_T + PAGE_T * 0.5, 0);
+rightPages.castShadow = rightPages.receiveShadow = true;
+book.add(rightPages);
+
+// Left hinged cover + left page block (pivoted at spine x=0, y=0.17)
+// Note: rotation.z = -Math.PI folds the left cover UP through +Y onto the right side!
+const leftPivot = new THREE.Group();
+leftPivot.position.set(0, COVER_T + PAGE_T * 0.5, 0);
+book.add(leftPivot);
+
+const leftCover = new THREE.Mesh(new RoundedBoxGeometry(HALF_W, COVER_T, BOOK_D, 3, 0.02), coverMat);
+leftCover.position.set(-HALF_W * 0.5 - 0.04, -(COVER_T * 0.5 + PAGE_T * 0.5), 0);
+leftCover.castShadow = leftCover.receiveShadow = true;
+leftPivot.add(leftCover);
+
+// Embossed gold front cover decal facing -Y locally (faces +Y UP when book is closed at rotation.z = -PI!)
+const frontDecal = new THREE.Mesh(
+  new THREE.PlaneGeometry(HALF_W - 0.1, BOOK_D - 0.1),
+  new THREE.MeshStandardMaterial({ map: coverFrontTex, roughness: 0.65, metalness: 0.12 })
+);
+frontDecal.position.set(-HALF_W * 0.5 - 0.04, -(COVER_T + PAGE_T * 0.5) - 0.005, 0);
+frontDecal.rotation.x = Math.PI / 2;
+frontDecal.rotation.z = Math.PI; // orient upright when closed facing camera (+Z)
+leftPivot.add(frontDecal);
+
+const leftPages = new THREE.Mesh(
+  new THREE.BoxGeometry(HALF_W - 0.14, PAGE_T, BOOK_D - 0.18),
+  [pageEdgeMat, pageEdgeMat, pageTopMat, pageEdgeMat, pageEdgeMat, pageEdgeMat]
+);
+leftPages.position.set(-(HALF_W - 0.14) * 0.5 - 0.02, 0, 0);
+leftPages.castShadow = leftPages.receiveShadow = true;
+leftPivot.add(leftPages);
+
+// Page Turn Leaf (pivoted at spine, sweeps rotation.z from 0 -> +PI over top)
+const turnPivot = new THREE.Group();
+turnPivot.position.set(0, PAGE_TOP_Y + 0.012, 0);
+const turnSheet = new THREE.Mesh(
+  new THREE.BoxGeometry(HALF_W - 0.18, 0.018, BOOK_D - 0.22),
+  pageTopMat
+);
+turnSheet.position.set((HALF_W - 0.18) * 0.5, 0.009, 0);
+turnSheet.castShadow = turnSheet.receiveShadow = true;
+turnPivot.add(turnSheet);
+book.add(turnPivot);
+
+// Helper to build crisp cut-paper mountain ridge slabs hinged along Z
+function makePaperSlab(points, depth, color) {
+  const shape = new THREE.Shape();
+  shape.moveTo(points[0][0], points[0][1]);
+  for (let i = 1; i < points.length; i++) shape.lineTo(points[i][0], points[i][1]);
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
+  geo.translate(0, 0, -depth * 0.5);
+  const mesh = new THREE.Mesh(
+    geo,
+    new THREE.MeshStandardMaterial({ color, roughness: 0.88, metalness: 0.02 })
+  );
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+
+function makePaperPine(scale, color) {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.035, 0.045, 0.22, 6),
+    new THREE.MeshStandardMaterial({ color: '#5D4029', roughness: 0.9 })
+  );
+  trunk.position.y = 0.11;
+  trunk.castShadow = true;
+  g.add(trunk);
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.88 });
+  for (let i = 0; i < 3; i++) {
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.22 - i * 0.045, 0.34 - i * 0.04, 6), mat);
+    cone.position.y = 0.28 + i * 0.19;
+    cone.castShadow = cone.receiveShadow = true;
+    g.add(cone);
+  }
+  g.scale.setScalar(scale);
+  return g;
+}
+
+// ============================================================
+// SPREAD A: Layered Paper-Cut Mountains, Terraces & Pines
+// ============================================================
+const spreadA = new THREE.Group();
+spreadA.position.set(0, PAGE_TOP_Y + 0.006, 0);
+book.add(spreadA);
+
+// Paper river winding flat along page
+const riverShapeA = new THREE.Shape();
+riverShapeA.moveTo(-0.35, -1.65);
+riverShapeA.quadraticCurveTo(0.45, -0.7, -0.2, 0.1);
+riverShapeA.quadraticCurveTo(-0.65, 0.8, 0.25, 1.65);
+riverShapeA.lineTo(0.72, 1.65);
+riverShapeA.quadraticCurveTo(-0.18, 0.8, 0.28, 0.1);
+riverShapeA.quadraticCurveTo(0.95, -0.7, 0.1, -1.65);
+riverShapeA.closePath();
+const riverGeoA = new THREE.ShapeGeometry(riverShapeA);
+riverGeoA.rotateX(-Math.PI / 2);
+const riverA = new THREE.Mesh(
+  riverGeoA,
+  new THREE.MeshStandardMaterial({ color: '#5E9CA0', roughness: 0.45, metalness: 0.12 })
+);
+riverA.position.y = 0.005;
+riverA.receiveShadow = true;
+spreadA.add(riverA);
+
+const foldHingesA = [];
+
+// Back tall ridge
+const hingeBack = new THREE.Group();
+hingeBack.position.set(0, 0, -1.18);
+hingeBack.add(
+  makePaperSlab(
+    [[-2.25, 0], [-1.75, 1.05], [-1.25, 0.65], [-0.55, 1.85], [0.22, 1.15], [0.95, 1.98], [1.62, 1.02], [2.25, 0]],
+    0.055,
+    '#907C62'
+  )
+);
+// Rising gold paper sun disc pinned behind the back peak
+const sunDisc = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.46, 0.46, 0.035, 32),
+  new THREE.MeshStandardMaterial({ color: '#FACB68', emissive: '#D49428', emissiveIntensity: 0.22, roughness: 0.6 })
+);
+sunDisc.rotation.x = Math.PI / 2;
+sunDisc.position.set(-0.1, 1.62, -0.09);
+hingeBack.add(sunDisc);
+spreadA.add(hingeBack);
+foldHingesA.push({ group: hingeBack, delay: 0.0 });
+
+// Mid terracotta ridge
+const hingeMid = new THREE.Group();
+hingeMid.position.set(0, 0, -0.46);
+hingeMid.add(
+  makePaperSlab(
+    [[-2.2, 0], [-1.5, 1.18], [-0.72, 0.56], [-0.15, 0.92], [0.48, 0.5], [1.28, 1.32], [2.15, 0]],
+    0.055,
+    '#BA8650'
+  )
+);
+spreadA.add(hingeMid);
+foldHingesA.push({ group: hingeMid, delay: 0.14 });
+
+// Front warm terraced foothill ridge
+const hingeFront = new THREE.Group();
+hingeFront.position.set(0, 0, 0.34);
+hingeFront.add(
+  makePaperSlab(
+    [[-2.18, 0], [-1.55, 0.62], [-0.85, 0.38], [-0.28, 0.0], [0.4, 0.0], [1.05, 0.54], [1.7, 0.72], [2.18, 0]],
+    0.05,
+    '#874A37'
+  )
+);
+spreadA.add(hingeFront);
+foldHingesA.push({ group: hingeFront, delay: 0.28 });
+
+// Floating paper clouds on thin ivory tabs (kept below top chapter tag!)
+const cloudHinge = new THREE.Group();
+cloudHinge.position.set(0, 0, -1.38);
+const cloudMat = new THREE.MeshStandardMaterial({ color: '#FFFDF7', roughness: 0.92 });
+for (const [cx, cy, cs] of [[-1.55, 1.58, 0.72], [1.52, 1.68, 0.78], [0.22, 1.88, 0.58]]) {
+  const cGroup = new THREE.Group();
+  cGroup.position.set(cx, cy, 0);
+  cGroup.scale.setScalar(cs);
+  for (const [ox, oy, r] of [[-0.22, 0, 0.18], [0, 0.06, 0.24], [0.24, 0, 0.17]]) {
+    const puff = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.04, 18), cloudMat);
+    puff.rotation.x = Math.PI / 2;
+    puff.position.set(ox, oy, 0);
+    puff.castShadow = true;
+    cGroup.add(puff);
+  }
+  const stem = new THREE.Mesh(new THREE.BoxGeometry(0.03, cy, 0.02), cloudMat);
+  stem.position.set(0, -cy * 0.5, -0.02);
+  cGroup.add(stem);
+  cloudHinge.add(cGroup);
+}
+spreadA.add(cloudHinge);
+foldHingesA.push({ group: cloudHinge, delay: 0.2 });
+
+// Layered terraced hill steps & paper pines
+const pineSpecs = [
+  [-1.9, 0.72, 0.95, '#4A6845'],
+  [-1.38, 0.98, 0.76, '#5D7D51'],
+  [-0.95, 0.65, 0.62, '#4A6845'],
+  [-1.65, -0.05, 0.85, '#3E593A'],
+  [1.1, 0.85, 0.84, '#4A6845'],
+  [1.56, 0.95, 1.0, '#3E593A'],
+  [1.92, 0.58, 0.72, '#5D7D51'],
+  [1.45, -0.02, 0.82, '#4A6845'],
+];
+const pinesA = pineSpecs.map(([x, z, sc, col], idx) => {
+  const hinge = new THREE.Group();
+  hinge.position.set(x, 0, z);
+  hinge.add(makePaperPine(sc, col));
+  spreadA.add(hinge);
+  return { group: hinge, delay: 0.1 + idx * 0.04 };
+});
+
+// Low terraced paddy contour pads
+for (const [tx, tz, rw, rd, col] of [
+  [-1.4, 1.05, 1.45, 0.78, '#BDA779'],
+  [-1.32, 1.0, 1.0, 0.52, '#8C9B63'],
+  [1.42, 1.0, 1.38, 0.74, '#BDA779'],
+  [1.36, 0.96, 0.92, 0.48, '#8C9B63'],
+]) {
+  const pad = new THREE.Mesh(
+    new THREE.BoxGeometry(rw, 0.045, rd),
+    new THREE.MeshStandardMaterial({ color: col, roughness: 0.9 })
+  );
+  pad.position.set(tx, 0.022, tz);
+  pad.receiveShadow = pad.castShadow = true;
+  spreadA.add(pad);
+}
+
+// ============================================================
+// SPREAD B: Heritage Lantern Town & Arched Paper Bridge
+// ============================================================
+const spreadB = new THREE.Group();
+spreadB.position.set(0, PAGE_TOP_Y + 0.006, 0);
+spreadB.visible = false;
+book.add(spreadB);
+
+// Straight slate-blue canal running along Z crease
+const canal = new THREE.Mesh(
+  new THREE.BoxGeometry(0.95, 0.015, BOOK_D - 0.25),
+  new THREE.MeshStandardMaterial({ color: '#3F6E7D', roughness: 0.26, metalness: 0.25 })
+);
+canal.position.set(0, 0.008, 0);
+canal.receiveShadow = true;
+spreadB.add(canal);
+
+// Arched paper bridge across canal
+const bridgeShape = new THREE.Shape();
+bridgeShape.moveTo(-0.78, 0);
+bridgeShape.lineTo(-0.78, 0.16);
+bridgeShape.quadraticCurveTo(0, 0.62, 0.78, 0.16);
+bridgeShape.lineTo(0.78, 0);
+bridgeShape.lineTo(0.42, 0);
+bridgeShape.quadraticCurveTo(0, 0.40, -0.42, 0);
+bridgeShape.closePath();
+const bridgeGeo = new THREE.ExtrudeGeometry(bridgeShape, { depth: 0.46, bevelEnabled: false });
+bridgeGeo.translate(0, 0, -0.23);
+const bridgeHinge = new THREE.Group();
+const bridgeMesh = new THREE.Mesh(
+  bridgeGeo,
+  new THREE.MeshStandardMaterial({ color: '#EADCC4', roughness: 0.85 })
+);
+bridgeMesh.castShadow = bridgeMesh.receiveShadow = true;
+bridgeHinge.add(bridgeMesh);
+spreadB.add(bridgeHinge);
+
+// Miniature terracotta-roofed paper townhouses
+const windowMats = [];
+function makeTownhouse(w, h, d, roofColor = '#874A37') {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshStandardMaterial({ color: '#F7F0E0', roughness: 0.92 })
+  );
+  body.position.y = h * 0.5;
+  body.castShadow = body.receiveShadow = true;
+  g.add(body);
+
+  // Solid pitched roof prism snugly capped onto the townhouse walls
+  const roofShape = new THREE.Shape();
+  roofShape.moveTo(-w * 0.57, 0);
+  roofShape.lineTo(0, 0.42);
+  roofShape.lineTo(w * 0.57, 0);
+  roofShape.closePath();
+  const rGeo = new THREE.ExtrudeGeometry(roofShape, { depth: d * 1.06, bevelEnabled: false });
+  rGeo.translate(0, 0, -d * 0.53);
+  const roof = new THREE.Mesh(rGeo, new THREE.MeshStandardMaterial({ color: roofColor, roughness: 0.84 }));
+  roof.position.y = h - 0.015;
+  roof.castShadow = roof.receiveShadow = true;
+  g.add(roof);
+
+  // Glowing warm paper windows (facing canal/front)
+  const wMat = new THREE.MeshStandardMaterial({
+    color: '#FFD97A',
+    emissive: '#FF9E1F',
+    emissiveIntensity: 0.45,
+    roughness: 0.45,
+  });
+  windowMats.push(wMat);
+  for (const wx of [-w * 0.24, w * 0.24]) {
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.2), wMat);
+    win.position.set(wx, h * 0.58, d * 0.506);
+    g.add(win);
+    const winBack = win.clone();
+    winBack.position.z = -d * 0.506;
+    winBack.rotation.y = Math.PI;
+    g.add(winBack);
+  }
+  return g;
+}
+
+const houseSpecs = [
+  [-1.42, -1.02, 0.72, 0.92, 0.62, '#874A37'],
+  [-1.45, -0.18, 0.66, 0.76, 0.56, '#A35C3E'],
+  [-1.36, 0.72, 0.78, 1.05, 0.64, '#7A3D2C'],
+  [1.40, -0.96, 0.76, 1.12, 0.62, '#7A3D2C'],
+  [1.44, -0.06, 0.68, 0.78, 0.58, '#874A37'],
+  [1.36, 0.82, 0.72, 0.94, 0.6, '#A35C3E'],
+];
+const housesB = houseSpecs.map(([x, z, w, h, d, col], idx) => {
+  const hg = new THREE.Group();
+  hg.position.set(x, 0, z);
+  const house = makeTownhouse(w, h, d, col);
+  hg.add(house);
+  spreadB.add(hg);
+  return { group: hg, delay: idx * 0.06 };
+});
+
+// Glowing paper lanterns on posts flanking the canal
+const lanternMats = [];
+const lanternsB = [];
+for (const [lx, lz] of [[-0.68, -0.82], [-0.68, 0.85], [0.68, -0.78], [0.68, 0.82], [-0.62, 0.02], [0.62, -0.02]]) {
+  const post = new THREE.Group();
+  post.position.set(lx, 0, lz);
+  const pole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.02, 0.025, 0.82, 8),
+    new THREE.MeshStandardMaterial({ color: '#3B281B', roughness: 0.85 })
+  );
+  pole.position.y = 0.41;
+  post.add(pole);
+  const lMat = new THREE.MeshStandardMaterial({
+    color: '#FFE699',
+    emissive: '#FF9D1C',
+    emissiveIntensity: 1.0,
+    roughness: 0.35,
+  });
+  lanternMats.push(lMat);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), lMat);
+  bulb.scale.set(1, 1.25, 1);
+  bulb.position.y = 0.78;
+  post.add(bulb);
+  // Subtle wood cap on top of lantern
+  const cap = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.06, 0.075, 0.035, 10),
+    new THREE.MeshStandardMaterial({ color: '#3B281B', roughness: 0.85 })
+  );
+  cap.position.y = 0.92;
+  post.add(cap);
+  spreadB.add(post);
+  lanternsB.push(post);
+}
+
+// Color interpolation helper
+const cDawn = new THREE.Color('#D9C3A3');
+const cDay = new THREE.Color('#E8D7BC');
+const cDusk = new THREE.Color('#2E222E');
+const cNight = new THREE.Color('#3B3221');
+const workBg = new THREE.Color();
+
+function wrapText(ctx, text, maxW, fontSpec) {
+  ctx.font = fontSpec;
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines = [];
+  for (const w of words) {
+    const last = lines[lines.length - 1];
+    if (last && ctx.measureText(last + ' ' + w).width <= maxW) lines[lines.length - 1] = last + ' ' + w;
+    else lines.push(w);
+  }
+  return lines.slice(0, 2);
+}
+
+function drawEditorialOverlay(t, st) {
+  const ctx = st.ctx;
+  const W = st.W;
+  const H = st.H;
+  const isP = st.isPortrait;
+  const unit = Math.min(W, H) / 720;
+
+  let act = CFG.acts[0];
+  for (const item of CFG.acts) {
+    if (item.start <= t) act = item;
+  }
+
+  // Subtle fade-in / out per act text
+  const nextAct = CFG.acts.find((a) => a.start > act.start);
+  const endT = nextAct ? nextAct.start : DEFAULT_DURATION;
+  const fade = Math.min(smoothstep(act.start, act.start + 0.35, t), 1 - smoothstep(endT - 0.3, endT, t));
+
+  ctx.save();
+  ctx.globalAlpha = Math.max(0.15, fade);
+
+  // Top chapter tag pill
+  if (act.tag) {
+    const tagSize = Math.round((isP ? 22 : 20) * unit);
+    const tagFont = `700 ${tagSize}px "Segoe UI", Arial, sans-serif`;
+    ctx.font = tagFont;
+    const tw = ctx.measureText(act.tag).width + 38 * unit;
+    const th = 42 * unit;
+    const tx = (W - tw) * 0.5;
+    const ty = isP ? 90 * unit : 24 * unit;
+    ctx.fillStyle = 'rgba(59,50,33,0.88)';
+    ctx.beginPath();
+    ctx.roundRect(tx, ty, tw, th, th * 0.5);
+    ctx.fill();
+    ctx.strokeStyle = '#FACB68';
+    ctx.lineWidth = Math.max(1.5, 2 * unit);
+    ctx.beginPath();
+    ctx.roundRect(tx, ty, tw, th, th * 0.5);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FACB68';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(act.tag, W * 0.5, ty + th * 0.5 + 1);
+  }
+
+  // Bottom ivory paper caption bar
+  if (act.caption) {
+    const capSize = Math.round((isP ? 26 : 24) * unit);
+    const capFont = `600 ${capSize}px "Segoe UI", Arial, sans-serif`;
+    const maxLineW = isP ? W * 0.78 : Math.min(W * 0.72, 1080 * unit);
+    const lines = wrapText(ctx, act.caption, maxLineW, capFont);
+    ctx.font = capFont;
+    const contentW = Math.max(...lines.map((l) => ctx.measureText(l).width));
+    const cardW = Math.min(W * 0.90, contentW + 56 * unit);
+    const lineH = capSize * 1.38;
+    const cardH = lines.length * lineH + 28 * unit;
+    const cardX = (W - cardW) * 0.5;
+    const bottomMargin = isP ? 120 * unit : 38 * unit;
+    const cardY = H - bottomMargin - cardH;
+
+    // Soft drop shadow
+    ctx.fillStyle = 'rgba(20,14,10,0.34)';
+    ctx.beginPath();
+    ctx.roundRect(cardX + 4 * unit, cardY + 5 * unit, cardW, cardH, 10 * unit);
+    ctx.fill();
+
+    // Ivory paper fill
+    ctx.fillStyle = 'rgba(255,253,247,0.96)';
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 10 * unit);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(59,50,33,0.48)';
+    ctx.lineWidth = Math.max(1.5, 1.8 * unit);
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 10 * unit);
+    ctx.stroke();
+
+    // Gold accent top strip
+    ctx.fillStyle = '#FACB68';
+    ctx.fillRect(cardX + 22 * unit, cardY + 1, cardW - 44 * unit, 3.2 * unit);
+
+    ctx.fillStyle = '#2A2118';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    lines.forEach((ln, idx) => {
+      ctx.fillText(ln, W * 0.5, cardY + 14 * unit + lineH * (idx + 0.5));
+    });
+  }
+
+  ctx.restore();
+}
+
+function renderScene(t, st) {
+  const isP = st.isPortrait;
+
+  // Hardcover open/close choreography
+  const openFrac = smootherstep(0.45, 2.75, t) * (1 - smootherstep(17.5, 19.55, t));
+  leftPivot.rotation.z = -Math.PI * (1 - openFrac);
+
+  // Page turn sweep hides Spread A -> Spread B swap
+  const turnFrac = smootherstep(9.2, 10.6, t);
+  turnPivot.visible = t > 9.15 && t < 10.68;
+  turnPivot.rotation.z = Math.PI * turnFrac;
+
+  // Spread visibility
+  const showA = t < 10.0;
+  const showB = t >= 9.95 && t <= 19.0;
+  spreadA.visible = showA;
+  spreadB.visible = showB;
+
+  if (showA) {
+    const popA = smoothstep(2.1, 3.8, t) * (1 - smoothstep(8.7, 9.5, t));
+    for (const h of foldHingesA) {
+      const k = clamp((popA - h.delay * 0.35) / 0.65, 0, 1);
+      h.group.rotation.x = lerp(-Math.PI * 0.495, 0, smootherstep(0, 1, k));
+    }
+    for (const p of pinesA) {
+      const k = clamp((popA - p.delay * 0.35) / 0.65, 0, 1);
+      p.group.rotation.x = lerp(-Math.PI * 0.495, 0, smootherstep(0, 1, k));
+    }
+  }
+
+  // Make Spread B roof & body stay welded smoothly (scale Y pop-up feel instead of detaching gable)
+  if (showB) {
+    const popB = smoothstep(10.05, 11.4, t) * (1 - smoothstep(16.6, 17.55, t));
+    bridgeHinge.scale.set(1, Math.max(0.02, popB), 1);
+    for (const hb of housesB) {
+      const k = clamp((popB - hb.delay * 0.35) / 0.65, 0, 1);
+      hb.group.scale.set(1, Math.max(0.02, smootherstep(0, 1, k)), 1);
+    }
+    for (const l of lanternsB) {
+      l.scale.set(1, Math.max(0.02, popB), 1);
+    }
+  }
+
+  // Time-of-day backdrop & lighting mood shift (dawn -> daylight -> dusk -> cozy amber)
+  if (t < 5) {
+    workBg.lerpColors(cDawn, cDay, smoothstep(0, 5, t));
+  } else if (t < 11) {
+    workBg.lerpColors(cDay, cDusk, smoothstep(8.8, 12.2, t));
+  } else if (t < 16) {
+    workBg.copy(cDusk);
+  } else {
+    workBg.lerpColors(cDusk, cNight, smoothstep(16.2, 19.2, t));
+  }
+  scene.background.copy(workBg);
+  scene.fog.color.copy(workBg);
+
+  const duskFactor = smoothstep(9.2, 12.0, t) * (1 - smoothstep(17.0, 19.4, t));
+  world.sun.intensity = lerp(2.25, 0.38, duskFactor);
+  world.hemi.intensity = lerp(0.82, 0.22, duskFactor);
+  lanternLight.intensity = duskFactor * 6.8;
+  for (const m of windowMats) m.emissiveIntensity = lerp(0.18, 1.95, duskFactor);
+  for (const m of lanternMats) m.emissiveIntensity = lerp(0.25, 2.75, duskFactor);
+
+  // Subtle center shift when book is closed (only right half occupied) vs open (centered at x=0)
+  const centerX = lerp(HALF_W * 0.46, 0, openFrac);
+
+  // Smooth macro camera orbit tailored for 16:9 and 9:16 (full book fits cleanly in portrait!)
+  const az = lerp(0.14, 0.42, smootherstep(0, 8, t))
+    - lerp(0, 0.72, smootherstep(7.5, 15.5, t))
+    + lerp(0, 0.30, smootherstep(15.2, 20, t));
+  const baseDist = isP ? 18.8 : 9.0;
+  const dist = baseDist
+    - (isP ? 1.2 : 0.75) * smootherstep(2.0, 7.5, t)
+    + (isP ? 0.9 : 0.55) * smootherstep(15.5, 19.5, t);
+  const elev = (isP ? 7.4 : 3.85)
+    - (isP ? 1.0 : 0.65) * smootherstep(3.5, 10.5, t)
+    + (isP ? 0.9 : 0.65) * smootherstep(15.8, 19.5, t);
+
+  camera.position.set(centerX + Math.sin(az) * dist, elev, Math.cos(az) * dist);
+  camera.lookAt(centerX, lerp(0.42, 0.85, openFrac), -0.15);
+
+  world.renderToStage({ ctx: st.ctx, width: st.W, height: st.H });
+  drawEditorialOverlay(t, st);
+}
+
+stage.start((t, st) => renderScene(t, st));
+window.render = (t) => {
+  const secs = (window.TV && window.TV.project && window.TV.project.seconds) || DEFAULT_DURATION;
+  stage.seekTo((t * DEFAULT_DURATION) / secs);
+};
+</script>
+</body>
+</html>

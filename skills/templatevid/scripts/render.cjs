@@ -436,6 +436,35 @@ async function run() {
       console.log('OK · Chromium ' + b.version());
       return;
     }
+    if (mode === 'svg2jpg') {
+      const spec = JSON.parse(fs.readFileSync(0, 'utf8'));
+      const width = Number(spec.width);
+      const height = Number(spec.height);
+      const items = Array.isArray(spec.items) ? spec.items : [];
+      if (!(Number.isInteger(width) && width > 0 && Number.isInteger(height) && height > 0)) {
+        throw Error('Kích thước svg2jpg không hợp lệ.');
+      }
+      const page = await b.newPage({ viewport: { width, height }, serviceWorkers: 'block' });
+      await page.route('**/*', (route) => {
+        const u = route.request().url();
+        if (u.startsWith('data:') || u === 'about:blank') return route.continue();
+        return route.abort();
+      });
+      for (const item of items) {
+        const svgRaw = fs.readFileSync(item.svg, 'utf8');
+        const doc =
+          '<!doctype html><meta charset="utf-8"><style>' +
+          'html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}' +
+          'svg{display:block;width:100%;height:100%}</style>' +
+          svgRaw;
+        await page.setContent(doc, { waitUntil: 'load' });
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+        });
+        await page.screenshot({ path: item.jpg, type: 'jpeg', quality: 92 });
+      }
+      return;
+    }
     const j = JSON.parse(fs.readFileSync(0, 'utf8'));
     const layout = computeLayoutConfig(j.width, j.height, j.aspect);
     const page = await b.newPage({ viewport: { width: j.width, height: j.height }, serviceWorkers: 'block' });

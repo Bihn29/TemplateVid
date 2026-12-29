@@ -30,6 +30,7 @@ REQUIRED_SCRIPTS = (
     'scripts/layout.cjs',
     'scripts/qa.py',
     'scripts/mcp_server.py',
+    'scripts/studio_app.html',
     'scripts/RENDER.md',
     'scripts/package.json',
     'scripts/package-lock.json',

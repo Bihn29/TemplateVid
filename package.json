@@ -1,0 +1,42 @@
+{
+  "name": "templatevid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vietnamese & bilingual AI video creation skill with 239 style guides (133 ready-to-run standalone demos), two-step storyboard review, and local 1080p MP4 rendering at $0 video API cost.",
+  "license": "MIT",
+  "author": {
+    "name": "Bihn29",
+    "url": "https://github.com/Bihn29"
+  },
+  "homepage": "https://bihn29.github.io/TemplateVid/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bihn29/TemplateVid.git"
+  },
+  "keywords": [
+    "templatevid",
+    "video-generation",
+    "explainer-video",
+    "vietnamese",
+    "agent-skills",
+    "claude-code",
+    "antigravity-plugin",
+    "codex",
+    "cursor",
+    "mcp",
+    "threejs",
+    "canvas",
+    "ffmpeg"
+  ],
+  "scripts": {
+    "check": "python -B -X utf8 skills/check.py",
+    "demos:check": "python -B -X utf8 skills/templatevid/scripts/demos.py check",
+    "demos:inventory": "python -B -X utf8 skills/templatevid/scripts/demos.py inventory",
+    "serve": "python -B -X utf8 app/library.py",
+    "gallery:build": "python -B -X utf8 skills/build_site.py",
+    "mcp": "python -B -X utf8 skills/templatevid/scripts/mcp_server.py",
+    "test:js": "node --test skills/templatevid/scripts/layout.test.cjs skills/templatevid/scripts/reflow.test.cjs",
+    "test:py": "python -B -X utf8 -m unittest -v skills/test_validate_styles.py skills/test_qa.py skills/test_plugins_mcp.py skills/test_mcp.py skills/test_audio.py skills/test_edge_voice.py skills/test_p1_subtitles.py skills/test_p1_audio_loudnorm.py skills/test_p1_storyboard_thumb.py skills/test_p2_demos.py skills/test_p2_audio_thumb_pack.py",
+    "test": "npm run check && npm run test:js && npm run test:py"
+  }
+}

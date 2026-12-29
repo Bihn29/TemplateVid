@@ -18,7 +18,78 @@ from pathlib import Path
 from typing import Any
 
 SAMPLE_RATE = 48000
-VALID_SFX = frozenset({"whoosh", "soft-whoosh", "pop", "click", "tick", "chime", "rise", "paper"})
+VALID_SFX = frozenset(
+    {
+        "whoosh",
+        "soft-whoosh",
+        "pop",
+        "click",
+        "tick",
+        "chime",
+        "rise",
+        "paper",
+        "keystroke",
+        "marker",
+        "riser",
+        "sub_drop",
+        "radar_ping",
+        "data_tick",
+        "glitch",
+        "shutter",
+        "stamp",
+    }
+)
+SFX_ALIASES: dict[str, str] = {
+    "paper_flip": "paper",
+    "ui_click": "click",
+    "typewriter": "keystroke",
+    "highlighter": "marker",
+    "impact": "sub_drop",
+    "stomp": "sub_drop",
+}
+VALID_BGM = frozenset(
+    {
+        "editorial_pulse",
+        "minimal_pad",
+        "cyber_grid",
+        "docu_drone",
+        "bento_warm",
+        "finance_drive",
+    }
+)
+CHORD_PROGRESSIONS: dict[str, list[list[float]]] = {
+    "editorial_pulse": [
+        [220.0, 261.63, 329.63, 392.0],
+        [174.61, 220.0, 261.63, 349.23],
+        [196.0, 246.94, 293.66, 392.0],
+        [164.81, 196.0, 246.94, 329.63],
+    ],
+    "minimal_pad": [
+        [130.81, 196.0, 246.94, 293.66],
+        [110.0, 164.81, 220.0, 261.63],
+    ],
+    "cyber_grid": [
+        [110.0, 164.81, 220.0, 246.94],
+        [87.31, 130.81, 174.61, 220.0],
+        [98.0, 146.83, 196.0, 246.94],
+    ],
+    "docu_drone": [
+        [73.42, 110.0, 146.83, 220.0],
+        [65.41, 98.0, 146.83, 196.0],
+    ],
+    "bento_warm": [
+        [261.63, 329.63, 392.0, 493.88],
+        [220.0, 261.63, 329.63, 392.0],
+        [174.61, 220.0, 261.63, 329.63],
+        [196.0, 246.94, 293.66, 392.0],
+    ],
+    "finance_drive": [
+        [146.83, 220.0, 293.66, 349.23],
+        [130.81, 196.0, 261.63, 329.63],
+        [116.54, 174.61, 233.08, 293.66],
+        [130.81, 196.0, 261.63, 329.63],
+    ],
+}
 VALID_VOICE_SOURCES = frozenset({"user", "ai", "local"})
 SUPPORTED_AUDIO_SUFFIXES = frozenset({".wav", ".mp3", ".m4a", ".aac", ".ogg", ".opus", ".flac", ".webm"})
 DEFAULT_TARGET_I = -16.0
@@ -141,7 +212,9 @@ def _moving_average(vals: list[float], radius: int) -> list[float]:
 
 def synth_sfx(kind: str, sample_rate: int = SAMPLE_RATE, seed: int = 17) -> array.array:
     """Synthesize a deterministic procedural SFX clip as mono float32 samples."""
-    name = kind if kind in VALID_SFX else "whoosh"
+    raw = str(kind or "").lower().strip()
+    canonical = SFX_ALIASES.get(raw, raw)
+    name = canonical if canonical in VALID_SFX else "whoosh"
     rng = random.Random(seed)
     out = array.array("f")
 
@@ -210,6 +283,113 @@ def synth_sfx(kind: str, sample_rate: int = SAMPLE_RATE, seed: int = 17) -> arra
             out.append(val * env * 0.16)
         return out
 
+    if name == "keystroke":
+        dur = 0.065
+        n = int(sample_rate * dur)
+        noise = [rng.gauss(0.0, 1.0) for _ in range(n)]
+        smooth = _moving_average(noise, 2)
+        for i, v in enumerate(smooth):
+            t = i / sample_rate
+            burst = (noise[i] - v) * math.exp(-150.0 * t)
+            body = math.sin(2.0 * math.pi * 920.0 * t) * math.exp(-125.0 * t) * 0.35
+            out.append(max(-0.9, min(0.9, (burst * 0.45 + body) * 0.55)))
+        return out
+
+    if name == "marker":
+        dur = 0.28
+        n = int(sample_rate * dur)
+        noise = [rng.gauss(0.0, 1.0) for _ in range(n)]
+        smooth = _moving_average(noise, 3)
+        for i in range(n):
+            frac = i / max(1, n - 1)
+            env = math.sin(math.pi * frac) ** 0.75
+            out.append(max(-0.9, min(0.9, (noise[i] - smooth[i]) * env * 0.18)))
+        return out
+
+    if name == "riser":
+        dur = 0.85
+        n = int(sample_rate * dur)
+        noise = [rng.gauss(0.0, 1.0) for _ in range(n)]
+        smooth = _moving_average(noise, 6)
+        phase = 0.0
+        for i in range(n):
+            frac = i / max(1, n - 1)
+            freq = 140.0 * (4.2 ** (frac ** 1.7))
+            phase += 2.0 * math.pi * freq / sample_rate
+            env = (frac ** 1.55) * ((1.0 - frac) ** 0.12)
+            shimmer = smooth[i] * (frac ** 2.1) * 0.32
+            out.append(max(-0.9, min(0.9, (math.sin(phase) * 0.55 + shimmer) * env * 0.32)))
+        return out
+
+    if name == "sub_drop":
+        dur = 0.58
+        n = int(sample_rate * dur)
+        phase = 0.0
+        for i in range(n):
+            t = i / sample_rate
+            freq = 44.0 + 125.0 * math.exp(-19.0 * t)
+            phase += 2.0 * math.pi * freq / sample_rate
+            punch = rng.gauss(0.0, 1.0) * math.exp(-85.0 * t) * 0.22
+            sig = math.tanh((math.sin(phase) * math.exp(-6.2 * t) + punch) * 1.35)
+            out.append(sig * 0.48)
+        return out
+
+    if name == "radar_ping":
+        dur = 0.52
+        n = int(sample_rate * dur)
+        for i in range(n):
+            t = i / sample_rate
+            env = math.exp(-7.5 * t) * (1.0 - math.exp(-250.0 * t))
+            out.append(math.sin(2.0 * math.pi * 1480.0 * t) * env * 0.28)
+        return out
+
+    if name == "data_tick":
+        dur = 0.05
+        n = int(sample_rate * dur)
+        for i in range(n):
+            t = i / sample_rate
+            env = math.exp(-150.0 * t)
+            out.append(math.sin(2.0 * math.pi * 2450.0 * t) * env * 0.24)
+        return out
+
+    if name == "glitch":
+        dur = 0.14
+        n = int(sample_rate * dur)
+        for i in range(n):
+            t = i / sample_rate
+            f = 320.0 + 900.0 * ((t * 37.0) % 1.0)
+            sq = 1.0 if math.sin(2.0 * math.pi * f * t) >= 0.0 else -1.0
+            out.append(sq * math.exp(-18.0 * t) * 0.18)
+        return out
+
+    if name == "shutter":
+        dur = 0.14
+        n = int(sample_rate * dur)
+        delay = int(0.045 * sample_rate)
+        raw_n = [rng.gauss(0.0, 1.0) for _ in range(n)]
+        for i in range(n):
+            t = i / sample_rate
+            c1 = raw_n[i] * math.exp(-160.0 * t)
+            c2 = 0.0
+            if i >= delay:
+                t2 = (i - delay) / sample_rate
+                c2 = raw_n[i - delay] * math.exp(-170.0 * t2)
+            out.append(max(-0.9, min(0.9, (c1 + c2) * 0.24)))
+        return out
+
+    if name == "stamp":
+        dur = 0.26
+        n = int(sample_rate * dur)
+        phase = 0.0
+        for i in range(n):
+            t = i / sample_rate
+            freq = 65.0 + 180.0 * math.exp(-38.0 * t)
+            phase += 2.0 * math.pi * freq / sample_rate
+            thud = math.sin(phase) * math.exp(-16.0 * t)
+            snap = rng.gauss(0.0, 1.0) * math.exp(-95.0 * t) * 0.42
+            out.append(math.tanh((thud + snap) * 1.4) * 0.42)
+        return out
+
     # rise
     dur = 0.48
     n = int(sample_rate * dur)
@@ -218,6 +398,164 @@ def synth_sfx(kind: str, sample_rate: int = SAMPLE_RATE, seed: int = 17) -> arra
         phase = 2.0 * math.pi * (240.0 * t + 680.0 * t * t)
         env = max(0.0, math.sin(math.pi * i / max(1, n - 1))) ** 1.4
         out.append(math.sin(phase) * env * 0.18)
+    return out
+
+
+def synth_bgm(
+    style: str,
+    duration: float,
+    sample_rate: int = SAMPLE_RATE,
+    seed: int = 7,
+) -> array.array:
+    """Synthesize a deterministic procedural ambient BGM bed as mono float32 samples.
+
+    Synthesizes internally at 16 kHz and linearly upsamples to ``sample_rate`` so long
+    durations stay fast in pure Python while keeping harmonic content warm and clear
+    of narrator speech sibilance.
+    """
+    st = str(style or "").lower().strip()
+    if st not in VALID_BGM:
+        raise SystemExit(
+            f"Phong cách nhạc nền không hợp lệ: {style!r} "
+            f"(chọn một trong: {', '.join(sorted(VALID_BGM))})."
+        )
+    if not (math.isfinite(duration) and duration > 0.0):
+        raise SystemExit(f"Thời lượng nhạc nền không hợp lệ: {duration!r}")
+
+    out_n = max(1, int(math.ceil(duration * sample_rate)))
+    chords = CHORD_PROGRESSIONS[st]
+    active_arp = st in ("editorial_pulse", "cyber_grid", "finance_drive", "bento_warm")
+    bar_dur = 4.8 if st in ("minimal_pad", "docu_drone") else 3.2
+
+    internal_sr = min(sample_rate, 16000)
+    int_n = max(2, int(math.ceil(duration * internal_sr)) + 1)
+    bar_n = max(1, int(round(bar_dur * internal_sr)))
+    num_bars = (int_n + bar_n - 1) // bar_n
+
+    buf = [0.0] * int_n
+    two_pi_over_sr = (2.0 * math.pi) / internal_sr
+    rng = random.Random(seed)
+    phase_jit = [rng.uniform(0.0, 2.0 * math.pi) for _ in range(8)]
+
+    for b_idx in range(num_bars):
+        chord = chords[b_idx % len(chords)]
+        start = b_idx * bar_n
+        seg_len = min(bar_n, int_n - start)
+        if seg_len <= 0:
+            break
+        inv_len = 0.28 / len(chord)
+        att_n = max(1, int(0.45 * internal_sr))
+        rel_n = max(1, int(0.55 * internal_sr))
+        rel_start = max(att_n, bar_n - rel_n)
+
+        freqs = [(f * two_pi_over_sr, f * (1.002 if i % 2 == 0 else 0.998) * two_pi_over_sr, phase_jit[i % len(phase_jit)]) for i, f in enumerate(chord)]
+        sin = math.sin
+        for k in range(seg_len):
+            if k < att_n:
+                env = k / att_n
+            elif k >= rel_start:
+                env = max(0.0, (bar_n - k) / max(1, bar_n - rel_start))
+            else:
+                env = 1.0
+            s = 0.0
+            for w1, w2, ph in freqs:
+                s += (sin(w1 * k) + 0.55 * sin(w2 * k + ph)) * inv_len
+            buf[start + k] += s * env
+
+        if active_arp:
+            step_n = max(1, bar_n // 8)
+            exp = math.exp
+            decay_k = 9.5 / internal_sr
+            for s_idx in range(8):
+                st_i = start + s_idx * step_n
+                if st_i >= int_n:
+                    break
+                plen = min(int(step_n * 0.85), int_n - st_i)
+                arp_w = chord[s_idx % len(chord)] * 2.0 * two_pi_over_sr
+                for pk in range(plen):
+                    buf[st_i + pk] += sin(arp_w * pk) * exp(-pk * decay_k) * 0.075
+
+    # Gentle warm lowpass via moving average
+    buf = _moving_average(buf, 3)
+
+    # Upsample linearly from internal_sr -> sample_rate
+    out = array.array("f")
+    if internal_sr == sample_rate:
+        out.extend(buf[:out_n])
+    else:
+        ratio = (int_n - 2) / max(1, out_n - 1)
+        for i in range(out_n):
+            pos = i * ratio
+            idx = int(pos)
+            frac = pos - idx
+            out.append(buf[idx] + (buf[idx + 1] - buf[idx]) * frac)
+
+    # Smooth fade-in and fade-out
+    fade_in = min(int(0.5 * sample_rate), out_n // 4)
+    fade_out = min(int(0.9 * sample_rate), out_n // 3)
+    if fade_in > 1:
+        inv_fi = 1.0 / fade_in
+        for i in range(fade_in):
+            out[i] *= i * inv_fi
+    if fade_out > 1:
+        inv_fo = 1.0 / fade_out
+        for i in range(fade_out):
+            out[out_n - 1 - i] *= i * inv_fo
+
+    _normalize_peak(out, 0.30)
+    return out
+
+
+def apply_sidechain_ducking(
+    bed: array.array,
+    voice: array.array,
+    *,
+    sample_rate: int = SAMPLE_RATE,
+    duck_db: float = -9.0,
+    threshold: float = 0.015,
+    attack_ms: float = 40.0,
+    release_ms: float = 280.0,
+) -> array.array:
+    """Attenuate ``bed`` smoothly whenever ``voice`` contains speech energy."""
+    n = len(bed)
+    if n == 0 or not voice or duck_db >= 0.0:
+        return array.array("f", bed)
+
+    duck_gain = 10.0 ** (duck_db / 20.0)
+    hop = max(1, sample_rate // 100)  # 10 ms control frames
+    n_frames = (n + hop - 1) // hop
+    v_len = len(voice)
+
+    att_coeff = math.exp(-1.0 / max(1.0, (attack_ms / 1000.0) * (sample_rate / hop)))
+    rel_coeff = math.exp(-1.0 / max(1.0, (release_ms / 1000.0) * (sample_rate / hop)))
+
+    env_frames = [1.0] * (n_frames + 1)
+    cur_g = 1.0
+    for fi in range(n_frames):
+        s0 = fi * hop
+        s1 = min(v_len, s0 + hop)
+        if s1 > s0:
+            sq = 0.0
+            for k in range(s0, s1):
+                val = voice[k]
+                sq += val * val
+            rms = math.sqrt(sq / (s1 - s0))
+        else:
+            rms = 0.0
+        target = duck_gain if rms >= threshold else 1.0
+        coeff = att_coeff if target < cur_g else rel_coeff
+        cur_g = target + coeff * (cur_g - target)
+        env_frames[fi] = cur_g
+    env_frames[n_frames] = cur_g
+
+    out = array.array("f", [0.0]) * n
+    inv_hop = 1.0 / hop
+    for i in range(n):
+        fi = i // hop
+        frac = (i - fi * hop) * inv_hop
+        g0 = env_frames[fi]
+        g1 = env_frames[fi + 1]
+        out[i] = bed[i] * (g0 + (g1 - g0) * frac)
     return out
 
 
@@ -807,6 +1145,102 @@ def _pick_safe_out_path(out_dir: Path, base_name: str, source_paths: list[Path])
         idx_suffix += 1
 
 
+def _parse_bgm_spec(raw: Any, project_dir: Path) -> dict[str, Any] | None:
+    if raw is None or raw is False or raw == "":
+        return None
+    if isinstance(raw, bool):
+        return None
+    if isinstance(raw, str):
+        st = raw.strip().lower()
+        if st not in VALID_BGM:
+            raise SystemExit(
+                f"Phong cách nhạc nền không hợp lệ: {raw!r} "
+                f"(chọn một trong: {', '.join(sorted(VALID_BGM))})."
+            )
+        return {
+            "kind": "procedural",
+            "style": st,
+            "path": None,
+            "gain": 0.45,
+            "duckDb": -9.0,
+            "seed": 7,
+        }
+    if not isinstance(raw, dict):
+        raise SystemExit("Cấu hình bgm phải là chuỗi tên phong cách hoặc đối tượng.")
+
+    gain_raw = raw.get("gain", 0.45)
+    if isinstance(gain_raw, bool) or not isinstance(gain_raw, (int, float)) or not math.isfinite(float(gain_raw)):
+        raise SystemExit("bgm.gain phải là số hợp lệ.")
+    gain = float(gain_raw)
+    if not (0.0 < gain <= 1.0):
+        raise SystemExit(f"bgm.gain phải nằm trong (0, 1.0], nhận {gain}.")
+
+    duck_raw = raw.get("duckDb", -9.0)
+    if isinstance(duck_raw, bool) or not isinstance(duck_raw, (int, float)) or not math.isfinite(float(duck_raw)):
+        raise SystemExit("bgm.duckDb phải là số hợp lệ.")
+    duck_db = float(duck_raw)
+    if not (-24.0 <= duck_db <= 0.0):
+        raise SystemExit(f"bgm.duckDb phải nằm trong [-24.0, 0.0], nhận {duck_db}.")
+
+    if raw.get("path"):
+        p_raw = str(raw["path"]).strip()
+        p = Path(p_raw)
+        resolved = p.resolve() if p.is_absolute() else (project_dir / p).resolve()
+        if not resolved.is_file():
+            raise SystemExit(f"Thiếu tệp nhạc nền: {resolved}")
+        if resolved.suffix.lower() not in SUPPORTED_AUDIO_SUFFIXES:
+            raise SystemExit(f"Định dạng nhạc nền chưa hỗ trợ: {resolved.suffix}")
+        _probe_audio_stream(resolved, label="nhạc nền")
+        return {
+            "kind": "file",
+            "style": None,
+            "path": resolved,
+            "gain": gain,
+            "duckDb": duck_db,
+            "seed": 7,
+        }
+
+    st_raw = raw.get("style")
+    if not isinstance(st_raw, str) or st_raw.strip().lower() not in VALID_BGM:
+        raise SystemExit(
+            f"bgm.style không hợp lệ: {st_raw!r} "
+            f"(chọn một trong: {', '.join(sorted(VALID_BGM))})."
+        )
+    seed_raw = raw.get("seed", 7)
+    if isinstance(seed_raw, bool) or not isinstance(seed_raw, int):
+        raise SystemExit("bgm.seed phải là số nguyên.")
+    return {
+        "kind": "procedural",
+        "style": st_raw.strip().lower(),
+        "path": None,
+        "gain": gain,
+        "duckDb": duck_db,
+        "seed": seed_raw,
+    }
+
+
+def _load_bgm_file_bed(path: Path, total_samples: int, sample_rate: int = SAMPLE_RATE) -> array.array:
+    clip = decode_mono_f32(path, sample_rate=sample_rate)
+    if not clip:
+        raise SystemExit(f"Không giải mã được tệp nhạc nền: {path.name}")
+    _normalize_peak(clip, 0.35)
+    out = array.array("f")
+    while len(out) < total_samples:
+        need = total_samples - len(out)
+        out.extend(clip[:need])
+    fade_in = min(int(0.4 * sample_rate), total_samples // 4)
+    fade_out = min(int(0.8 * sample_rate), total_samples // 3)
+    if fade_in > 1:
+        inv_fi = 1.0 / fade_in
+        for i in range(fade_in):
+            out[i] *= i * inv_fi
+    if fade_out > 1:
+        inv_fo = 1.0 / fade_out
+        for i in range(fade_out):
+            out[total_samples - 1 - i] *= i * inv_fo
+    return out
+
+
 def _finalize_track_to_m4a(
     track: array.array,
     dest: Path,
@@ -884,8 +1318,9 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path, *, lock
     has_scene_voice = any(isinstance(s, dict) and s.get("voice") for s in scenes)
     sfx_events = list(job.get("sfx") or [])
     auto_sfx = bool(job.get("autoSfx", False))
+    bgm_spec = _parse_bgm_spec(job.get("bgm"), project_dir)
 
-    if not has_scene_voice and not voice_segments and not sfx_events and not auto_sfx:
+    if not has_scene_voice and not voice_segments and not sfx_events and not auto_sfx and bgm_spec is None:
         # Master-only audio: run non-destructive two-pass loudnorm into out_dir when enabled
         if master_path is not None and ln_cfg["enabled"]:
             out_res = out_dir.resolve()
@@ -1115,10 +1550,12 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path, *, lock
 
     seconds = _parse_seconds(job["seconds"])
     mix_dir.mkdir(parents=True, exist_ok=True)
+    if bgm_spec is not None and bgm_spec["path"] is not None:
+        source_paths.append(bgm_spec["path"])
     mix_path = _pick_safe_out_path(mix_dir, "audio-mix.m4a", source_paths)
 
     total_samples = max(1, int(math.ceil(seconds * SAMPLE_RATE)))
-    track = array.array("f", [0.0]) * total_samples
+    voice_track = array.array("f", [0.0]) * total_samples
 
     # 2. Mix master audio track if provided
     if master_path is not None and master_spec is not None:
@@ -1128,7 +1565,7 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path, *, lock
         if abs(m_gain - 1.0) > 1e-6:
             for i in range(len(master)):
                 master[i] = max(-0.98, min(0.98, master[i] * m_gain))
-        _mix_into(track, 0.0, master, 1.0)
+        _mix_into(voice_track, 0.0, master, 1.0)
         voice_meta.insert(
             0,
             {
@@ -1151,9 +1588,43 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path, *, lock
             },
         )
 
-    # 3. Mix per-scene & segment voice clips
+    # 3. Mix per-scene & segment voice clips into voice_track
     for _, voice_start, clip in voice_clips:
-        _mix_into(track, voice_start, clip, 1.0)
+        _mix_into(voice_track, voice_start, clip, 1.0)
+
+    has_voice = bool(voice_clips or master_path is not None)
+    track = array.array("f", voice_track)
+
+    # 3b. Synthesize or load optional BGM bed with true sidechain ducking under voice
+    bgm_report: dict[str, Any] | None = None
+    if bgm_spec is not None:
+        if bgm_spec["kind"] == "procedural":
+            bgm_track = synth_bgm(bgm_spec["style"], seconds, SAMPLE_RATE, seed=bgm_spec["seed"])
+        else:
+            bgm_track = _load_bgm_file_bed(bgm_spec["path"], total_samples, SAMPLE_RATE)
+        if len(bgm_track) < total_samples:
+            bgm_track.extend([0.0] * (total_samples - len(bgm_track)))
+        elif len(bgm_track) > total_samples:
+            bgm_track = bgm_track[:total_samples]
+        ducked = False
+        if has_voice:
+            bgm_track = apply_sidechain_ducking(
+                bgm_track,
+                voice_track,
+                sample_rate=SAMPLE_RATE,
+                duck_db=bgm_spec["duckDb"],
+            )
+            ducked = True
+        _mix_into(track, 0.0, bgm_track, bgm_spec["gain"])
+        bgm_report = {
+            "enabled": True,
+            "kind": bgm_spec["kind"],
+            "style": bgm_spec["style"],
+            "path": str(bgm_spec["path"]) if bgm_spec["path"] is not None else None,
+            "gain": bgm_spec["gain"],
+            "ducked": ducked,
+            "duckDb": bgm_spec["duckDb"] if ducked else 0.0,
+        }
 
     # 4. Auto-place subtle transition SFX if requested
     if auto_sfx:
@@ -1166,7 +1637,6 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path, *, lock
             sfx_events.append({"at": t, "type": kind, "gain": 0.45})
 
     # 5. Mix SFX events (kept gentle under narration)
-    has_voice = bool(voice_clips or master_path is not None)
     sfx_ceiling = 0.35 if has_voice else 0.75
     for idx, ev in enumerate(sfx_events):
         if not isinstance(ev, dict):
@@ -1183,6 +1653,8 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path, *, lock
     report = _finalize_track_to_m4a(track, mix_path, ln_cfg)
     job["audio"] = str(mix_path)
     job["loudnormReport"] = report
+    if bgm_report is not None:
+        job["bgmReport"] = bgm_report
     if voice_meta:
         job["voiceMeta"] = voice_meta
     if voice_spans:

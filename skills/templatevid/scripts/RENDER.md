@@ -31,7 +31,8 @@ Viết `project.json` bằng UTF-8 trong thư mục công việc. Mốc tính b�
 - `audio`: chuỗi đường dẫn hoặc đối tượng `{"path": "voice.wav", "source": "user"|"ai", "trimStart": 0, "trimEnd": 8.5, "gain": 1.0}`. Tệp `audio` gốc phải vừa trong `seconds` ban đầu.
 - `scenes[].voice`: chuỗi đường dẫn, đối tượng mô tả, hoặc mảng nhiều đoạn (tự nối tuần tự theo `voiceClipGap`). `run.py` mặc định tự đo thời lượng giọng thực tế (giữ nguyên âm cuối), căn lại mốc `start` và trộn ra `audio-mix.m4a` (nếu trùng đường dẫn nguồn sẽ tự thêm hậu tố như `audio-mix-1.m4a`); khi `"syncVoice": false`, giữ nguyên mốc cảnh và tính thời lượng theo đoạn kết thúc muộn nhất.
 - `voiceSegments`: mảng đoạn giọng cấp dự án `[{"path": "...", "start": 0.5, "scene": 0, "source": "user"|"ai", "words": [...]}]`.
-- `autoSfx` / `sfx`: hiệu ứng âm thanh tổng hợp ngoại tuyến (`whoosh`, `soft-whoosh`, `pop`, `click`, `tick`, `chime`, `rise`, `paper`), tự hạ âm lượng dưới lời kể.
+- `autoSfx` / `sfx`: **17 hiệu ứng âm thanh thủ tục ngoại tuyến** (`whoosh`, `soft-whoosh`, `pop`, `click`, `tick`, `chime`, `rise`, `paper`, `keystroke`, `marker`, `riser`, `sub_drop`, `radar_ping`, `data_tick`, `glitch`, `shutter`, `stamp`; hỗ trợ alias `paper_flip`, `ui_click`, `typewriter`, `highlighter`, `impact`, `stomp`), tự hạ mức trần dưới lời kể.
+- `bgm` (**tùy chọn, mặc định tắt**): chọn 1 trong **6 nền nhạc thủ tục** (`editorial_pulse`, `minimal_pad`, `cyber_grid`, `docu_drone`, `bento_warm`, `finance_drive`) hoặc tệp âm thanh cục bộ (`{"path": "music.mp3", "gain": 0.25, "duckDb": -9.0}`). Khi có lời đọc, bộ trộn chạy **sidechain ducking thật** (mặc định `-9 dB`, attack `40ms`, release `280ms`) và ghi báo cáo vào `bgmReport` trong `render-report.json`.
 - **FFmpeg `loudnorm` hai lượt có kiểm tra:** mặc định bật (`targetI: -16.0`, `targetTP: -1.5`, `targetLRA: 11.0`), tự khóa số mẫu PCM sau lượt 2 để giữ nguyên thời lượng và độ đồng bộ timeline, sau đó đo kiểm lại LUFS/True Peak trên tệp đích. Chỉ có `audio` gốc cũng được chuẩn hóa sang `audio-norm.m4a` trong thư mục đích, **không sửa hoặc ghi đè tệp nguồn**. Có thể tùy chỉnh bằng `"loudnorm": {"targetI": -16, "targetTP": -1.5, "targetLRA": 11}` hoặc `"loudnorm": false`.
 
 ### Phụ đề từng từ & xuất SRT / VTT UTF-8 tự động
@@ -90,6 +91,7 @@ Có thể xuất cả dọc lẫn ngang từ một `project.json`:
     python -B "S/scripts/run.py" render outputs/cau-chuyen/source/project.json --out outputs/cau-chuyen
     python -B "S/scripts/run.py" render outputs/cau-chuyen/source/project.json --out outputs/cau-chuyen-both --aspect both
     python -B "S/scripts/run.py" thumbnail outputs/cau-chuyen/video.mp4 --out outputs/cau-chuyen/thumbnail-custom.jpg
+    python -B "S/scripts/run.py" thumb-pack --topic "Chủ đề video" --template vox-halftone --badge "1080P" --out outputs/cau-chuyen-thumb --jpg
 
 - `review` kiểm tra tự động chữ DOM, chữ Canvas và chống kéo méo ở các mốc **đầu / giữa / cuối** mỗi cảnh rồi tạo `scene-N.jpg` ở giữa mỗi cảnh để kiểm tra bằng mắt trước khi xuất.
 - `render` dựng `video.mp4`, chạy `scripts/qa.py` kiểm tra giải mã, kích thước, thời lượng, màn hình đen, đứng hình và đường âm thanh/im lặng khi có lời, tự động xuất `thumbnail.jpg` + `thumbnail.json` từ khung phù hợp không đen, và ghi tổng hợp vào `render-report.json`.
