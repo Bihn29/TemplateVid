@@ -54,4 +54,8 @@ Với Three.js, khai báo import map cho three trỏ tới /node_modules/three/b
     python -B "S/scripts/run.py" review outputs/cau-chuyen/source/project.json --out outputs/cau-chuyen
     python -B "S/scripts/run.py" render outputs/cau-chuyen/source/project.json --out outputs/cau-chuyen
 
-review tạo scene-N.jpg ở giữa mỗi cảnh. Kiểm tra bằng mắt trước khi xuất. Chế độ tự động tự sửa và chạy tiếp. Chế độ duyệt dừng đúng các bước trong SKILL.md. render dựng video.mp4, xác minh luồng hình và tiếng, thời lượng rồi giải mã để phát hiện lỗi. Nếu tệp đã có, chọn --out mới.
+- `run.py` tự nạp `styles/<id>.json` an toàn và hợp nhất theo thứ tự ưu tiên: **dữ liệu dự án của người dùng > `styles/<id>.json` > mặc định `SKILL.md`** (không dùng `referenceDuration` ghi đè `seconds`), đồng thời phơi ra `window.TV.project`, `window.TV.style`, `window.TV.palette`, `window.TV.typography`, `window.TV.pacing` và `window.TV.audio`.
+- `review` kiểm tra tự động chữ DOM và chữ Canvas ở các mốc **đầu / giữa / cuối** mỗi cảnh rồi tạo `scene-N.jpg` ở giữa mỗi cảnh để kiểm tra bằng mắt trước khi xuất. Chế độ duyệt (`--review`) dừng đúng 2 bước trong `SKILL.md`.
+- `render` dựng `video.mp4` rồi chạy `scripts/qa.py` kiểm tra giải mã, kích thước, thời lượng, màn hình đen, đứng hình và đường âm thanh/im lặng khi có lời. Với cảnh tĩnh chủ động (thẻ nghỉ, bảng tóm tắt cố định), đặt `"static": true` trên phần tử `scenes[]` tương ứng hoặc `"allowStatic": true` ở cấp dự án để tránh báo nhầm đứng hình.
+- **Vòng tự sửa QA hữu hạn (tối đa 3 vòng):** khi `review` hoặc `render` báo lỗi QA, sửa đúng nguyên nhân (bố cục chữ, chuyển động, thời lượng hoặc đường tiếng) rồi kiểm tra lại, **tối đa 3 vòng**. Nếu sau 3 vòng vẫn thất bại, dừng lại báo rõ log lỗi.
+- **Không ghi đè:** nếu `video.mp4` đã tồn tại trong thư mục đích, `run.py` sẽ từ chối — luôn chọn `--out` mới để giữ nguyên bản đã duyệt.

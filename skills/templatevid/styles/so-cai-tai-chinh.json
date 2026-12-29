@@ -33,9 +33,10 @@
   },
   "pacing": {
     "beats": [
+      0.0,
       12.3
     ],
-    "sceneCount": 3,
+    "sceneCount": 2,
     "transition": "smooth"
   },
   "audio": {

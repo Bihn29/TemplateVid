@@ -1248,4 +1248,58 @@ function inspectLayout(options) {
   return issues;
 }
 
-module.exports = { inspectLayout, checkBoxes };
+function checkCanvasTexts(entries, viewport, options) {
+  const opts = options && typeof options === 'object' ? options : {};
+  const list = Array.isArray(entries) ? entries : [];
+  const dupTol = typeof opts.duplicateTolerance === 'number' ? opts.duplicateTolerance : 3;
+  const deduped = [];
+
+  for (let i = 0; i < list.length; i++) {
+    const entry = list[i];
+    if (!entry || typeof entry !== 'object') continue;
+    const text = typeof entry.text === 'string' ? entry.text.trim() : '';
+    if (!text) continue;
+    const alpha = typeof entry.alpha === 'number' ? entry.alpha : 1;
+    if (alpha <= 0.05) continue;
+    const r = entry.rect;
+    if (!r || typeof r !== 'object') continue;
+    const width = r.right - r.left;
+    const height = r.bottom - r.top;
+    if (!(Number.isFinite(width) && Number.isFinite(height) && width > 0.5 && height > 0.5)) continue;
+
+    // Deduplicate strokeText + fillText or repeated draws of identical text at the same spot
+    let isDup = false;
+    for (let j = 0; j < deduped.length; j++) {
+      const prev = deduped[j];
+      if (
+        prev.text === text &&
+        Math.abs(prev.rect.left - r.left) <= dupTol &&
+        Math.abs(prev.rect.top - r.top) <= dupTol &&
+        Math.abs(prev.rect.right - r.right) <= dupTol &&
+        Math.abs(prev.rect.bottom - r.bottom) <= dupTol
+      ) {
+        isDup = true;
+        break;
+      }
+    }
+    if (!isDup) {
+      deduped.push({
+        id: entry.id || ('canvas-' + deduped.length),
+        selector: 'canvas-text("' + (text.length > 24 ? text.slice(0, 23) + '…' : text) + '")',
+        text,
+        rect: { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
+      });
+    }
+  }
+
+  return checkBoxes(
+    { viewport, texts: deduped, boxes: [] },
+    {
+      overlapTolerance: typeof opts.overlapTolerance === 'number' ? opts.overlapTolerance : 2,
+      offscreenTolerance: typeof opts.offscreenTolerance === 'number' ? opts.offscreenTolerance : 2,
+      minOverlapArea: typeof opts.minOverlapArea === 'number' ? opts.minOverlapArea : 24,
+    }
+  );
+}
+
+module.exports = { inspectLayout, checkBoxes, checkCanvasTexts };

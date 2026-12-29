@@ -24,6 +24,7 @@ REQUIRED_SCRIPTS = (
     'scripts/render.cjs',
     'scripts/audio.py',
     'scripts/layout.cjs',
+    'scripts/qa.py',
     'scripts/mcp_server.py',
     'scripts/RENDER.md',
     'scripts/package.json',

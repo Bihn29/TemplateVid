@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { inspectLayout, checkBoxes } = require('./layout.cjs');
+const { inspectLayout, checkBoxes, checkCanvasTexts } = require('./layout.cjs');
 
 // ---------------------------------------------------------------------------
 // Minimal DOM harness for running serialized inspectLayout() in pure Node
@@ -615,4 +615,34 @@ test('inspectLayout catches visibility:visible child inside visibility:hidden pa
   assert.equal(off.offscreen.right, 80);
   assert.ok(ov);
   assert.equal(ov.overflow.bottom, 48);
+});
+
+// ---------------------------------------------------------------------------
+// checkCanvasTexts: Canvas draw-call text overlap, offscreen & false-positive guards
+// ---------------------------------------------------------------------------
+test('checkCanvasTexts detects overlapping and offscreen canvas text', () => {
+  const issues = checkCanvasTexts(
+    [
+      { id: 't1', text: 'Tiêu đề chính', alpha: 1, rect: { left: 100, top: 100, right: 360, bottom: 148 } },
+      { id: 't2', text: 'Phụ đề đè lên', alpha: 1, rect: { left: 180, top: 120, right: 420, bottom: 164 } },
+      { id: 't3', text: 'Tràn biên phải', alpha: 1, rect: { left: 590, top: 300, right: 760, bottom: 340 } },
+    ],
+    { width: 720, height: 1280 }
+  );
+  const types = issues.map((i) => i.type).sort();
+  assert.deepEqual(types, ['offscreen', 'overlap']);
+});
+
+test('checkCanvasTexts deduplicates strokeText+fillText and ignores invisible or blank text', () => {
+  const issues = checkCanvasTexts(
+    [
+      { id: 'a1', method: 'strokeText', text: 'Xin chào', alpha: 1, rect: { left: 80, top: 100, right: 260, bottom: 140 } },
+      { id: 'a2', method: 'fillText', text: 'Xin chào', alpha: 1, rect: { left: 81, top: 101, right: 261, bottom: 141 } },
+      { id: 'b1', method: 'fillText', text: '   ', alpha: 1, rect: { left: 80, top: 100, right: 260, bottom: 140 } },
+      { id: 'c1', method: 'fillText', text: 'Mờ ẩn', alpha: 0.03, rect: { left: 80, top: 100, right: 900, bottom: 140 } },
+      { id: 'd1', method: 'fillText', text: 'Nhãn riêng', alpha: 1, rect: { left: 80, top: 200, right: 240, bottom: 236 } },
+    ],
+    { width: 720, height: 1280 }
+  );
+  assert.deepEqual(issues, []);
 });

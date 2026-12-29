@@ -31,7 +31,7 @@ jobs:
       - name: Run full verification suite
         run: |
           python -B -X utf8 skills/check.py
-          python -B -X utf8 -m unittest -v skills/test_mcp.py skills/test_audio.py skills/test_install.py
+          python -B -X utf8 -m unittest -v skills/test_validate_styles.py skills/test_qa.py skills/test_plugins_mcp.py skills/test_mcp.py skills/test_audio.py skills/test_install.py
           node --test skills/templatevid/scripts/layout.test.cjs
 
       - name: Build and validate public Skill ZIP

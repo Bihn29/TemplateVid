@@ -5,7 +5,7 @@ description: "Dựng truyện dân gian, ngụ ngôn hoặc giải thích nguồ
 
 # Sân Khấu Giấy
 
-Hỏi chủ đề nếu thiếu. Nhận thời lượng, người xem, ngôn ngữ, tỷ lệ, dữ kiện và công cụ có sẵn. Mặc định tiếng Việt, dọc 9:16, 60 giây. Làm độc lập bằng hướng dẫn dưới đây kể cả khi không có mạng, tệp minh họa hay video. Khi có mẫu chỉ dùng để so nhịp và chất liệu. Không đưa nhân vật hay nội dung từ tích cũ vào truyện mới.
+Hỏi chủ đề nếu thiếu. Nhận thời lượng, người xem, ngôn ngữ, tỷ lệ, dữ kiện và công cụ có sẵn. Mặc định tiếng Việt, dọc 9:16, 30 giây. Làm độc lập bằng hướng dẫn dưới đây kể cả khi không có mạng, tệp minh họa hay video. Khi có mẫu chỉ dùng để so nhịp và chất liệu. Không đưa nhân vật hay nội dung từ tích cũ vào truyện mới.
 
 ## Hai cách thực hiện
 - Tự động nếu người dùng muốn bản hoàn chỉnh. Lập bảng cảnh, dựng thử, kiểm tra và sửa trước khi xuất. Khi cần dịch vụ trả phí mới, hỏi trước.

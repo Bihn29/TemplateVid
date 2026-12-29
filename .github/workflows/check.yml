@@ -45,7 +45,13 @@ jobs:
         run: python -B -X utf8 skills/check.py
 
       - name: Run Python unit and integration tests
-        run: python -B -X utf8 -m unittest -v skills/test_mcp.py skills/test_audio.py skills/test_install.py
+        run: python -B -X utf8 -m unittest -v skills/test_validate_styles.py skills/test_qa.py skills/test_plugins_mcp.py skills/test_mcp.py skills/test_audio.py skills/test_install.py
+
+      - name: Render real offline MP4 fixture (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          python -B -X utf8 skills/templatevid/scripts/run.py setup
+          python -B -X utf8 -m unittest -v skills/test_render_pipeline.py
 
       - name: Check JavaScript syntax and layout tests
         run: |

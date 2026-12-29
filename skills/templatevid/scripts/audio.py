@@ -269,7 +269,7 @@ def _probe_master_audio(master_path: Path) -> float:
     return dur
 
 
-def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool:
+def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path, *, lock_seconds: bool = False) -> bool:
     """Resolve voice clips, sync scene timings if requested, and mix SFX.
 
     Mutates ``job`` in place (updating ``scenes[*].start``, ``seconds``, and ``audio``)
@@ -309,6 +309,7 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool
 
     # 1. Decode per-scene voice clips and align scene start times if needed
     voice_clips: list[tuple[int, float, array.array]] = []
+    planned_starts: dict[int, float] = {}
     if has_scene_voice:
         cursor = lead_in
         max_voice_end = 0.0
@@ -320,8 +321,8 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool
             vrel = scene.get("voice")
             if not vrel:
                 if auto_align and idx > 0 and scene.get("start", 0) < cursor:
-                    scene["start"] = round(cursor, 3)
-                s_start = _parse_nonneg(scene.get("start", cursor), "start")
+                    planned_starts[idx] = round(cursor, 3)
+                s_start = _parse_nonneg(planned_starts.get(idx, scene.get("start", cursor)), "start")
                 cursor = max(cursor, s_start) + gap
                 continue
 
@@ -336,7 +337,7 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool
 
             if auto_align:
                 start_t = 0.0 if idx == 0 else round(cursor, 3)
-                scene["start"] = start_t
+                planned_starts[idx] = start_t
                 voice_start = lead_in if idx == 0 else start_t + 0.12
             else:
                 voice_start = _parse_nonneg(scene.get("start", cursor), "start")
@@ -350,7 +351,15 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool
         end_cursor = cursor if auto_align else (max_voice_end + gap)
         min_seconds = round(end_cursor + 0.25, 2)
         if supplied_seconds < min_seconds:
+            if lock_seconds:
+                raise SystemExit(
+                    f"Xung đột thời lượng: lời thực tế cần {min_seconds}s nhưng người dùng đã khóa "
+                    f"{supplied_seconds}s. Hãy rút gọn lời hoặc tăng seconds."
+                )
             job["seconds"] = min_seconds
+
+        for idx, start_t in planned_starts.items():
+            scenes[idx]["start"] = start_t
 
     seconds = _parse_seconds(job["seconds"])
     if any(p == mix_path for p in source_paths):

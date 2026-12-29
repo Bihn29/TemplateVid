@@ -190,6 +190,43 @@ class TestTemplateVidAudio(unittest.TestCase):
             self.assertGreater(len(tail_window), 100)
             self.assertGreater(max(abs(x) for x in tail_window), 0.05)
 
+    def test_locked_seconds_conflict_raises_without_mutating_or_writing_mix(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            out = p / "out"
+            out.mkdir()
+            v1 = p / "v1.m4a"
+            tv_audio.encode_m4a(_make_tone(1.8, 330.0), v1)
+
+            job_locked = {
+                "seconds": 1.5,
+                "scenes": [
+                    {"start": 0.0, "title": "Scene 1", "voice": "v1.m4a"},
+                    {"start": 0.6, "title": "Scene 2"},
+                ],
+            }
+            with self.assertRaises(SystemExit) as ctx:
+                tv_audio.prepare_audio(job_locked, p, out, lock_seconds=True)
+            self.assertIn("Xung đột thời lượng", str(ctx.exception))
+            self.assertEqual(job_locked["seconds"], 1.5)
+            self.assertEqual(job_locked["scenes"][0]["start"], 0.0)
+            self.assertEqual(job_locked["scenes"][1]["start"], 0.6)
+            self.assertNotIn("audio", job_locked)
+            self.assertFalse((out / "audio-mix.m4a").exists())
+
+            # Without lock_seconds, default auto-extend behavior remains intact
+            job_unlocked = {
+                "seconds": 1.5,
+                "scenes": [
+                    {"start": 0.0, "title": "Scene 1", "voice": "v1.m4a"},
+                    {"start": 0.6, "title": "Scene 2"},
+                ],
+            }
+            mixed = tv_audio.prepare_audio(job_unlocked, p, out, lock_seconds=False)
+            self.assertTrue(mixed)
+            self.assertGreater(job_unlocked["seconds"], 1.5)
+            self.assertTrue((out / "audio-mix.m4a").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
