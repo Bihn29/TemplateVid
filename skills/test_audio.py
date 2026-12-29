@@ -23,6 +23,23 @@ def _make_tone(duration_s: float, freq: float = 440.0, pad_silence_s: float = 0.
     return pad + body + pad
 
 
+def _write_wav(samples: array.array, dest: Path, sample_rate: int = tv_audio.SAMPLE_RATE) -> None:
+    import wave
+
+    pcm = array.array(
+        "h",
+        (max(-32767, min(32767, int(round(v * 32767.0)))) for v in samples),
+    )
+    if sys.byteorder != "little":
+        pcm.byteswap()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(dest), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm.tobytes())
+
+
 class TestTemplateVidAudio(unittest.TestCase):
     def test_all_procedural_sfx_are_deterministic_and_non_empty(self) -> None:
         for kind in sorted(tv_audio.VALID_SFX):
@@ -79,6 +96,99 @@ class TestTemplateVidAudio(unittest.TestCase):
             self.assertTrue(any(s["codec_type"] == "audio" for s in info["streams"]))
             dur = float(info["format"]["duration"])
             self.assertAlmostEqual(dur, job["seconds"], delta=0.15)
+
+    def test_master_audio_longer_than_job_seconds_raises_before_writing_with_autosfx(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            out = p / "out"
+            out.mkdir()
+            master = p / "master.wav"
+            _write_wav(_make_tone(2.4, 440.0), master)
+
+            job = {
+                "seconds": 1.0,
+                "audio": "master.wav",
+                "autoSfx": True,
+                "scenes": [{"start": 0.0, "title": "A"}, {"start": 0.5, "title": "B"}],
+            }
+            with self.assertRaises(SystemExit):
+                tv_audio.prepare_audio(job, p, out)
+            self.assertFalse((out / "audio-mix.m4a").exists())
+
+    def test_master_audio_longer_than_job_seconds_raises_before_writing_with_sfx(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            out = p / "out"
+            out.mkdir()
+            master = p / "master.wav"
+            _write_wav(_make_tone(2.4, 440.0), master)
+
+            job = {
+                "seconds": 1.0,
+                "audio": "master.wav",
+                "sfx": [{"at": 0.2, "type": "pop", "gain": 0.4}],
+                "scenes": [{"start": 0.0, "title": "A"}],
+            }
+            with self.assertRaises(SystemExit):
+                tv_audio.prepare_audio(job, p, out)
+            self.assertFalse((out / "audio-mix.m4a").exists())
+
+    def test_equal_duration_master_wav_preserves_tail_signal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            out = p / "out"
+            out.mkdir()
+            master = p / "master.wav"
+            _write_wav(_make_tone(1.0, 440.0), master)
+
+            job = {
+                "seconds": 1.0,
+                "audio": "master.wav",
+                "sfx": [{"at": 0.05, "type": "click", "gain": 0.3}],
+                "scenes": [{"start": 0.0, "title": "A"}],
+            }
+            mixed = tv_audio.prepare_audio(job, p, out)
+            self.assertTrue(mixed)
+            mix_path = Path(job["audio"])
+            self.assertTrue(mix_path.is_file())
+
+            decoded = tv_audio.decode_mono_f32(mix_path)
+            sr = tv_audio.SAMPLE_RATE
+            tail_window = decoded[int(0.85 * sr) : int(0.98 * sr)]
+            self.assertGreater(len(tail_window), 100)
+            self.assertGreater(max(abs(x) for x in tail_window), 0.05)
+
+    def test_sync_voice_false_long_early_scene_auto_extends_and_preserves_tail(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            out = p / "out"
+            out.mkdir()
+            v1 = p / "v1.wav"
+            v2 = p / "v2.wav"
+            _write_wav(_make_tone(3.0, 330.0), v1)
+            _write_wav(_make_tone(0.4, 550.0), v2)
+
+            job = {
+                "seconds": 1.5,
+                "syncVoice": False,
+                "scenes": [
+                    {"start": 0.0, "title": "Scene 1", "voice": "v1.wav"},
+                    {"start": 0.5, "title": "Scene 2", "voice": "v2.wav"},
+                ],
+            }
+            mixed = tv_audio.prepare_audio(job, p, out)
+            self.assertTrue(mixed)
+            self.assertEqual(job["scenes"][0]["start"], 0.0)
+            self.assertEqual(job["scenes"][1]["start"], 0.5)
+            self.assertGreaterEqual(job["seconds"], 3.5)
+
+            mix_path = Path(job["audio"])
+            self.assertTrue(mix_path.is_file())
+            decoded = tv_audio.decode_mono_f32(mix_path)
+            sr = tv_audio.SAMPLE_RATE
+            tail_window = decoded[int(2.6 * sr) : int(2.95 * sr)]
+            self.assertGreater(len(tail_window), 100)
+            self.assertGreater(max(abs(x) for x in tail_window), 0.05)
 
 
 if __name__ == "__main__":

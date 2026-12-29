@@ -226,6 +226,49 @@ def encode_m4a(samples: array.array, dest: Path, sample_rate: int = SAMPLE_RATE)
     )
 
 
+def _parse_seconds(val: Any) -> float:
+    if isinstance(val, bool) or not isinstance(val, (int, float, str)):
+        raise SystemExit("Thời lượng không hợp lệ.")
+    try:
+        s = float(val)
+    except ValueError as exc:
+        raise SystemExit("Thời lượng không hợp lệ.") from exc
+    if not (math.isfinite(s) and 0.0 < s <= 3600.0):
+        raise SystemExit("Thời lượng không hợp lệ.")
+    return s
+
+
+def _parse_nonneg(val: Any, label: str) -> float:
+    if isinstance(val, bool) or not isinstance(val, (int, float, str)):
+        raise SystemExit(f"{label} không hợp lệ.")
+    try:
+        v = float(val)
+    except ValueError as exc:
+        raise SystemExit(f"{label} không hợp lệ.") from exc
+    if not (math.isfinite(v) and v >= 0.0):
+        raise SystemExit(f"{label} không hợp lệ.")
+    return v
+
+
+def _probe_master_audio(master_path: Path) -> float:
+    if not master_path.is_file():
+        raise SystemExit(f"Thiếu {master_path}")
+    try:
+        info = ffprobe_info(master_path)
+    except Exception as exc:
+        raise SystemExit("Không đọc được tệp âm thanh.") from exc
+    streams = info.get("streams") or []
+    if not any(isinstance(s, dict) and s.get("codec_type") == "audio" for s in streams):
+        raise SystemExit("Không tìm thấy đường âm thanh.")
+    try:
+        dur = float((info.get("format") or {})["duration"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise SystemExit("Không xác định được thời lượng âm thanh.") from exc
+    if not (math.isfinite(dur) and dur >= 0.0):
+        raise SystemExit("Thời lượng âm thanh không hợp lệ.")
+    return dur
+
+
 def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool:
     """Resolve voice clips, sync scene timings if requested, and mix SFX.
 
@@ -233,6 +276,23 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool
     only when per-scene ``voice``, ``sfx`` events, or ``autoSfx`` are present.
     Returns True if a mixed audio track was generated.
     """
+    if "seconds" not in job:
+        raise SystemExit("Thời lượng không hợp lệ.")
+    supplied_seconds = _parse_seconds(job["seconds"])
+    gap = _parse_nonneg(job.get("voiceGap", 0.35), "voiceGap")
+    lead_in = _parse_nonneg(job.get("voiceLeadIn", 0.25), "voiceLeadIn")
+
+    master_path: Path | None = None
+    if job.get("audio"):
+        master_path = Path(job["audio"])
+        if not master_path.is_absolute():
+            master_path = (project_dir / master_path).resolve()
+        else:
+            master_path = master_path.resolve()
+        master_dur = _probe_master_audio(master_path)
+        if master_dur > supplied_seconds + 1e-6:
+            raise SystemExit("Lời dài hơn phim. Căn lại cảnh để giữ đủ lời.")
+
     scenes = job.get("scenes") or []
     has_scene_voice = any(isinstance(s, dict) and s.get("voice") for s in scenes)
     sfx_events = list(job.get("sfx") or [])
@@ -241,25 +301,35 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool
     if not has_scene_voice and not sfx_events and not auto_sfx:
         return False
 
+    mix_dir = out_dir.resolve()
+    mix_path = mix_dir / "audio-mix.m4a"
+    source_paths: list[Path] = []
+    if master_path is not None:
+        source_paths.append(master_path)
+
     # 1. Decode per-scene voice clips and align scene start times if needed
     voice_clips: list[tuple[int, float, array.array]] = []
     if has_scene_voice:
-        gap = float(job.get("voiceGap", 0.35))
-        lead_in = float(job.get("voiceLeadIn", 0.25))
         cursor = lead_in
+        max_voice_end = 0.0
         auto_align = bool(job.get("syncVoice", True))
 
         for idx, scene in enumerate(scenes):
+            if not isinstance(scene, dict):
+                continue
             vrel = scene.get("voice")
             if not vrel:
                 if auto_align and idx > 0 and scene.get("start", 0) < cursor:
                     scene["start"] = round(cursor, 3)
-                cursor = max(cursor, float(scene.get("start", cursor))) + gap
+                s_start = _parse_nonneg(scene.get("start", cursor), "start")
+                cursor = max(cursor, s_start) + gap
                 continue
 
-            vpath = (project_dir / vrel).resolve()
+            vpath = Path(vrel)
+            vpath = vpath.resolve() if vpath.is_absolute() else (project_dir / vpath).resolve()
             if not vpath.is_file():
                 raise SystemExit(f"Thiếu tệp giọng đọc: {vpath}")
+            source_paths.append(vpath)
             clip = trim_silence(decode_mono_f32(vpath))
             _normalize_peak(clip, 0.78)
             clip_dur = len(clip) / SAMPLE_RATE
@@ -269,26 +339,34 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool
                 scene["start"] = start_t
                 voice_start = lead_in if idx == 0 else start_t + 0.12
             else:
-                voice_start = float(scene.get("start", cursor))
+                voice_start = _parse_nonneg(scene.get("start", cursor), "start")
 
             voice_clips.append((idx, voice_start, clip))
-            cursor = voice_start + clip_dur + gap
+            voice_end = voice_start + clip_dur
+            if voice_end > max_voice_end:
+                max_voice_end = voice_end
+            cursor = voice_end + gap
 
-        min_seconds = round(cursor + 0.25, 2)
-        if float(job.get("seconds", 0)) < min_seconds:
+        end_cursor = cursor if auto_align else (max_voice_end + gap)
+        min_seconds = round(end_cursor + 0.25, 2)
+        if supplied_seconds < min_seconds:
             job["seconds"] = min_seconds
 
-    seconds = float(job["seconds"])
+    seconds = _parse_seconds(job["seconds"])
+    if any(p == mix_path for p in source_paths):
+        idx_suffix = 1
+        while True:
+            candidate = mix_dir / f"audio-mix-{idx_suffix}.m4a"
+            if not any(p == candidate for p in source_paths):
+                mix_path = candidate
+                break
+            idx_suffix += 1
+
     total_samples = max(1, int(math.ceil(seconds * SAMPLE_RATE)))
     track = array.array("f", [0.0]) * total_samples
 
     # 2. Mix master audio track if provided
-    if job.get("audio"):
-        master_path = Path(job["audio"])
-        if not master_path.is_absolute():
-            master_path = (project_dir / master_path).resolve()
-        if not master_path.is_file():
-            raise SystemExit(f"Thiếu {master_path}")
+    if master_path is not None:
         master = decode_mono_f32(master_path)
         _normalize_peak(master, 0.78)
         _mix_into(track, 0.0, master, 1.0)
@@ -308,7 +386,7 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool
             sfx_events.append({"at": t, "type": kind, "gain": 0.45})
 
     # 5. Mix SFX events (kept gentle under narration)
-    has_voice = bool(voice_clips or job.get("audio"))
+    has_voice = bool(voice_clips or master_path is not None)
     sfx_ceiling = 0.35 if has_voice else 0.75
     for idx, ev in enumerate(sfx_events):
         if not isinstance(ev, dict):
@@ -322,7 +400,6 @@ def prepare_audio(job: dict[str, Any], project_dir: Path, out_dir: Path) -> bool
         _mix_into(track, at, clip, gain)
 
     _normalize_peak(track, 0.88)
-    mix_path = out_dir / "audio-mix.m4a"
     encode_m4a(track, mix_path)
     job["audio"] = str(mix_path)
     return True

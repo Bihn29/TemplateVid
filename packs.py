@@ -1,58 +1,275 @@
 """Portable skill packs. Only package curated local documents, never media."""
 from pathlib import Path
 import json, zipfile, io, re
-ROOT=Path(__file__).resolve().parent
-PACK=ROOT/'skills'/'templatevid'
-MASTER='templatevid'
 
-def read(p):
+ROOT = Path(__file__).resolve().parent
+PACK = ROOT / 'skills' / 'templatevid'
+MASTER = 'templatevid'
+
+_FORBIDDEN_ZIP_SEGMENTS = frozenset({
+    'node_modules',
+    '__pycache__',
+    '.templatevid',
+    'backups',
+    'cache',
+    'work',
+    'outputs',
+    'video-mau',
+    '.git',
+    '.venv',
+    'venv',
+    '.agents',
+    '.claude',
+    '.DS_Store',
+    'Thumbs.db',
+})
+_FORBIDDEN_ZIP_SUFFIXES = frozenset({
+    '.pyc', '.pyo', '.mp4', '.mov', '.mkv', '.avi', '.webm',
+    '.wav', '.mp3', '.flac', '.ogg', '.m4a', '.aac',
+    '.pem', '.key', '.p12', '.pfx', '.onnx', '.bin', '.pt', '.pth', '.ckpt',
+})
+_MASTER_ROOT_ALLOWLIST = frozenset({
+    'SKILL.md',
+    'index.md',
+    'templates.json',
+    'install.py',
+    'Cai-TemplateVid.cmd',
+    'LICENSE-TemplateVid.txt',
+    'LICENSE-explainer-video.txt',
+    'THIRD_PARTY_NOTICES.md',
+})
+_MASTER_OPTIONAL_ALLOWLIST = frozenset({
+    'guides/Doi-giong-doc.html',
+    'examples/quạ-và-bình-nước.html',
+})
+_SCRIPT_ALLOWED_SUFFIXES = frozenset({'.js', '.cjs', '.json', '.md', '.py', '.html'})
+_TEXT_SECURITY_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ('embedded-media-data-uri', re.compile(r'data\s*:\s*(?:audio|video)/', re.I)),
+    ('windows-user-path', re.compile(r'[A-Za-z]:[\\/]+Users[\\/]+', re.I)),
+    ('local-project-path', re.compile(r'[A-Za-z]:[\\/]+tai_lieu(?:[\\/]|$)', re.I)),
+    ('unix-user-home-path', re.compile(r'/(?:Users|home)/[A-Za-z0-9._-]+/')),
+    ('private-key-block', re.compile(r'-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----')),
+    (
+        'credential-token',
+        re.compile(
+            r'\b(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35})\b'
+        ),
+    ),
+)
+
+
+def read(p: Path) -> str:
     return p.read_text('utf-8-sig')
 
-def demo_path():
-    local=ROOT/'work'/'review'/'demo.html'
-    return local if local.is_file() else PACK/'demo.html'
+
+def public_demo_path() -> Path:
+    return PACK / 'demo.html'
+
+
+def demo_path(*, allow_local: bool = True) -> Path:
+    if allow_local:
+        local = ROOT / 'work' / 'review' / 'demo.html'
+        if local.is_file():
+            return local
+    return public_demo_path()
+
 
 def index():
-    return json.loads(read(PACK/'catalog.json'))
+    return json.loads(read(PACK / 'catalog.json'))
+
 
 def content(row):
-    if not re.fullmatch('[a-z0-9-]+',row['slug']):raise ValueError(row['slug'])
-    return read(PACK/'references'/(row['slug']+'.md'))
+    if not re.fullmatch('[a-z0-9-]+', row['slug']):
+        raise ValueError(row['slug'])
+    return read(PACK / 'references' / (row['slug'] + '.md'))
 
-def archive(key,profiles,full=False):
-    rows=index()
-    by_id={r['slug']:r for r in rows}
-    buf=io.BytesIO()
-    with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
-        def add(path,data): z.writestr(name+'/'+path,data)
-        if key==MASTER:
-            name=MASTER
-            add('SKILL.md',read(PACK/'SKILL.md'))
-            add('LICENSE-TemplateVid.txt',read(ROOT/'LICENSE'))
-            add('THIRD_PARTY_NOTICES.md',read(ROOT/'THIRD_PARTY_NOTICES.md'))
-            add('index.md',read(PACK/'index.md'))
-            for f in ('templates.json','install.py','Cai-TemplateVid.cmd'):
-                add(f,read(PACK/f))
-            for f in sorted((PACK/'scripts').rglob('*')):
-                if f.is_file() and not set(f.parts).intersection({'node_modules','__pycache__','.templatevid'}) and (f.name=='LICENSE' or f.suffix in {'.js','.cjs','.json','.md','.py','.html'}):
-                    add(f.relative_to(PACK).as_posix(),read(f))
-            for style in sorted((PACK/'styles').glob('*.json')):
-                add('styles/'+style.name,read(style))
-            for k,s in profiles.items():add('references/'+s['name']+'.md',s['markdown'])
-            for row in rows:add('references/'+row['slug']+'.md',content(row))
+
+def _read_public_source(path: Path) -> str:
+    resolved = path.resolve(strict=True)
+    if path.is_symlink() or not resolved.is_relative_to(ROOT):
+        raise ValueError(f'Invalid public source path: {path.name}')
+    rel_parts = resolved.relative_to(ROOT).parts
+    if rel_parts and rel_parts[0] in {'work', 'outputs', 'video-mau', '.templatevid', '.agents', '.claude', '.git'}:
+        raise ValueError(f'Refusing to package non-public path: {rel_parts[0]}')
+    return read(resolved)
+
+
+def archive(key, profiles, full=False, *, include_local_demo=False):
+    rows = index()
+    by_id = {r['slug']: r for r in rows}
+    src_read = read if include_local_demo else _read_public_source
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
+        def add(path, data):
+            z.writestr(name + '/' + path, data)
+
+        if key == MASTER:
+            name = MASTER
+            add('SKILL.md', src_read(PACK / 'SKILL.md'))
+            add('LICENSE-TemplateVid.txt', src_read(ROOT / 'LICENSE'))
+            add('THIRD_PARTY_NOTICES.md', src_read(ROOT / 'THIRD_PARTY_NOTICES.md'))
+            add('index.md', src_read(PACK / 'index.md'))
+            for f in ('templates.json', 'install.py', 'Cai-TemplateVid.cmd'):
+                add(f, src_read(PACK / f))
+            for f in sorted((PACK / 'scripts').rglob('*')):
+                if (
+                    f.is_file()
+                    and not f.is_symlink()
+                    and not set(f.parts).intersection({'node_modules', '__pycache__', '.templatevid'})
+                    and (f.name == 'LICENSE' or f.suffix in _SCRIPT_ALLOWED_SUFFIXES)
+                ):
+                    add(f.relative_to(PACK).as_posix(), src_read(f))
+            for style in sorted((PACK / 'styles').glob('*.json')):
+                if not style.is_symlink():
+                    add('styles/' + style.name, src_read(style))
+            for k, s in profiles.items():
+                add('references/' + s['name'] + '.md', s['markdown'])
+            for row in rows:
+                add('references/' + row['slug'] + '.md', content(row))
         elif key in profiles:
-            name=profiles[key]['name']
-            add('SKILL.md',profiles[key]['markdown'])
+            name = profiles[key]['name']
+            add('SKILL.md', profiles[key]['markdown'])
             if full:
                 for row in rows:
-                    if row['match']==key:add('references/'+row['slug']+'.md',content(row))
+                    if row['match'] == key:
+                        add('references/' + row['slug'] + '.md', content(row))
         elif key in by_id:
-            name='tv-'+key
-            add('SKILL.md',content(by_id[key]))
-        else:return None
+            name = 'tv-' + key
+            add('SKILL.md', content(by_id[key]))
+        else:
+            return None
         if full:
-            add('guides/Doi-giong-doc.html',read(ROOT/'ui'/'Doi-giong-doc.html'))
-        if full and key in (MASTER,'Y9O-YpKYCRE'):
-            add('examples/quạ-và-bình-nước.html',read(demo_path()))
-        if full or key not in profiles:add('LICENSE-explainer-video.txt',read(PACK/'LICENSE'))
-    return name,buf.getvalue()
+            add('guides/Doi-giong-doc.html', src_read(ROOT / 'ui' / 'Doi-giong-doc.html'))
+        if full and key in (MASTER, 'Y9O-YpKYCRE'):
+            chosen_demo = demo_path(allow_local=include_local_demo)
+            add('examples/quạ-và-bình-nước.html', src_read(chosen_demo))
+        if full or key not in profiles:
+            add('LICENSE-explainer-video.txt', src_read(PACK / 'LICENSE'))
+    return name, buf.getvalue()
+
+
+def validate_public_zip(data: bytes, *, expect_master: bool = True) -> dict[str, int]:
+    """Inspect all entries and contents of a ZIP archive in memory before extraction.
+
+    Never includes matched secret values in error messages.
+    """
+    home_user = Path.home().name.strip()
+    user_pat = re.compile(rf'(?<![A-Za-z0-9]){re.escape(home_user)}(?![A-Za-z0-9])', re.I) if len(home_user) >= 3 else None
+
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        bad_crc = z.testzip()
+        if bad_crc is not None:
+            raise ValueError(f'Corrupted ZIP entry: {bad_crc}')
+        names = z.namelist()
+        if not names:
+            raise ValueError('ZIP archive is empty')
+        if len(set(names)) != len(names):
+            raise ValueError('Duplicate entry names in ZIP archive')
+
+        for entry in names:
+            if not entry or '\\' in entry or ':' in entry or '\x00' in entry or entry.startswith('/'):
+                raise ValueError(f'Unsafe ZIP entry path: {entry}')
+            parts = [p for p in entry.split('/') if p]
+            if not parts or any(p in ('.', '..') for p in parts):
+                raise ValueError(f'Path traversal in ZIP entry: {entry}')
+            for part in parts:
+                if part in _FORBIDDEN_ZIP_SEGMENTS or part == '.env' or part.startswith('.env.'):
+                    raise ValueError(f'Forbidden path segment ({part}) in ZIP entry: {entry}')
+                if part in ('id_rsa', 'id_ed25519', '.npmrc', '.pypirc'):
+                    raise ValueError(f'Forbidden credential file in ZIP entry: {entry}')
+            suffix = Path(parts[-1]).suffix.lower()
+            if suffix in _FORBIDDEN_ZIP_SUFFIXES:
+                raise ValueError(f'Forbidden file extension ({suffix}) in ZIP entry: {entry}')
+
+            if entry.endswith('/'):
+                continue
+
+            raw = z.read(entry)
+            try:
+                text = raw.decode('utf-8')
+            except UnicodeDecodeError as exc:
+                raise ValueError(f'Non-UTF8 or binary file in public ZIP: {entry}') from exc
+
+            for rule_name, pattern in _TEXT_SECURITY_RULES:
+                if pattern.search(text):
+                    raise ValueError(f'Forbidden content ({rule_name}) in ZIP entry: {entry}')
+            if user_pat is not None and user_pat.search(text):
+                raise ValueError(f'Forbidden machine username reference in ZIP entry: {entry}')
+
+            if suffix == '.json':
+                try:
+                    json.loads(text.lstrip('\ufeff'))
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f'Invalid JSON in ZIP entry: {entry}') from exc
+
+        if expect_master:
+            prefix = MASTER + '/'
+            for req in (
+                'SKILL.md',
+                'index.md',
+                'templates.json',
+                'install.py',
+                'Cai-TemplateVid.cmd',
+                'LICENSE-TemplateVid.txt',
+                'THIRD_PARTY_NOTICES.md',
+                'LICENSE-explainer-video.txt',
+                'scripts/run.py',
+                'scripts/render.cjs',
+                'scripts/audio.py',
+                'scripts/layout.cjs',
+                'scripts/mcp_server.py',
+                'scripts/RENDER.md',
+                'scripts/package.json',
+                'scripts/package-lock.json',
+                'scripts/examples/titan.html',
+                'scripts/examples/titan.json',
+                'scripts/core/LICENSE',
+            ):
+                if prefix + req not in names:
+                    raise ValueError(f'Missing required master ZIP file: {prefix + req}')
+
+            meta = json.loads(z.read(prefix + 'templates.json').decode('utf-8-sig'))
+            if len(meta) != 239 or len({r['id'] for r in meta}) != 239:
+                raise ValueError('Master ZIP templates.json must contain 239 unique IDs')
+
+            expected_refs = {f"references/{r['file']}" for r in meta}
+            expected_styles = {f"styles/{r['id']}.json" for r in meta}
+            if len(expected_refs) != 239 or len(expected_styles) != 239:
+                raise ValueError('Master ZIP expected 239 distinct references and styles')
+
+            for entry in names:
+                if not entry.startswith(prefix):
+                    raise ValueError(f'Entry outside {prefix} root: {entry}')
+                rel = entry[len(prefix):]
+                if not rel or rel.endswith('/'):
+                    continue
+                if rel in _MASTER_ROOT_ALLOWLIST or rel in _MASTER_OPTIONAL_ALLOWLIST:
+                    continue
+                if rel in expected_refs or rel in expected_styles:
+                    continue
+                if rel.startswith('scripts/'):
+                    p = Path(rel)
+                    if p.name == 'LICENSE' or p.suffix in _SCRIPT_ALLOWED_SUFFIXES:
+                        continue
+                raise ValueError(f'Entry outside public distribution allowlist: {entry}')
+
+            for r in meta:
+                style_entry = f"{prefix}styles/{r['id']}.json"
+                ref_entry = f"{prefix}references/{r['file']}"
+                if style_entry not in names or ref_entry not in names:
+                    raise ValueError(f"Missing style or reference for template: {r['id']}")
+                style = json.loads(z.read(style_entry).decode('utf-8-sig'))
+                if style.get('id') != r['id'] or style.get('file') != r['file']:
+                    raise ValueError(f"Mismatched style metadata for template: {r['id']}")
+                if not z.read(ref_entry).strip():
+                    raise ValueError(f"Empty reference markdown for template: {r['id']}")
+                if r['id'] not in r['file']:
+                    raise ValueError(f"Reference filename does not match id: {r['id']}")
+
+            return {
+                'entries': len(names),
+                'styles': len(expected_styles),
+                'references': len(expected_refs),
+            }
+
+        return {'entries': len(names)}
