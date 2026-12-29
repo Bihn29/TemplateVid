@@ -76,17 +76,6 @@ class Library(BaseHTTPRequestHandler):
             self.send(json.dumps(data).encode(),"application/json")
         elif self.path in ("/", "/video-mau","/saved"):
             show_library(self)
-        elif self.path=="/doi-giong":
-            guide=packs.ROOT/'work'/'review'/'voice-guide.html'
-            if not guide.is_file() or not (packs.ROOT/'ui'/'vieneu-tts'/'SKILL.md').is_file():
-                guide=UI_DIR/'Doi-giong-doc.html'
-            self.send(guide.read_bytes(),"text/html; charset=utf-8")
-        elif self.path=="/vieneu-tts.zip" and (packs.ROOT/"ui"/"vieneu-tts"/"SKILL.md").is_file():
-            buf=packs.io.BytesIO()
-            with packs.zipfile.ZipFile(buf,'w',packs.zipfile.ZIP_DEFLATED) as z:
-                for name in ['SKILL.md','VOICE.md','narrate.py','voice-requirements.txt']:
-                    z.write(packs.ROOT/'ui'/'vieneu-tts'/name,'vieneu-tts/'+name)
-            self.send(buf.getvalue(),"application/zip")
         elif self.path in ("/explainer","/demo"):
             path=packs.demo_path() if self.path=="/demo" else packs.PACK/"explorer.html"
             self.send(path.read_bytes(),"text/html; charset=utf-8")

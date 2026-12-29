@@ -1,0 +1,21 @@
+{
+  "template": "bento-keynote",
+  "html": "index.html",
+  "aspect": "16:9",
+  "fps": 30,
+  "seconds": 20,
+  "scenes": [
+    {
+      "start": 0
+    },
+    {
+      "start": 5
+    },
+    {
+      "start": 10
+    },
+    {
+      "start": 15
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "template": "glb-3d-showcase",
+  "html": "index.html",
+  "aspect": "9:16",
+  "fps": 30,
+  "seconds": 16,
+  "scenes": [
+    {
+      "start": 0
+    },
+    {
+      "start": 4
+    },
+    {
+      "start": 8
+    },
+    {
+      "start": 12
+    }
+  ]
+}

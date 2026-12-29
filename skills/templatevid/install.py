@@ -23,6 +23,10 @@ REQUIRED_SCRIPTS = (
     'scripts/run.py',
     'scripts/render.cjs',
     'scripts/audio.py',
+    'scripts/subtitles.py',
+    'scripts/storyboard.py',
+    'scripts/thumbnail.py',
+    'scripts/demos.py',
     'scripts/layout.cjs',
     'scripts/qa.py',
     'scripts/mcp_server.py',
@@ -30,6 +34,17 @@ REQUIRED_SCRIPTS = (
     'scripts/package.json',
     'scripts/package-lock.json',
     'scripts/core/LICENSE',
+    'scripts/core/runtime/reflow.js',
+    'scripts/core/runtime/cinema.js',
+    'scripts/core/runtime/cinema-fx.js',
+    'scripts/core/runtime/glb-loader.js',
+    'scripts/core/runtime/primitives.js',
+    'scripts/core/runtime/shaders.js',
+    'scripts/core/runtime/sketch-fx.js',
+    'demos/LICENSE',
+    'guides/dao-dien.md',
+    'guides/hook-tieng-viet.md',
+    'guides/demo-doc-lap-va-kiem-ke.md',
 )
 IGNORE_PATTERNS = (
     '__pycache__',
@@ -267,7 +282,7 @@ def inspect_target(dst: Path) -> TargetInspection:
 
 
 def validate_source(source: Path = src) -> None:
-    for req in ('SKILL.md', 'templates.json', 'index.md', *REQUIRED_SCRIPTS):
+    for req in ('SKILL.md', 'templates.json', 'demos.json', 'index.md', *REQUIRED_SCRIPTS):
         if not (source / req).is_file():
             raise SystemExit(f'Gói Skill thiếu tệp bắt buộc: {req}')
     refs = list((source / 'references').glob('*.md')) if (source / 'references').is_dir() else []
@@ -280,7 +295,7 @@ def validate_source(source: Path = src) -> None:
 
 def _stage_skill(source: Path, new: Path) -> dict[str, str]:
     new.mkdir()
-    for f in ('SKILL.md', 'templates.json', 'index.md', 'LICENSE-explainer-video.txt', 'LICENSE-TemplateVid.txt', 'THIRD_PARTY_NOTICES.md'):
+    for f in ('SKILL.md', 'templates.json', 'demos.json', 'index.md', 'LICENSE-explainer-video.txt', 'LICENSE-TemplateVid.txt', 'THIRD_PARTY_NOTICES.md'):
         if (source / f).is_file():
             shutil.copyfile(source / f, new / f)
     if (source / 'LICENSE').is_file() and not (new / 'LICENSE-explainer-video.txt').is_file():
@@ -290,7 +305,7 @@ def _stage_skill(source: Path, new: Path) -> dict[str, str]:
             if (source.parent.parent / f).is_file():
                 shutil.copyfile(source.parent.parent / f, new / d)
     ignore = shutil.ignore_patterns(*IGNORE_PATTERNS)
-    for foldername in ('references', 'scripts', 'styles'):
+    for foldername in ('references', 'scripts', 'styles', 'guides', 'demos'):
         shutil.copytree(source / foldername, new / foldername, ignore=ignore)
     return _scan_files(new)
 
@@ -484,7 +499,7 @@ def _plan_platform(
         for rel in dst_files:
             if rel not in source_files and rel != 'LICENSE':
                 preserve_custom.append(rel)
-            elif rel in source_files and rel not in ('SKILL.md', 'templates.json', 'index.md', 'LICENSE', 'LICENSE-explainer-video.txt', 'LICENSE-TemplateVid.txt', 'THIRD_PARTY_NOTICES.md') and not rel.startswith(('references/', 'scripts/', 'styles/')):
+            elif rel in source_files and rel not in ('SKILL.md', 'templates.json', 'demos.json', 'index.md', 'LICENSE', 'LICENSE-explainer-video.txt', 'LICENSE-TemplateVid.txt', 'THIRD_PARTY_NOTICES.md') and not rel.startswith(('references/', 'scripts/', 'styles/', 'guides/', 'demos/')):
                 preserve_custom.append(rel)
         return PlatformPlan(
             platform=platform,

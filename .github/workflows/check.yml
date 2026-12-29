@@ -45,13 +45,13 @@ jobs:
         run: python -B -X utf8 skills/check.py
 
       - name: Run Python unit and integration tests
-        run: python -B -X utf8 -m unittest -v skills/test_validate_styles.py skills/test_qa.py skills/test_plugins_mcp.py skills/test_mcp.py skills/test_audio.py skills/test_install.py
+        run: python -B -X utf8 -m unittest -v skills/test_validate_styles.py skills/test_qa.py skills/test_plugins_mcp.py skills/test_mcp.py skills/test_audio.py skills/test_install.py skills/test_edge_voice.py skills/test_p1_subtitles.py skills/test_p1_audio_loudnorm.py skills/test_p1_storyboard_thumb.py
 
       - name: Render real offline MP4 fixture (Linux)
         if: runner.os == 'Linux'
         run: |
           python -B -X utf8 skills/templatevid/scripts/run.py setup
-          python -B -X utf8 -m unittest -v skills/test_render_pipeline.py
+          python -B -X utf8 -m unittest -v skills/test_render_pipeline.py skills/test_p1_e2e_render.py
 
       - name: Check JavaScript syntax and layout tests
         run: |
@@ -59,7 +59,8 @@ jobs:
           node --check docs/site.js
           node --check skills/templatevid/scripts/render.cjs
           node --check skills/templatevid/scripts/layout.cjs
-          node --test skills/templatevid/scripts/layout.test.cjs
+          node --check skills/templatevid/scripts/core/runtime/reflow.js
+          node --test skills/templatevid/scripts/layout.test.cjs skills/templatevid/scripts/reflow.test.cjs
 
       - name: Verify public gallery build
         run: python -B -X utf8 skills/build_site.py

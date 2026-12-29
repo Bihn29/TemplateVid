@@ -15,6 +15,53 @@ SILENCE_START_RE = re.compile(r"silence_start:\s*([0-9.]+)")
 SILENCE_END_RE = re.compile(r"silence_end:\s*([0-9.]+)")
 MAX_VOL_RE = re.compile(r"max_volume:\s*(-?[0-9.]+|-inf)\s*dB")
 MEAN_VOL_RE = re.compile(r"mean_volume:\s*(-?[0-9.]+|-inf)\s*dB")
+LOUDNORM_JSON_RE = re.compile(r"\{[^{}]*\"input_i\"[^{}]*\}", re.S)
+
+
+def measure_mp4_loudness(mp4_path: Path, *, target_i: float = -16.0, target_tp: float = -1.5, target_lra: float = 11.0) -> dict[str, Any]:
+    """Measure integrated loudness (LUFS) and true peak (dBTP) of an MP4 audio stream."""
+    proc = sp.run(
+        [
+            "ffmpeg",
+            "-nostdin",
+            "-v",
+            "info",
+            "-i",
+            str(mp4_path),
+            "-vn",
+            "-af",
+            f"loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}:print_format=json",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if proc.returncode != 0:
+        raise MP4QAError(f"Không đo được LUFS trên MP4: {proc.stderr[-300:].strip()}")
+    matches = LOUDNORM_JSON_RE.findall(proc.stderr)
+    if not matches:
+        raise MP4QAError("FFmpeg không trả JSON đo LUFS trên MP4.")
+    raw = json.loads(matches[-1])
+
+    def _pnum(key: str) -> float | None:
+        v = str(raw.get(key, "")).strip().lower()
+        if v in ("-inf", "inf", "nan", ""):
+            return None
+        try:
+            f = float(v)
+        except ValueError:
+            return None
+        return f if math.isfinite(f) else None
+
+    return {
+        "input_i": _pnum("input_i"),
+        "input_tp": _pnum("input_tp"),
+        "input_lra": _pnum("input_lra"),
+    }
 
 
 class MP4QAError(RuntimeError):
@@ -87,6 +134,10 @@ def verify_mp4(
     black_ratio_limit: float = 0.35,
     freeze_ratio_limit: float = 0.75,
     max_freeze_seconds: float | None = None,
+    check_loudness: bool = False,
+    target_lufs: float = -16.0,
+    lufs_tolerance: float = 3.0,
+    max_true_peak_dbtp: float = -0.5,
 ) -> dict[str, Any]:
     """Inspect a rendered MP4 using ffprobe and ffmpeg filters; raise MP4QAError on failure."""
     if not mp4_path.is_file() or mp4_path.stat().st_size == 0:
@@ -214,6 +265,18 @@ def verify_mp4(
         if silence_ratio >= 0.92:
             raise MP4QAError(f"Tỷ lệ im lặng quá cao khi cần lời ({silence_ratio * 100:.1f}%).")
 
+    loudness_info: dict[str, Any] | None = None
+    if has_audio and check_loudness:
+        loudness_info = measure_mp4_loudness(mp4_path, target_i=target_lufs)
+        tp = loudness_info.get("input_tp")
+        li = loudness_info.get("input_i")
+        if tp is not None and tp > max_true_peak_dbtp:
+            raise MP4QAError(f"True Peak MP4 vượt ngưỡng ({tp:.2f} dBTP > {max_true_peak_dbtp:.2f} dBTP).")
+        if li is not None and li > -65.0 and abs(li - target_lufs) > lufs_tolerance:
+            raise MP4QAError(
+                f"Độ lớn âm thanh MP4 lệch mục tiêu LUFS ({li:.2f} vs {target_lufs:.2f}, sai số ±{lufs_tolerance:.1f})."
+            )
+
     return {
         "duration": round(actual_dur, 3),
         "width": actual_w,
@@ -224,4 +287,5 @@ def verify_mp4(
         "max_volume_db": max_vol_db,
         "mean_volume_db": mean_vol_db,
         "silence_ratio": silence_ratio,
+        "loudness": loudness_info,
     }

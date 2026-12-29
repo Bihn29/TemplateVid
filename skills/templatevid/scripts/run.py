@@ -68,6 +68,60 @@ def call(cmd: list[Any], **kw: Any) -> sp.CompletedProcess[Any]:
     return sp.run(cmd, check=True, **kw)
 
 
+def _configure_local_temp(root: Path) -> Path:
+    cache = root / "cache"
+    cache.mkdir(exist_ok=True, parents=True)
+    os.environ.update(
+        TEMP=str(cache),
+        TMP=str(cache),
+        TMPDIR=str(cache),
+        npm_config_cache=str(cache / "npm"),
+        PLAYWRIGHT_BROWSERS_PATH=str(cache / "browsers"),
+    )
+    return cache
+
+
+def _even_dim(val: float) -> int:
+    c = max(180, min(3840, int(round(val))))
+    return c if c % 2 == 0 else max(180, c - 1)
+
+
+def resolve_aspect_size(aspect: str, raw_job: dict[str, Any], aspect_override: dict[str, Any]) -> tuple[int, int]:
+    """Compute even pixel dimensions matching aspect ratio (supports dual-aspect reflow without stretching)."""
+    w_std, h_std = (1080, 1920) if aspect == "9:16" else (1920, 1080)
+    if "width" in aspect_override and "height" in aspect_override:
+        return int(aspect_override["width"]), int(aspect_override["height"])
+    raw_w = raw_job.get("width")
+    raw_h = raw_job.get("height")
+    raw_aspect = raw_job.get("aspect")
+    if isinstance(raw_w, int) and isinstance(raw_h, int) and raw_w > 0 and raw_h > 0:
+        if raw_aspect == aspect or (raw_aspect not in ("9:16", "16:9") and ((aspect == "9:16") == (raw_h > raw_w))):
+            return raw_w, raw_h
+        short_side = min(raw_w, raw_h)
+        scale = short_side / 1080.0
+        return _even_dim(w_std * scale), _even_dim(h_std * scale)
+    return w_std, h_std
+
+
+def _resolve_target_aspects(cli_aspect: str | None, raw_job: dict[str, Any], default_aspect: str) -> list[str]:
+    if cli_aspect == "both":
+        return ["9:16", "16:9"]
+    if cli_aspect in ("9:16", "16:9"):
+        return [cli_aspect]
+    if raw_job.get("aspect") == "both":
+        return ["9:16", "16:9"]
+    raw_aspects = raw_job.get("aspects")
+    if isinstance(raw_aspects, list) and raw_aspects:
+        out: list[str] = []
+        for item in raw_aspects:
+            if item not in ("9:16", "16:9"):
+                fail(f"Tỷ lệ trong aspects không hợp lệ: {item!r} (chỉ chọn 9:16 hoặc 16:9).")
+            if item not in out:
+                out.append(item)
+        return out
+    return [default_aspect if default_aspect in ("9:16", "16:9") else "9:16"]
+
+
 def load_style(template_id: Any, base: Path = BASE) -> dict[str, Any]:
     """Safely load styles/<template_id>.json after slug, catalog, and symlink checks."""
     if not isinstance(template_id, str) or not SLUG_RE.fullmatch(template_id):
@@ -108,7 +162,8 @@ def merge_job_with_style(raw_job: dict[str, Any], style: dict[str, Any]) -> dict
     user_locked_seconds = "seconds" in raw_job and raw_job["seconds"] is not None
     user_supplied_scenes = bool(raw_job.get("scenes"))
     user_supplied_beats = isinstance(raw_job.get("pacing"), dict) and "beats" in raw_job["pacing"]
-    job["aspect"] = raw_job["aspect"] if raw_job.get("aspect") is not None else default_aspect
+    raw_aspect = raw_job.get("aspect")
+    job["aspect"] = raw_aspect if raw_aspect in ("9:16", "16:9") else default_aspect
     job["fps"] = raw_job["fps"] if raw_job.get("fps") is not None else default_fps
     job["seconds"] = raw_job["seconds"] if user_locked_seconds else default_duration
 
@@ -176,13 +231,157 @@ def merge_job_with_style(raw_job: dict[str, Any], style: dict[str, Any]) -> dict
     return job
 
 
+def _fallback_storyboard_from_job(job: dict[str, Any]) -> dict[str, Any]:
+    scenes = []
+    for idx, sc in enumerate(job.get("scenes") or []):
+        if isinstance(sc, dict):
+            scenes.append(
+                {
+                    "scene": idx + 1,
+                    "start": sc.get("start", 0.0),
+                    "title": str(sc.get("title") or f"Cảnh {idx + 1}"),
+                    "caption": str(sc.get("caption") or ""),
+                    "characterIds": [],
+                    "characterOverrides": {},
+                    "action": str(sc.get("action") or sc.get("caption") or sc.get("title") or "Minh họa cảnh"),
+                    "camera": str(sc.get("camera") or "auto"),
+                    "lighting": "",
+                    "visualDelta": str(sc.get("visualDelta") or ""),
+                    "hook": idx == 0,
+                }
+            )
+    return {
+        "title": str(job.get("title") or job.get("template") or "Storyboard"),
+        "hook": scenes[0]["caption"] if scenes else "",
+        "aspect": job.get("aspect"),
+        "seconds": job.get("seconds"),
+        "template": job.get("template"),
+        "characters": [],
+        "characterMap": {},
+        "scenes": scenes,
+        "requireApproval": True,
+        "warnings": [],
+    }
+
+
+def _ensure_scripts_path() -> None:
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+
+
+def _hash_if_file(raw_path: Any, project_dir: Path, file_sha256: Any) -> str | None:
+    if not isinstance(raw_path, str) or not raw_path.strip():
+        return None
+    p = Path(raw_path.strip())
+    p = p.resolve() if p.is_absolute() else (project_dir / p).resolve()
+    if p.is_file() and not p.is_symlink():
+        return file_sha256(p)
+    return f"missing:{raw_path}"
+
+
+def _collect_media_refs(raw_job: dict[str, Any]) -> list[Any]:
+    refs: list[Any] = []
+    if raw_job.get("audio"):
+        refs.append(raw_job["audio"])
+    for seg in raw_job.get("voiceSegments") or []:
+        refs.append(seg)
+    for sc in raw_job.get("scenes") or []:
+        if not isinstance(sc, dict):
+            continue
+        v = sc.get("voice")
+        if isinstance(v, list):
+            refs.extend(v)
+        elif v:
+            refs.append(v)
+    return refs
+
+
+def _compute_fingerprints(
+    raw_job: dict[str, Any],
+    job: dict[str, Any],
+    project_dir: Path,
+    target_aspects: list[str],
+    sb_doc: dict[str, Any] | None,
+    tv_sb: Any,
+) -> tuple[str, str]:
+    """Compute deterministic (script_fingerprint, source_fingerprint) for approval validation."""
+    words_hashes: list[Any] = []
+    for key in ("words", "wordTimestamps"):
+        if raw_job.get(key) is not None:
+            val = raw_job[key]
+            words_hashes.append((key, _hash_if_file(val, project_dir, tv_sb.file_sha256) if isinstance(val, str) else val))
+    for idx, sc in enumerate(raw_job.get("scenes") or []):
+        if isinstance(sc, dict):
+            for key in ("words", "wordTimestamps"):
+                if sc.get(key) is not None:
+                    val = sc[key]
+                    words_hashes.append(
+                        (f"scene-{idx}-{key}", _hash_if_file(val, project_dir, tv_sb.file_sha256) if isinstance(val, str) else val)
+                    )
+
+    sb_serializable = {k: v for k, v in sb_doc.items() if k != "characterMap"} if sb_doc is not None else None
+    script_payload = {
+        "template": raw_job.get("template"),
+        "title": raw_job.get("title"),
+        "seconds": job.get("seconds"),
+        "fps": job.get("fps"),
+        "scenes": job.get("scenes"),
+        "storyboard": sb_serializable,
+        "words": words_hashes,
+        "subtitles": raw_job.get("subtitles"),
+        "palette": job.get("palette"),
+    }
+    script_fp = tv_sb.json_sha256(script_payload)
+
+    media_hashes: list[dict[str, Any]] = []
+    for ref in _collect_media_refs(raw_job):
+        path_val = ref.get("path") if isinstance(ref, dict) else ref
+        meta_part = {k: v for k, v in ref.items() if k != "path"} if isinstance(ref, dict) else {}
+        media_hashes.append(
+            {
+                "path": str(path_val),
+                "sha256": _hash_if_file(path_val, project_dir, tv_sb.file_sha256),
+                "meta": meta_part,
+            }
+        )
+    html_hash = _hash_if_file(job.get("html"), project_dir, tv_sb.file_sha256)
+    sb_file_hash = _hash_if_file(raw_job.get("storyboard"), project_dir, tv_sb.file_sha256) if isinstance(raw_job.get("storyboard"), str) else None
+    source_payload = {
+        "scriptFingerprint": script_fp,
+        "htmlHash": html_hash,
+        "storyboardFileHash": sb_file_hash,
+        "mediaHashes": media_hashes,
+        "targetAspects": list(target_aspects),
+        "aspectOverrides": raw_job.get("aspectOverrides"),
+        "width": raw_job.get("width"),
+        "height": raw_job.get("height"),
+        "autoSfx": raw_job.get("autoSfx"),
+        "sfx": raw_job.get("sfx"),
+        "loudnorm": raw_job.get("loudnorm"),
+        "thumbnail": raw_job.get("thumbnail"),
+    }
+    source_fp = tv_sb.json_sha256(source_payload)
+    return script_fp, source_fp
+
+
 def main(argv: list[str] | None = None) -> None:
     a = argparse.ArgumentParser()
-    a.add_argument("action", choices=["find", "check", "setup", "review", "render"])
+    a.add_argument(
+        "action",
+        choices=["find", "check", "setup", "storyboard", "approve", "review", "render", "thumbnail"],
+    )
     a.add_argument("value", nargs="?", default="")
     a.add_argument("--out", type=Path)
     a.add_argument("--setup", action="store_true", help="Install pinned dependencies locally if missing")
+    a.add_argument("--aspect", choices=["9:16", "16:9", "both"], default=None)
+    a.add_argument("--review", action="store_true", help="Enforce two-step approval gate (script -> frames -> render)")
+    a.add_argument("--stage", choices=["script", "frames"], default=None)
+    a.add_argument("--note", default="")
+    a.add_argument("--overwrite", action="store_true")
+    a.add_argument("--at", type=float, default=None)
+    a.add_argument("--scene", type=int, default=None)
     args = a.parse_args(argv)
+
     if args.action == "find":
         q = norm(args.value)
         rows = parse(BASE / "templates.json")
@@ -198,18 +397,91 @@ def main(argv: list[str] | None = None) -> None:
         for row in hits[:12]:
             print(row["id"], row["name"], row["group"], sep=" | ")
         return
+
+    root = Path.cwd() / ".templatevid"
+    _configure_local_temp(root)
+    _ensure_scripts_path()
+
+    if args.action == "approve":
+        if not args.value:
+            fail("Cần đường dẫn thư mục đầu ra để duyệt.")
+        if args.stage not in ("script", "frames"):
+            fail("Cần chỉ định --stage script hoặc --stage frames.")
+        import storyboard as tv_sb
+
+        target_dir = Path(args.value).resolve()
+        try:
+            state = tv_sb.approve_stage(target_dir, args.stage, note=args.note)
+        except tv_sb.ApprovalGateError as exc:
+            fail(str(exc))
+        print(f"APPROVAL={state['stage']} ({target_dir / 'approval.json'})")
+        return
+
+    if args.action == "storyboard":
+        path = Path(args.value).resolve()
+        if not path.is_file():
+            fail("Thiếu tệp dự án JSON.")
+        raw_job = parse(path)
+        if not isinstance(raw_job, dict):
+            fail("Tệp dự án JSON phải là đối tượng.")
+        style = load_style(raw_job.get("template"), BASE)
+        job = merge_job_with_style(raw_job, style)
+        out = (args.out or Path("outputs") / path.stem).resolve()
+        import storyboard as tv_sb
+
+        try:
+            sb_doc = tv_sb.validate_storyboard(job, project_dir=path.parent)
+        except tv_sb.StoryboardError as exc:
+            fail(f"Lỗi storyboard: {exc}")
+        if sb_doc is None:
+            sb_doc = _fallback_storyboard_from_job(job)
+        app_state = tv_sb.load_approval(out)
+        exported = tv_sb.export_storyboard(sb_doc, out, app_state)
+        target_aspects = _resolve_target_aspects(args.aspect, raw_job, job["aspect"])
+        script_fp, source_fp = _compute_fingerprints(raw_job, job, path.parent, target_aspects, sb_doc, tv_sb)
+        if tv_sb.approval_path(out).is_file() or sb_doc.get("requireApproval"):
+            tv_sb.record_review_context(
+                out,
+                script_fingerprint=script_fp,
+                source_fingerprint=source_fp,
+                aspects=target_aspects,
+                scene_count=len(job.get("scenes") or []),
+                require_review=bool(sb_doc.get("requireApproval")),
+            )
+        print(f"STORYBOARD=OK {exported['md']} {exported['json']}")
+        for warn in sb_doc.get("warnings") or []:
+            print("WARN:", warn)
+        return
+
+    if args.action == "thumbnail":
+        if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+            fail("Cần ffmpeg và ffprobe để xuất thumbnail.")
+        video_path = Path(args.value).resolve()
+        if not video_path.is_file():
+            fail(f"Thiếu tệp video: {video_path}")
+        if args.out is None:
+            dest = video_path.parent / "thumbnail.jpg"
+        elif args.out.suffix.lower() in (".jpg", ".jpeg", ".png"):
+            dest = args.out.resolve()
+        else:
+            dest = (args.out / "thumbnail.jpg").resolve()
+        import thumbnail as tv_thumb
+
+        try:
+            rep = tv_thumb.extract_thumbnail(
+                video_path,
+                dest,
+                at=args.at,
+                scene=args.scene,
+                overwrite=bool(args.overwrite),
+            )
+        except tv_thumb.ThumbnailError as exc:
+            fail(f"Lỗi thumbnail: {exc}")
+        print(f"THUMB=OK {rep['path']} t={rep['timestamp']}s score={rep['score']} ({rep['width']}x{rep['height']})")
+        return
+
     if deps():
         fail("Cần bổ sung " + ", ".join(deps()) + ". Kiểm tra PATH hoặc dùng công cụ dựng sẵn có.")
-    root = Path.cwd() / ".templatevid"
-    cache = root / "cache"
-    cache.mkdir(exist_ok=True, parents=True)
-    os.environ.update(
-        TEMP=str(cache),
-        TMP=str(cache),
-        TMPDIR=str(cache),
-        npm_config_cache=str(cache / "npm"),
-        PLAYWRIGHT_BROWSERS_PATH=str(cache / "browsers"),
-    )
     for f in ("package.json", "package-lock.json"):
         shutil.copyfile(HERE / f, root / f)
     expected = parse(root / "package.json")["dependencies"]
@@ -227,6 +499,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.action in ("check", "setup"):
         call(cmd + ["setup" if setup else "check"])
         return
+
     path = Path(args.value).resolve()
     if not path.is_file():
         fail("Thiếu tệp dự án JSON.")
@@ -238,35 +511,118 @@ def main(argv: list[str] | None = None) -> None:
 
     out = (args.out or Path("outputs") / path.stem).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    if args.action == "render" and (out / "video.mp4").exists():
-        fail("Đã có video.mp4. Chọn --out khác để giữ bản cũ.")
 
-    has_voice_input = bool(raw_job.get("audio")) or any(
-        isinstance(s, dict) and s.get("voice") for s in (job.get("scenes") or [])
+    import audio as tv_audio
+    import qa as tv_qa
+    import storyboard as tv_sb
+    import subtitles as tv_sub
+    import thumbnail as tv_thumb
+
+    # P1.7: Validate & export storyboard when provided
+    try:
+        sb_doc = tv_sb.validate_storyboard(job, project_dir=path.parent)
+    except tv_sb.StoryboardError as exc:
+        fail(f"Lỗi storyboard: {exc}")
+
+    target_aspects = _resolve_target_aspects(args.aspect, raw_job, job["aspect"])
+    aspect_outputs = (
+        [(target_aspects[0], out)]
+        if len(target_aspects) == 1
+        else [(asp, out / asp.replace(":", "x")) for asp in target_aspects]
+    )
+
+    approval_state = tv_sb.load_approval(out)
+    require_review = (
+        bool(args.review)
+        or bool(sb_doc and sb_doc.get("requireApproval"))
+        or bool(approval_state.get("reviewRequired"))
+    )
+    script_fp, source_fp = _compute_fingerprints(raw_job, job, path.parent, target_aspects, sb_doc, tv_sb)
+
+    if sb_doc is not None:
+        tv_sb.export_storyboard(sb_doc, out, approval_state)
+        job["characters"] = copy.deepcopy(sb_doc["characters"])
+        job["storyboard"] = {k: v for k, v in sb_doc.items() if k != "characterMap"}
+
+    if require_review:
+        approval_state = tv_sb.record_review_context(
+            out,
+            script_fingerprint=script_fp,
+            source_fingerprint=source_fp,
+            aspects=target_aspects,
+            scene_count=len(job.get("scenes") or []),
+            require_review=True,
+        )
+        ok_appr, appr_reason, approval_state = tv_sb.validate_approval_for_run(
+            out,
+            action=args.action,
+            script_fingerprint=script_fp,
+            source_fingerprint=source_fp,
+            target_aspects=target_aspects,
+            scene_count=len(job.get("scenes") or []),
+        )
+        if args.action == "review" and not ok_appr:
+            sb_export = sb_doc if sb_doc is not None else _fallback_storyboard_from_job(job)
+            approval_state["stage"] = "awaiting_script_approval"
+            approval_state["reviewRequired"] = True
+            tv_sb.save_approval(out, approval_state)
+            tv_sb.export_storyboard(sb_export, out, approval_state)
+            tv_sb.record_review_context(
+                out,
+                script_fingerprint=script_fp,
+                source_fingerprint=source_fp,
+                aspects=target_aspects,
+                scene_count=len(job.get("scenes") or []),
+                require_review=True,
+            )
+            print(
+                f"Đang chờ duyệt bước 1 (kịch bản & khóa nhân vật) tại {out}. "
+                f"{appr_reason} Xem storyboard.md rồi chạy: approve \"{out}\" --stage script"
+            )
+            return
+        if args.action == "render" and not ok_appr:
+            fail(
+                f"Chưa thể xuất video.mp4: {appr_reason} "
+                "Đảm bảo đã duyệt đúng bản storyboard mới nhất (approve --stage script), "
+                "chạy review tạo đủ scene-N.jpg rồi duyệt khung (approve --stage frames)."
+            )
+
+    # Refuse overwrite across ALL target aspect outputs and validate thumbnail paths BEFORE running audio/Playwright
+    thumb_cfg_top = job.get("thumbnail")
+    if args.action == "render":
+        for _, asp_out in aspect_outputs:
+            if (asp_out / "video.mp4").exists():
+                fail(f"Đã có video.mp4 tại {asp_out}. Chọn --out khác để giữ bản cũ.")
+            if thumb_cfg_top is not False:
+                t_opts_chk = thumb_cfg_top if isinstance(thumb_cfg_top, dict) else {}
+                thumb_name_chk = t_opts_chk.get("file", "thumbnail.jpg")
+                try:
+                    t_path_chk = tv_thumb.resolve_safe_thumbnail_path(asp_out, thumb_name_chk)
+                except tv_thumb.ThumbnailError as exc:
+                    fail(f"Đường dẫn thumbnail không hợp lệ: {exc}")
+                if t_path_chk.exists():
+                    fail(f"Đã có ảnh bìa tại {t_path_chk}. Chọn tên tệp hoặc --out khác để không ghi đè tệp hiện có.")
+
+    has_voice_input = (
+        bool(raw_job.get("audio"))
+        or bool(raw_job.get("voiceSegments"))
+        or any(isinstance(s, dict) and s.get("voice") for s in (job.get("scenes") or []))
     )
     user_locked_seconds = bool(job.pop("_user_locked_seconds", False))
 
-    if str(HERE) not in sys.path:
-        sys.path.insert(0, str(HERE))
-    import audio as tv_audio
-
+    # P1.3 + P1.6: Normalize multi-source voice inputs, sync scenes, mix SFX, run two-pass LUFS loudnorm
     tv_audio.prepare_audio(job, path.parent, out, lock_seconds=user_locked_seconds)
+
     seconds = job["seconds"]
     if not (isinstance(seconds, (int, float)) and not isinstance(seconds, bool) and 0 < seconds <= 3600 and math.isfinite(seconds)):
         fail("Thời lượng không hợp lệ.")
     if isinstance(job.get("fps"), bool) or job.get("fps") not in (24, 25, 30, 50, 60):
         fail("Sai FPS.")
-    aspect = job.get("aspect")
-    if aspect not in ("9:16", "16:9"):
-        fail("Chọn 9:16 hoặc 16:9.")
-    w, h = (1080, 1920) if aspect == "9:16" else (1920, 1080)
-    job.setdefault("width", w)
-    job.setdefault("height", h)
-    if not all(type(job[k]) is int and 180 <= job[k] <= 3840 and job[k] % 2 == 0 for k in ("width", "height")) or job["width"] * h != job["height"] * w:
-        fail("Sai kích thước khung hình.")
+
     starts = [s["start"] for s in job["scenes"]]
     if not starts or starts[0] != 0 or starts != sorted(set(starts)) or not all(0 <= t < seconds for t in starts):
         fail("Mốc cảnh phải tăng dần từ 0 và nhỏ hơn thời lượng.")
+
     for key in ("html", "audio"):
         if key == "audio" and not job.get(key):
             continue
@@ -282,31 +638,146 @@ def main(argv: list[str] | None = None) -> None:
             fail("Không tìm thấy đường âm thanh.")
         if float(info["format"]["duration"]) > seconds + 0.05:
             fail("Lời dài hơn phim. Căn lại cảnh để giữ đủ lời.")
-    job["aspect"] = aspect
-    job["out"] = str(out)
+
     if setup:
         call(cmd + ["setup"])
-    call(cmd + [args.action], input=json.dumps(job).encode())
-    if args.action == "render":
-        import qa as tv_qa
 
-        f = out / "video.mp4"
+    aspect_overrides = raw_job.get("aspectOverrides") if isinstance(raw_job.get("aspectOverrides"), dict) else {}
+    rendered_summaries: list[dict[str, Any]] = []
+
+    for asp, asp_out in aspect_outputs:
+        asp_out.mkdir(parents=True, exist_ok=True)
+        override = aspect_overrides.get(asp) if isinstance(aspect_overrides.get(asp), dict) else {}
+        job_i = copy.deepcopy(job)
+        job_i["aspect"] = asp
+        w, h = resolve_aspect_size(asp, raw_job, override)
+        job_i["width"] = w
+        job_i["height"] = h
+        if "scenes" in override and isinstance(override["scenes"], list):
+            job_i["scenes"] = copy.deepcopy(override["scenes"])
+        if "palette" in override and isinstance(override["palette"], dict):
+            job_i["palette"].update(copy.deepcopy(override["palette"]))
+
+        w_std, h_std = (1080, 1920) if asp == "9:16" else (1920, 1080)
+        if not all(type(job_i[k]) is int and 180 <= job_i[k] <= 3840 and job_i[k] % 2 == 0 for k in ("width", "height")) or job_i["width"] * h_std != job_i["height"] * w_std:
+            fail(f"Sai kích thước khung hình cho {asp}: {job_i['width']}x{job_i['height']}.")
+
+        # P1.4 + P1.5: Build word-synced subtitles (real timestamps or explicit estimation fallback) & export SRT/VTT UTF-8
         try:
-            report = tv_qa.verify_mp4(
-                f,
-                expected_seconds=float(seconds),
-                expected_width=job["width"],
-                expected_height=job["height"],
-                expect_audio=bool(job.get("audio")),
-                expect_speech=has_voice_input,
-                allow_static_scenes=bool(job.get("allowStatic", False)),
-                scene_windows=job["scenes"],
+            sub_track = tv_sub.build_subtitle_track(job_i, aspect=asp, project_dir=path.parent)
+        except tv_sub.SubtitleError as exc:
+            fail(f"Lỗi phụ đề: {exc}")
+
+        sub_report: dict[str, Any] | None = None
+        if sub_track is not None:
+            job_i["subtitleTrack"] = sub_track
+            if sub_track.get("export", True):
+                sub_files = tv_sub.write_subtitle_outputs(sub_track, asp_out)
+                try:
+                    sub_val = tv_sub.validate_subtitle_files(
+                        sub_files["srt"],
+                        sub_files["vtt"],
+                        video_seconds=float(seconds),
+                        max_lines=int(sub_track["maxLines"]),
+                        max_chars_per_line=int(sub_track["maxCharsPerLine"]),
+                    )
+                except tv_sub.SubtitleValidationError as exc:
+                    fail(f"Kiểm tra phụ đề thất bại: {exc}")
+                sub_report = {
+                    "timingMode": sub_track["timingMode"],
+                    "estimated": sub_track["estimated"],
+                    "timingNote": sub_track["timingNote"],
+                    **sub_val,
+                }
+                if sub_track["estimated"]:
+                    print(f"SUB={sub_track['timingMode']} ({asp}) · {sub_track['timingNote']}")
+                else:
+                    print(f"SUB=real ({asp}) · {sub_val['cueCount']} cụm")
+
+        # Strip private internal metadata before passing to browser
+        job_i.pop("_voice_spans", None)
+        job_i.pop("_master_audio_trim", None)
+        job_i["out"] = str(asp_out)
+
+        call(cmd + [args.action], input=json.dumps(job_i).encode())
+
+        if args.action == "render":
+            f = asp_out / "video.mp4"
+            try:
+                report = tv_qa.verify_mp4(
+                    f,
+                    expected_seconds=float(seconds),
+                    expected_width=job_i["width"],
+                    expected_height=job_i["height"],
+                    expect_audio=bool(job_i.get("audio")),
+                    expect_speech=has_voice_input,
+                    allow_static_scenes=bool(job_i.get("allowStatic", False)),
+                    scene_windows=job_i["scenes"],
+                )
+            except tv_qa.MP4QAError as exc:
+                fail(f"QA MP4 thất bại: {exc}")
+
+            # P1.8: Automatic thumbnail extraction from best non-black frame
+            thumb_cfg = job_i.get("thumbnail")
+            thumb_report: dict[str, Any] | None = None
+            if thumb_cfg is not False:
+                t_opts = thumb_cfg if isinstance(thumb_cfg, dict) else {}
+                thumb_name = t_opts.get("file", "thumbnail.jpg")
+                try:
+                    thumb_path = tv_thumb.resolve_safe_thumbnail_path(asp_out, thumb_name)
+                    thumb_report = tv_thumb.extract_thumbnail(
+                        f,
+                        thumb_path,
+                        scenes=job_i["scenes"],
+                        at=t_opts.get("at"),
+                        scene=t_opts.get("scene"),
+                        overwrite=False,
+                        allowed_dir=asp_out,
+                    )
+                except tv_thumb.ThumbnailError as exc:
+                    fail(f"Xuất thumbnail thất bại: {exc}")
+
+            render_report = {
+                "aspect": asp,
+                "width": job_i["width"],
+                "height": job_i["height"],
+                "duration": report["duration"],
+                "streams": report["streams"],
+                "qa": report,
+                "loudnorm": job.get("loudnormReport"),
+                "subtitles": sub_report,
+                "thumbnail": thumb_report,
+                "voiceMeta": job.get("voiceMeta"),
+                "storyboard": str(out / "storyboard.md") if sb_doc is not None else None,
+            }
+            (asp_out / "render-report.json").write_text(
+                json.dumps(render_report, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+                newline="\n",
             )
-        except tv_qa.MP4QAError as exc:
-            fail(f"QA MP4 thất bại: {exc}")
-        print(f, f"{report['duration']:.3f}s", report["streams"], "QA=OK")
-    else:
-        print("Đang chờ duyệt tại", out)
+            rendered_summaries.append(render_report)
+            thumb_tag = "THUMB=OK" if thumb_report else "THUMB=OFF"
+            sub_tag = f"SUB={sub_report['timingMode']}" if sub_report else "SUB=NONE"
+            print(f, f"{report['duration']:.3f}s", report["streams"], "QA=OK", sub_tag, thumb_tag)
+
+    if args.action == "review":
+        if require_review:
+            try:
+                tv_sb.record_reviewed_frames(
+                    out,
+                    aspect_outputs=aspect_outputs,
+                    scene_count=len(job.get("scenes") or []),
+                    source_fingerprint=source_fp,
+                    script_fingerprint=script_fp,
+                )
+            except tv_sb.ApprovalGateError as exc:
+                fail(f"Không thể ghi nhận khung xem trước: {exc}")
+            print(
+                f"Đang chờ duyệt bước 2 (khung xem trước scene-N.jpg) tại {out}. "
+                f"Xem ảnh rồi chạy: approve \"{out}\" --stage frames"
+            )
+        else:
+            print("Đang chờ duyệt tại", out)
 
 
 if __name__ == "__main__":

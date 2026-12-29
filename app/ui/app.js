@@ -230,7 +230,7 @@ function showMedia(v){
   player.classList.toggle('palette',!!v.extra&&!v.preview)
   if(v.extra){
     get('upload').hidden=true
-    get('importStatus').textContent=v.previewNote?.replace(' (chưa có thu âm Nhật Phong, chưa có nhạc)',' (chưa có âm thanh)')||''
+    get('importStatus').textContent=v.previewNote||''
     if(!v.preview){
     const board=mk('div','paletteBoard')
     const labels=mk('div','hexes')

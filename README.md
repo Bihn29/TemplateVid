@@ -139,8 +139,8 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 ```
 
 - Ví dụ `titan.json` xuất hình và phụ đề (không kèm thu âm) vào `outputs/titan`. Khi chạy lại, truyền `--out <thư mục mới>` để giữ nguyên bản cũ.
-- Xem thêm [hướng dẫn dựng chi tiết](skills/templatevid/scripts/RENDER.md) và [hướng dẫn đổi giọng đọc](app/ui/Doi-giong-doc.html).
-- Nếu dùng **VieNeu** hoặc bản thu có sẵn, tạo file `WAV`/`MP3` riêng rồi đính kèm để AI căn nhịp cảnh theo giọng đọc.
+- Xem thêm [hướng dẫn dựng chi tiết](skills/templatevid/scripts/RENDER.md).
+- Dùng giọng của AI hoặc bản thu WAV/MP3. Nếu muốn, chọn [Edge TTS](skills/templatevid/SKILL.md#giọng-đọc-dùng-trong-video) để lấy mốc từng từ. Dịch vụ này gửi lời đọc tới Microsoft khi bạn cho phép.
 
 </details>
 

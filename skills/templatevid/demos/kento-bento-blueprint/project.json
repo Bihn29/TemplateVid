@@ -1,0 +1,21 @@
+{
+  "template": "kento-bento-blueprint",
+  "html": "index.html",
+  "aspect": "16:9",
+  "fps": 30,
+  "seconds": 24,
+  "scenes": [
+    {
+      "start": 0
+    },
+    {
+      "start": 6
+    },
+    {
+      "start": 12
+    },
+    {
+      "start": 18
+    }
+  ]
+}

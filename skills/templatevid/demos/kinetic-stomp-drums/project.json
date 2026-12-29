@@ -1,0 +1,21 @@
+{
+  "template": "kinetic-stomp-drums",
+  "html": "index.html",
+  "aspect": "16:9",
+  "fps": 30,
+  "seconds": 18,
+  "scenes": [
+    {
+      "start": 0
+    },
+    {
+      "start": 4.5
+    },
+    {
+      "start": 9
+    },
+    {
+      "start": 13.5
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "template": "receipt-expose-scroll",
+  "html": "index.html",
+  "aspect": "9:16",
+  "fps": 30,
+  "seconds": 20,
+  "scenes": [
+    {
+      "start": 0
+    },
+    {
+      "start": 5
+    },
+    {
+      "start": 10
+    },
+    {
+      "start": 15
+    }
+  ]
+}

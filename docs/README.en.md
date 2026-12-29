@@ -139,7 +139,7 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 ```
 
 - `titan.json` renders visuals and subtitles without voiceover into `outputs/titan`. Pass `--out <new folder>` on re-runs to preserve approved outputs.
-- See [RENDER.md](../skills/templatevid/scripts/RENDER.md) and [app/ui/Doi-giong-doc.html](../app/ui/Doi-giong-doc.html) for rendering details and local voice options.
+- See [RENDER.md](../skills/templatevid/scripts/RENDER.md). Use the AI’s available voice or supply your own audio file. [Edge TTS](../skills/templatevid/SKILL.md#giọng-đọc-dùng-trong-video) is optional and sends narration text to Microsoft only with permission.
 
 </details>
 
