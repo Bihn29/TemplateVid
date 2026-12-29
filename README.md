@@ -3,16 +3,72 @@
 </p>
 
 <p align="center">
-  <a href="docs/README.en.md">English</a> ·
-  <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> ·
-  <a href="#chọn-mẫu-bằng-hình-ảnh">Thư viện mẫu</a> ·
-  <a href="#tích-hợp-với-ai">Tích hợp AI &amp; MCP</a> ·
-  <a href="docs/CONTRIBUTING.md">Đóng góp</a> ·
-  <a href="docs/CHANGELOG.md">Thay đổi</a> ·
-  <a href="LICENSE">MIT License</a>
+  <a href="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml"><img src="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml/badge.svg" alt="CI Status"></a>
+  <a href="https://bihn29.github.io/TemplateVid/"><img src="https://img.shields.io/badge/Live_Gallery-239_Styles-1f4fd6?style=flat-square" alt="Live Gallery 239 Styles"></a>
+  <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Render-Canvas_%2B_Three.js-d9381e?style=flat-square" alt="Canvas and Three.js"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License"></a>
 </p>
 
-**TemplateVid** biến một câu nhắc thành video MP4 ngay trong các AI Agent có khả năng đọc Skill và chạy mã (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). Thư viện gồm **239 hồ sơ phong cách** — **106 mẫu theo chủ đề** và **133 phong cách bổ sung** (bao gồm ba biến thể) — chạy cục bộ bằng Canvas/Three.js + FFmpeg mà không cần API AI trả phí.
+<p align="center">
+  <a href="docs/README.en.md">English</a> ·
+  <a href="https://bihn29.github.io/TemplateVid/"><b>▶ Thư viện trực tuyến ↗</b></a> ·
+  <a href="#showcase">Mẫu nổi bật</a> ·
+  <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> ·
+  <a href="#tích-hợp-với-ai">Tích hợp AI &amp; MCP</a> ·
+  <a href="#faq">FAQ</a>
+</p>
+
+**TemplateVid** biến một câu nhắc thành video MP4 ngay trong các AI Agent có khả năng đọc Skill và chạy mã (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). Thư viện gồm **239 hồ sơ phong cách** — **106 mẫu theo chủ đề** và **133 phong cách bổ sung** (bao gồm ba biến thể) — chạy cục bộ bằng Canvas/Three.js + FFmpeg với **$0 chi phí API tạo video**.
+
+<p align="center">
+  <a href="https://bihn29.github.io/TemplateVid/"><b>▶ Duyệt trực tuyến 239 phong cách &amp; sao chép lệnh ↗</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Bihn29/TemplateVid/releases"><b>Tải gói Skill ZIP ↗</b></a>
+</p>
+
+---
+
+## Vì sao chọn TemplateVid?
+
+| Cách làm | Độ chính xác chữ tiếng Việt &amp; số liệu | Chi phí mỗi video | Quy trình &amp; quyền riêng tư |
+| :--- | :--- | :--- | :--- |
+| **AI tạo video trả phí** (Sora / Runway / Kling) | Dễ sai dấu tiếng Việt, méo số liệu và biểu đồ | Cao theo mỗi lượt thử lại | Khó sửa từng câu chữ; phải gửi nội dung lên đám mây |
+| **Tự code từ đầu** (Remotion / Manim) | Chữ và biểu đồ sắc nét | $0 | Tốn nhiều giờ dựng bố cục, camera và phụ đề thủ công |
+| **TemplateVid (Skill này)** | **1080p Canvas / Three.js chuẩn dấu + kiểm tra bố cục** | **$0 API tạo video** | **239 hồ sơ sẵn có, chế độ `--review` duyệt trước, lưu cục bộ 100%** |
+
+---
+
+<a id="showcase"></a>
+
+## Mẫu nổi bật (tự dựng 100% từ mã nguồn)
+
+Các bản xem trước dưới đây được kết xuất trực tiếp bằng Canvas 2D và Three.js cục bộ từ mã nguồn công khai của dự án (không dùng khung hình bên thứ ba). Bấm vào tên mẫu để mở đặc tả hoặc xem trên thư viện trực tuyến:
+
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://bihn29.github.io/TemplateVid/?template=san-khau-giay"><img src="./docs/readme/preview-san-khau-giay.webp" width="100%" alt="Sân Khấu Giấy — Hoạt cảnh Canvas 2D"></a><br>
+      <a href="skills/templatevid/references/vidai-san-khau-giay.md"><b>Sân Khấu Giấy</b></a> &nbsp;<code>san-khau-giay</code><br>
+      <sub>Rèm nhung, ánh đèn sân khấu và lớp giấy cắt nhiều tầng cho truyện kể và ngụ ngôn · Canvas 2D.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://bihn29.github.io/TemplateVid/?template=macbook-3d-showcase"><img src="./docs/readme/preview-titan-3d.webp" width="100%" alt="Mở Hộp Laptop Titan 3D — Three.js"></a><br>
+      <a href="skills/templatevid/references/macbook-3d-showcase.md"><b>Mở Hộp Laptop Titan 3D</b></a> &nbsp;<code>macbook-3d-showcase</code><br>
+      <sub>Máy tính 3D mở nắp trên bệ sáng studio với màn hình động và chuyển động camera liền mạch · Three.js 3D.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://bihn29.github.io/TemplateVid/?template=sach-giay-bat-3d"><img src="./docs/readme/preview-sach-giay-bat-3d.webp" width="100%" alt="Sách Giấy Bật 3D — Minh họa bảng màu"></a><br>
+      <a href="skills/templatevid/references/vidai-sach-giay-bat-3d.md"><b>Sách Giấy Bật 3D</b></a> &nbsp;<code>sach-giay-bat-3d</code><br>
+      <sub>Trang sách mở ra với mô hình giấy bật nổi, nắng vàng ấm và nhịp kể giàu chiều sâu · Minh họa Canvas 2D theo cấu hình mẫu.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://bihn29.github.io/TemplateVid/?template=bds-do-thi-toi"><img src="./docs/readme/preview-bds-do-thi-toi.webp" width="100%" alt="BĐS đô thị tối — Minh họa bảng màu"></a><br>
+      <a href="skills/templatevid/references/vidai-bds-do-thi-toi.md"><b>BĐS Đô Thị Tối</b></a> &nbsp;<code>bds-do-thi-toi</code><br>
+      <sub>Phối cảnh kiến trúc ban đêm phát sáng cyan kết hợp thẻ số liệu quy hoạch và tăng trưởng · Minh họa Canvas 2D theo cấu hình mẫu.</sub>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="./docs/readme/workflow.svg" width="100%" alt="Quy trình 3 bước của TemplateVid: Cài Skill và chọn mẫu, gửi câu nhắc hoặc duyệt khung mẫu, xuất phim MP4 cục bộ">
@@ -35,13 +91,13 @@ rồi kiểm tra bằng lệnh find "sân khấu giấy". Hỏi tôi trước kh
 
 ### Cách 2: Cài thủ công vào dự án
 
-1. Clone kho Git hoặc giải nén gói mã nguồn, sau đó mở thư mục gốc chứa README này:
+1. Clone kho Git hoặc tải gói `templatevid-full.zip` từ [GitHub Releases](https://github.com/Bihn29/TemplateVid/releases), sau đó mở thư mục gốc:
    - **Windows** (Python 3.10+): nhấp đúp **`Cai-TemplateVid.cmd`**.
    - **macOS / Linux**: chạy `python3 skills/templatevid/install.py`.
 
-   Trình cài chỉ tạo bản cục bộ trong `.agents/skills` và `.claude/skills` của dự án, không thay đổi cấu hình tài khoản người dùng.
+   Trình cài chỉ tạo bản cục bộ trong `.agents/skills` và `.claude/skills` của dự án (có kiểm tra SHA-256, bảo toàn tệp chỉnh sửa riêng và rollback an toàn), không thay đổi cấu hình tài khoản người dùng.
 
-2. Mở lại đúng thư mục dự án trong **Codex**, **Claude Code** hoặc **Antigravity**, tạo phiên mới rồi gửi yêu cầu:
+2. Mở lại đúng thư mục dự án trong **Codex**, **Claude Code**, **Antigravity** hoặc **Cursor**, tạo phiên mới rồi gửi yêu cầu:
 
 ```text
 $templatevid Làm video 30 giây giải thích cách hoạt động của đồng hồ cát.
@@ -60,20 +116,16 @@ $templatevid --template san-khau-giay --review Kể truyện Quạ và bình nư
 
 ## Chọn mẫu bằng hình ảnh
 
-Mở **`app/Mo-TemplateVid.pyw`** trên Windows hoặc chạy `python3 app/library.py` để duyệt trực quan 239 hồ sơ trên máy:
-
-- **Sao chép lệnh:** chọn mẫu, nhập chủ đề, chọn nền tảng AI rồi sao chép câu lệnh sẵn sàng gửi.
-- **Toàn bộ Skill:** sao chép chỉ dẫn của từng mẫu riêng để dán vào AI chưa cài Skill.
-- **Tải Skill tổng:** tải gói gồm đầy đủ công cụ dựng và trình cài (giải nén thư mục `templatevid` ngay trong dự án rồi chạy `Cai-TemplateVid.cmd`).
-- **Video tham chiếu riêng:** bạn có thể nhập video của mình vào thư viện; các tệp này lưu cục bộ và không đưa lên Git (khi chưa nhập video, thẻ mẫu hiển thị bảng màu minh họa).
+- **Trực tuyến (không cần cài):** mở **[https://bihn29.github.io/TemplateVid/](https://bihn29.github.io/TemplateVid/)** để lọc 239 phong cách không dấu, xem thử demo Canvas 2D, chọn đúng cú pháp cho **Codex / Claude Code / Antigravity / Cursor** và sao chép liên kết mẫu.
+- **Trên máy:** mở **`app/Mo-TemplateVid.pyw`** trên Windows hoặc chạy `python3 app/library.py` để duyệt cục bộ, lưu mẫu yêu thích, tải gói Skill ZIP hoặc nhập video tham chiếu riêng (tệp nhập chỉ lưu trên máy, không đưa lên Git).
 
 ---
 
 ## Yêu cầu để xuất MP4
 
-- **AI Agent:** cần tác nhân có quyền tạo tệp và chạy mã (chat chỉ xử lý văn bản không tự xuất phim). Không yêu cầu API AI trả phí; 239 hồ sơ hướng dẫn AI viết cảnh bằng Canvas hoặc Three.js (ví dụ laptop có sẵn mã 3D, các chủ đề khác AI sẽ tự tạo hình và chuyển động).
+- **AI Agent:** cần tác nhân có quyền tạo tệp và chạy mã (chat chỉ xử lý văn bản không tự xuất phim). 239 hồ sơ hướng dẫn AI viết cảnh bằng Canvas hoặc Three.js (ví dụ laptop có sẵn mã 3D, các chủ đề khác AI sẽ tự tạo hình và chuyển động).
 - **Công cụ trên máy:** **Python 3.10+**, **Node.js 18+** (kèm `npm`), **FFmpeg** và **FFprobe** trên `PATH`. Không cần cài HyperFrames.
-- **Lần đầu chạy:** lệnh `setup` tự chuẩn bị Three.js, Playwright Core và Chromium (nếu máy thiếu Chrome/Edge) vào `.templatevid/` để dùng lại cho các lần sau.
+- **Lần đầu chạy:** lệnh `setup` tự chuẩn bị Three.js, Playwright Core và Chromium (nếu máy thiếu Chrome/Edge) vào `.templatevid/` bằng `package-lock.json` (`--ignore-scripts`) để dùng lại cho các lần sau.
 
 <details>
 <summary><strong>Lệnh dựng mẫu (Titan) &amp; hướng dẫn giọng đọc</strong></summary>
@@ -105,20 +157,59 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 
 ---
 
-## Thư viện web & Tài liệu dự án
+<a id="faq"></a>
+
+## Câu hỏi thường gặp (FAQ)
 
 <details>
-<summary><strong>Dựng thư viện web cục bộ / GitHub Pages &amp; kiểm tra kho mã nguồn</strong></summary>
+<summary><b>TemplateVid có thực sự miễn phí và không cần API tạo video?</b></summary>
 
-- **Thư viện web cục bộ:** chạy `python -B skills/build_site.py` rồi `python -m http.server 8000 --bind 127.0.0.1 --directory dist`, sau đó mở `http://127.0.0.1:8000` (di chuyển bản `dist` cũ trước khi dựng lại).
-- **Xuất bản GitHub Pages:** bật GitHub Actions trong **Settings → Pages** và chạy workflow **Publish gallery** trên nhánh `main` (gồm 239 hồ sơ và một demo HTML công khai; phần dựng MP4 chạy trên máy).
-- **Kiểm tra không cần tải thư viện dựng:** chạy `python -B skills/check.py`. Sau khi chỉnh sửa `skills/templatevid/`, chạy lại trình cài để cập nhật bản cục bộ. Cấu hình và bản sao lưu nằm trong `.templatevid`.
+Có. Mã nguồn phát hành theo giấy phép MIT. Hình ảnh và chuyển động được kết xuất cục bộ bằng Canvas/Three.js, trình duyệt headless và FFmpeg nên tốn **$0 chi phí API tạo ảnh/video**. (Bạn vẫn tự trả phí gói AI Agent hoặc dịch vụ giọng đọc ngoài nếu có dùng.)
+
+</details>
+
+<details>
+<summary><b>Có giữ đúng dấu tiếng Việt và căn cảnh theo giọng đọc không?</b></summary>
+
+Có. Bộ dựng sử dụng phông hệ thống Unicode NFC để vẽ tiêu đề/phụ đề sắc nét, bộ tìm kiếm hỗ trợ cả tiếng Việt có dấu và không dấu (gồm `đ/Đ`), còn `scripts/audio.py` tự căn mốc cảnh theo tệp `WAV`/`MP3` thực tế kèm hiệu ứng âm thanh thủ tục và ducking.
+
+</details>
+
+<details>
+<summary><b>Có thể dùng video xuất ra cho mục đích thương mại không?</b></summary>
+
+Phần mã bạn tự dựng thuộc giấy phép MIT. Tuy nhiên, nếu dùng kịch bản, hình ảnh, nhạc hoặc giọng đọc của bên thứ ba, bạn cần tuân thủ điều khoản của từng nguồn tương ứng (xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+
+</details>
+
+<details>
+<summary><b>Có cần GPU rời hoặc biết lập trình Three.js không?</b></summary>
+
+Không bắt buộc. Bạn chỉ cần chọn mã mẫu và nêu nội dung; AI Agent sẽ viết cảnh, chạy kiểm tra bố cục/khung hình duyệt trước và xuất MP4 trên laptop thông thường.
+
+</details>
+
+<details>
+<summary><b>Dữ liệu cá nhân và video tham chiếu của tôi có bị đưa lên Git hoặc gói ZIP?</b></summary>
+
+Không. `work/`, `outputs/`, `video-mau/`, `ui/`, `.templatevid/`, `.agents/`, `.claude/` đều nằm trong `.gitignore`. Bộ đóng gói `app/packs.py` và `skills/build_site.py` kiểm duyệt allowlist và chặn dữ liệu cục bộ, khóa bí mật và âm thanh/video cá nhân nhúng dạng data URI.
+
+</details>
+
+---
+
+## Tài liệu & Kiểm tra dự án
+
+<details>
+<summary><strong>Dựng thư viện web tĩnh &amp; kiểm tra kho mã nguồn</strong></summary>
+
+- **Thư viện web cục bộ:** chạy `python -B -X utf8 skills/build_site.py` rồi `python -m http.server 8000 --bind 127.0.0.1 --directory dist`, sau đó mở `http://127.0.0.1:8000` (di chuyển bản `dist` cũ trước khi dựng lại).
+- **GitHub Pages:** tự động xuất bản qua `.github/workflows/pages.yml` khi cập nhật `docs/` hoặc `skills/templatevid/` trên nhánh `main`.
+- **Kiểm tra đầy đủ:** chạy `python -B -X utf8 skills/check.py` và `python -B -X utf8 -m unittest -v skills/test_mcp.py skills/test_audio.py skills/test_install.py`.
 
 </details>
 
 - **Kiến trúc & cấu trúc mã:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - **Hướng dẫn cho tác nhân lập trình:** [AGENTS.md](AGENTS.md)
-- **Đóng góp & lịch sử thay đổi:** [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) · [docs/CHANGELOG.md](docs/CHANGELOG.md)
-- **Nguồn & giấy phép thành phần:** [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSE](LICENSE)
-
-> Video tham chiếu người dùng nhập chỉ lưu cục bộ trên máy. Khi chia sẻ dự án, chỉ dùng các tệp do Git quản lý.
+- **Đóng góp & thay đổi:** [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) · [docs/CHANGELOG.md](docs/CHANGELOG.md)
+- **Bảo mật & giấy phép:** [SECURITY.md](SECURITY.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSE](LICENSE)
