@@ -76,6 +76,13 @@ async function launch() {
       });
     } catch {}
   }
+  const offline = mode === 'setup-offline' || process.env.TEMPLATEVID_OFFLINE === '1';
+  if (offline) {
+    throw Error(
+      'Chế độ ngoại tuyến (--offline): không tìm thấy Chrome/Edge hệ thống hoặc Chromium trong bộ nhớ đệm. ' +
+      'Hãy cài Chrome/Edge, cung cấp PLAYWRIGHT_BROWSERS_PATH hoặc chạy setup khi có mạng.'
+    );
+  }
   if (mode !== 'setup') throw Error('Thiếu trình duyệt. Chạy setup để bổ sung Chromium.');
   execFileSync(process.execPath, [path.join(pw, 'cli.js'), 'install', 'chromium', '--only-shell'], { stdio: 'inherit' });
   return chromium.launch();
@@ -432,7 +439,7 @@ function compose(t) {
 async function run() {
   const b = await launch();
   try {
-    if (['setup', 'check'].includes(mode)) {
+    if (['setup', 'setup-offline', 'check'].includes(mode)) {
       console.log('OK · Chromium ' + b.version());
       return;
     }

@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml"><img src="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml/badge.svg" alt="CI Status"></a>
-  <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Version-v1.0.0-0f766e?style=flat-square" alt="Version v1.0.0"></a>
+  <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Version-v1.0.1-0f766e?style=flat-square" alt="Version v1.0.1"></a>
   <a href="https://bihn29.github.io/TemplateVid/"><img src="https://img.shields.io/badge/Live_Gallery-239_Styles_%C2%B7_135_Demos-1f4fd6?style=flat-square" alt="Live Gallery 239 Styles · 135 Demos"></a>
   <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Render-Canvas_%2B_Three.js-d9381e?style=flat-square" alt="Canvas and Three.js"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License"></a>
@@ -111,7 +111,7 @@ Các bản xem trước dưới đây được kết xuất trực tiếp bằng
   Hỏi tôi trước khi tải thêm môi trường dựng.
   ```
 
-Trình cài chỉ ghi vào `.agents/skills/templatevid` và `.claude/skills/templatevid` của dự án đích (kiểm tra SHA-256, bảo vệ tệp tùy chỉnh, tự sao lưu trong `.templatevid/backups/` và rollback an toàn).
+Trình cài chỉ ghi vào `.agents/skills/templatevid` và `.claude/skills/templatevid` của dự án đích (kiểm tra SHA-256, bảo vệ tệp tùy chỉnh, tự sao lưu trong `.templatevid/backups/` và rollback an toàn). Hỗ trợ thêm `--doctor` (chỉ chẩn đoán, không sửa tệp), `--diff` / `--update` (xem khác biệt trước khi cập nhật) và `--uninstall` (chỉ gỡ tệp TemplateVid quản lý, giữ nguyên tệp riêng và Skill khác).
 
 ### 2. Gọi trong chat AI hoặc CLI — Chat vs CLI (tại thư mục dự án đích)
 
@@ -137,8 +137,11 @@ Các lệnh **CLI sao chép chạy ngay** từ thư mục dự án đích (thay 
 ```sh
 python -B -X utf8 .agents/skills/templatevid/scripts/run.py find "kể chuyện dân gian Việt Nam bằng sân khấu giấy" --limit 3
 python -B -X utf8 .agents/skills/templatevid/scripts/run.py find san-khau-giay --exact
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py doctor
 python -B -X utf8 .agents/skills/templatevid/scripts/run.py check
 python -B -X utf8 .agents/skills/templatevid/scripts/run.py setup
+# Tùy chọn ngoại tuyến khi đã có bộ nhớ đệm npm/Chromium cục bộ:
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py setup --offline --cache-dir <thư-mục-cache>
 ```
 
 ### 3. ZIP tổng vs Gói ZIP lẻ
@@ -190,13 +193,13 @@ python -B -X utf8 skills/templatevid/scripts/run.py render skills/templatevid/sc
 
 ## Tích hợp với AI
 
-| Nền tảng | Cách tích hợp |
-| :--- | :--- |
-| **Antigravity** | Chạy `agy plugin validate .` từ bản clone sạch; cài dạng plugin bằng `agy plugin install .`. |
-| **Claude Code** | Marketplace: `/plugin marketplace add Bihn29/TemplateVid` rồi `/plugin install templatevid@bihn29-templatevid`; hoặc chạy `claude --plugin-dir .` trong bản clone sạch (chỉ cần một cách). |
-| **Codex / Skills CLI** | Cài một dòng: `npx skills add Bihn29/TemplateVid` hoặc chạy `python -B skills/templatevid/install.py --project .` từ bản clone. |
-| **Cursor** | Kho có sẵn manifest tại `.cursor-plugin/plugin.json`, hoặc yêu cầu đọc trực tiếp `skills/templatevid/SKILL.md`. |
-| **MCP & Studio App** | Mặc định chạy qua launcher đa nền tảng `node <abs-path>/skills/templatevid/scripts/mcp_launcher.cjs` (cần **Node.js 18+**, tự dò **Python 3.10+** qua `python3` / `python` / `py -3`, hỗ trợ `TEMPLATEVID_PYTHON` hoặc `--python "<đường dẫn>"` có dấu cách/Unicode). Nếu không dùng Node, vẫn giữ lệnh Python trực tiếp: `python3 -B -X utf8 <abs-path>/skills/templatevid/scripts/mcp_server.py` (hoặc `python` trên Windows). Cung cấp **4 công cụ chỉ đọc** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) kèm giao diện **TemplateVid Studio** (`ui://templatevid/studio.html`) cho Antigravity. |
+| Nền tảng | Cách tích hợp | Trạng thái kiểm chứng thực tế |
+| :--- | :--- | :--- |
+| **Antigravity** | Cài Skill theo dự án vào `.agents/skills/templatevid` bằng `install.py --project .` (tự nạp ngay trong phiên); nếu máy có `agy` CLI, có thể dùng thêm `agy plugin validate .` và `agy plugin install .`. | **Đã thử thực tế** (Windows 10/11, Antigravity `2.43.1`: nạp Skill, chat `find`/chọn mẫu, CLI, xuất MP4, MCP stdio). |
+| **Claude Code** | Marketplace: `/plugin marketplace add Bihn29/TemplateVid` rồi `/plugin install templatevid@bihn29-templatevid`; hoặc `claude --plugin-dir .` (cần đăng nhập để dùng chat). | **Đã xác thực** bằng `claude plugin validate .` (Claude Code `2.1.358`, `rc=0`); phiên chat `/templatevid` chưa thử do máy chưa đăng nhập. |
+| **Codex / Skills CLI** | Cài một dòng: `npx skills add Bihn29/TemplateVid` hoặc `python -B -X utf8 skills/templatevid/install.py --project .` vào `.agents/skills/templatevid`. | **Đã thử cài thực tế** bằng `npx skills add` & `install.py`; phiên chat `$templatevid` trong Codex CLI cần xác nhận thêm trên từng máy. |
+| **Cursor** | Kho có sẵn manifest tại `.cursor-plugin/plugin.json`, hoặc yêu cầu đọc trực tiếp `skills/templatevid/SKILL.md`. | **Mới xác thực schema** (chưa thử trực tiếp trong ứng dụng Cursor). |
+| **MCP & Studio App** | Mặc định chạy qua launcher đa nền tảng `node <abs-path>/skills/templatevid/scripts/mcp_launcher.cjs` (cần **Node.js 18+**, tự dò **Python 3.10+** qua `python3` / `python` / `py -3`, hỗ trợ `TEMPLATEVID_PYTHON` hoặc `--python "<đường dẫn>"` có dấu cách/Unicode). Nếu không dùng Node, vẫn giữ lệnh Python trực tiếp: `python3 -B -X utf8 <abs-path>/skills/templatevid/scripts/mcp_server.py` (hoặc `python` trên Windows). Cung cấp **4 công cụ chỉ đọc** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) kèm giao diện **TemplateVid Studio** (`ui://templatevid/studio.html`) cho Antigravity. | **Đã kiểm stdio thực tế** trên Windows & Ubuntu CI (`4` công cụ + tài nguyên Studio); macOS chưa chạy kiểm chứng trực tiếp. |
 
 ---
 

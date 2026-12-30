@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml"><img src="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml/badge.svg" alt="CI Status"></a>
-  <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Version-v1.0.0-0f766e?style=flat-square" alt="Version v1.0.0"></a>
+  <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Version-v1.0.1-0f766e?style=flat-square" alt="Version v1.0.1"></a>
   <a href="https://bihn29.github.io/TemplateVid/"><img src="https://img.shields.io/badge/Live_Gallery-239_Styles_%C2%B7_135_Demos-1f4fd6?style=flat-square" alt="Live Gallery 239 Styles · 135 Demos"></a>
   <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Render-Canvas_%2B_Three.js-d9381e?style=flat-square" alt="Canvas and Three.js"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License"></a>
@@ -113,7 +113,7 @@ All previews below are rendered directly from the repository's public Canvas 2D 
   Ask me before downloading rendering dependencies.
   ```
 
-The installer writes only to project-local `.agents/skills/templatevid` and `.claude/skills/templatevid` in the target project (with SHA-256 manifests, custom-file protection, automatic `.templatevid/backups/`, and atomic rollback).
+The installer writes only to project-local `.agents/skills/templatevid` and `.claude/skills/templatevid` in the target project (with SHA-256 manifests, custom-file protection, automatic `.templatevid/backups/`, and atomic rollback). It also supports `--doctor` (read-only diagnostics), `--diff` / `--update` (preview differences before updating), and `--uninstall` (removes only TemplateVid-managed files while preserving user edits and other skills).
 
 ### 2. Call in AI chat or CLI — Chat vs CLI (from the target project directory)
 
@@ -139,8 +139,11 @@ Directly copyable **CLI commands** from the target project root (use `python3` o
 ```sh
 python -B -X utf8 .agents/skills/templatevid/scripts/run.py find "paper theater folk story" --limit 3
 python -B -X utf8 .agents/skills/templatevid/scripts/run.py find san-khau-giay --exact
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py doctor
 python -B -X utf8 .agents/skills/templatevid/scripts/run.py check
 python -B -X utf8 .agents/skills/templatevid/scripts/run.py setup
+# Optional offline setup when a local npm/Chromium cache is already available:
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py setup --offline --cache-dir <cache-dir>
 ```
 
 ### 3. Full ZIP vs Single-Template ZIP
@@ -193,13 +196,13 @@ python -B -X utf8 skills/templatevid/scripts/run.py render skills/templatevid/sc
 
 ## AI &amp; MCP Integration
 
-| Platform | Integration |
-| :--- | :--- |
-| **Antigravity** | Run `agy plugin validate .` from a clean clone; install with `agy plugin install .`. |
-| **Claude Code** | Marketplace: `/plugin marketplace add Bihn29/TemplateVid` then `/plugin install templatevid@bihn29-templatevid`; or run `claude --plugin-dir .` in a clean clone (use one method). |
-| **Codex / Skills CLI** | One-line install: `npx skills add Bihn29/TemplateVid` or run `python -B skills/templatevid/install.py --project .` from a clone. |
-| **Cursor** | Manifest included at `.cursor-plugin/plugin.json`, or point directly to `skills/templatevid/SKILL.md`. |
-| **MCP & Studio App** | Default cross-platform launcher: `node <abs-path>/skills/templatevid/scripts/mcp_launcher.cjs` (requires **Node.js 18+**, auto-detects **Python 3.10+** via `python3` / `python` / `py -3`, supports `TEMPLATEVID_PYTHON` or `--python "<path>"` including spaces/Unicode). Direct Python command without Node remains supported: `python3 -B -X utf8 <abs-path>/skills/templatevid/scripts/mcp_server.py` (or `python` on Windows). Exposes **4 read-only tools** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) plus the **TemplateVid Studio** MCP App (`ui://templatevid/studio.html`) for Antigravity. |
+| Platform | Integration | Verified Support Status |
+| :--- | :--- | :--- |
+| **Antigravity** | Install project-locally into `.agents/skills/templatevid` via `install.py --project .` (auto-discovered in session); if `agy` CLI is installed, `agy plugin validate .` and `agy plugin install .` also work. | **Live-verified** (Windows, Antigravity `2.43.1`: skill discovery, `find`/selection chat flow, CLI, local MP4 render, MCP stdio). |
+| **Claude Code** | Marketplace: `/plugin marketplace add Bihn29/TemplateVid` then `/plugin install templatevid@bihn29-templatevid`; or `claude --plugin-dir .` (requires sign-in for chat). | **Validated** with `claude plugin validate .` (Claude Code `2.1.358`, `rc=0`); live `/templatevid` chat untested while signed out. |
+| **Codex / Skills CLI** | One-line install: `npx skills add Bihn29/TemplateVid` or `python -B -X utf8 skills/templatevid/install.py --project .` into `.agents/skills/templatevid`. | **Install verified** via `npx skills add` & `install.py`; live Codex chat session `$templatevid` pending per-client check. |
+| **Cursor** | Manifest included at `.cursor-plugin/plugin.json`, or point directly to `skills/templatevid/SKILL.md`. | **Schema validated only** (Cursor desktop app not yet live-tested). |
+| **MCP & Studio App** | Default cross-platform launcher: `node <abs-path>/skills/templatevid/scripts/mcp_launcher.cjs` (requires **Node.js 18+**, auto-detects **Python 3.10+** via `python3` / `python` / `py -3`, supports `TEMPLATEVID_PYTHON` or `--python "<path>"` including spaces/Unicode). Direct Python command without Node remains supported: `python3 -B -X utf8 <abs-path>/skills/templatevid/scripts/mcp_server.py` (or `python` on Windows). Exposes **4 read-only tools** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) plus the **TemplateVid Studio** MCP App (`ui://templatevid/studio.html`) for Antigravity. | **Stdio-verified** on Windows & Ubuntu CI (`4` tools + Studio UI resource); macOS live runner check pending. |
 
 ---
 

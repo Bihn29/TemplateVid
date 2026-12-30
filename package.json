@@ -1,6 +1,6 @@
 {
   "name": "templatevid",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Vietnamese & bilingual AI video creation skill with 239 style guides (135 ready-to-run standalone demos: 133 inherited MIT + 2 native Vietnamese), two-step storyboard review, and local 1080p MP4 rendering at $0 video API cost.",
   "license": "MIT",

@@ -1631,5 +1631,397 @@ class TestA02SelfContainedSkillAndNotices(unittest.TestCase):
             self.assertNotIn("Traceback", combined_off)
 
 
+class TestA08InstallDoctorUpdateUninstall(unittest.TestCase):
+    """A08 acceptance tests: doctor, offline setup, update diff, safe uninstall, permissions, and recovery."""
+
+    def test_a08_doctor_read_only_and_diagnostics(self) -> None:
+        run_py = SRC / "scripts" / "run.py"
+        with tempfile.TemporaryDirectory(prefix="tv-a08-doc-") as td:
+            proj = Path(td) / "Dự án sạch A08"
+            proj.mkdir()
+
+            # 1. Clean project doctor via run.py and install.py --doctor: strictly read-only
+            r_doc = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(run_py), "doctor", "--project", str(proj), "--json"],
+                cwd=str(proj),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(r_doc.returncode, 0, r_doc.stderr + r_doc.stdout)
+            doc = json.loads(r_doc.stdout)
+            self.assertTrue(doc["ok"])
+            self.assertTrue(doc["prerequisitesOk"])
+            self.assertFalse(doc["readyToRender"])
+            for key in (
+                "python",
+                "node",
+                "npm",
+                "ffmpeg",
+                "ffprobe",
+                "browser",
+                "renderDeps",
+                "fonts",
+                "writePermission",
+                "diskSpace",
+                "installs",
+            ):
+                self.assertIn(key, doc["checks"], f"Missing doctor check: {key}")
+            self.assertEqual(doc["checks"]["renderDeps"]["status"], "warn")
+            self.assertEqual(doc["checks"]["writePermission"]["status"], "ok")
+            self.assertEqual(doc["checks"]["diskSpace"]["status"], "ok")
+            self.assertEqual(list(proj.iterdir()), [], "doctor must not create any files or .templatevid/")
+
+            # Via install.py --doctor (human-readable & JSON)
+            r_inst_doc = run_installer(proj, extra_args=["--doctor"])
+            self.assertEqual(r_inst_doc.returncode, 0, r_inst_doc.stderr + r_inst_doc.stdout)
+            self.assertIn("TemplateVid Doctor", r_inst_doc.stdout)
+            self.assertEqual(list(proj.iterdir()), [])
+
+            # 2. Missing PATH tools -> exit 1, reports missing tools, still read-only
+            env_no_tools = dict(os.environ)
+            env_no_tools["PATH"] = str(Path(sys.executable).parent)
+            r_miss = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(run_py), "doctor", "--project", str(proj), "--json"],
+                cwd=str(proj),
+                env=env_no_tools,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(r_miss.returncode, 1)
+            miss_doc = json.loads(r_miss.stdout)
+            self.assertFalse(miss_doc["ok"])
+            self.assertFalse(miss_doc["prerequisitesOk"])
+            self.assertEqual(miss_doc["checks"]["node"]["status"], "fail")
+            self.assertEqual(miss_doc["checks"]["ffmpeg"]["status"], "fail")
+            self.assertEqual(list(proj.iterdir()), [])
+
+            # 3. Missing directory / low disk / write permission denied via unit-level doctor checks
+            sys.path.insert(0, str(SRC / "scripts"))
+            import run as tv_run  # noqa: E402
+
+            missing_rep = tv_run.run_doctor(proj / "khong-ton-tai", base=SRC)
+            self.assertFalse(missing_rep["ok"])
+            self.assertEqual(missing_rep["checks"]["writePermission"]["status"], "fail")
+
+            DiskUsage = shutil._ntuple_diskusage
+            with mock.patch("shutil.disk_usage", return_value=DiskUsage(10**9, 950 * 1024 * 1024, 50 * 1024 * 1024)):
+                low_disk = tv_run.run_doctor(proj, base=SRC)
+            self.assertFalse(low_disk["ok"])
+            self.assertEqual(low_disk["checks"]["diskSpace"]["status"], "fail")
+
+            with mock.patch.object(Path, "write_text", side_effect=PermissionError(13, "Permission denied")):
+                no_perm = tv_run.run_doctor(proj, base=SRC)
+            self.assertFalse(no_perm["ok"])
+            self.assertEqual(no_perm["checks"]["writePermission"]["status"], "fail")
+
+    def test_a08_offline_setup_and_browser_guard(self) -> None:
+        run_py = SRC / "scripts" / "run.py"
+        render_cjs = SRC / "scripts" / "render.cjs"
+        node_exe = shutil.which("node")
+        self.assertIsNotNone(node_exe)
+        with tempfile.TemporaryDirectory(prefix="tv-a08-off-") as td:
+            tmp_root = Path(td)
+            proj = tmp_root / "offline-proj"
+            proj.mkdir()
+            empty_cache = tmp_root / "empty-cache"
+            empty_cache.mkdir()
+
+            # 1. Non-existent --cache-dir fails cleanly without creating node_modules
+            r_bad_cache = subprocess.run(
+                [
+                    sys.executable, "-B", "-X", "utf8", str(run_py),
+                    "setup", "--offline", "--cache-dir", str(tmp_root / "missing-cache"),
+                ],
+                cwd=str(proj),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertNotEqual(r_bad_cache.returncode, 0)
+            self.assertIn("không tồn tại", r_bad_cache.stderr + r_bad_cache.stdout)
+            self.assertNotIn("Traceback", r_bad_cache.stderr + r_bad_cache.stdout)
+
+            # 2. Empty offline npm cache fails cleanly without Traceback or partial node_modules
+            r_empty = subprocess.run(
+                [
+                    sys.executable, "-B", "-X", "utf8", str(run_py),
+                    "setup", "--offline", "--cache-dir", str(empty_cache),
+                ],
+                cwd=str(proj),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertNotEqual(r_empty.returncode, 0)
+            comb = r_empty.stderr + r_empty.stdout
+            self.assertIn("--offline", comb)
+            self.assertNotIn("Traceback", comb)
+            self.assertFalse((proj / ".templatevid" / "node_modules").exists())
+
+            # 3. render.cjs setup-offline NEVER invokes playwright download when browser is missing
+            stub_root = tmp_root / "stub-tv"
+            pw_dir = stub_root / "node_modules" / "playwright-core"
+            pw_dir.mkdir(parents=True)
+            marker_dl = stub_root / "downloaded.txt"
+            (pw_dir / "cli.js").write_text(
+                f"require('fs').writeFileSync({json.dumps(str(marker_dl))}, 'downloaded');\n",
+                encoding="utf-8",
+            )
+            (pw_dir / "index.js").write_text(
+                "exports.chromium = { launch: async () => { throw new Error('no browser'); } };\n",
+                encoding="utf-8",
+            )
+            r_off_nobrowser = subprocess.run(
+                [node_exe, str(render_cjs), str(stub_root), "setup-offline"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertNotEqual(r_off_nobrowser.returncode, 0)
+            self.assertIn("ngoại tuyến", r_off_nobrowser.stderr + r_off_nobrowser.stdout)
+            self.assertFalse(marker_dl.exists(), "setup-offline must never download Chromium")
+
+            # 4. render.cjs setup-offline succeeds offline when browser launches
+            (pw_dir / "index.js").write_text(
+                "exports.chromium = { launch: async () => ({ version: () => '159.0-stub', close: async () => {} }) };\n",
+                encoding="utf-8",
+            )
+            r_off_ok = subprocess.run(
+                [node_exe, str(render_cjs), str(stub_root), "setup-offline"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(r_off_ok.returncode, 0, r_off_ok.stderr + r_off_ok.stdout)
+            self.assertIn("OK · Chromium 159.0-stub", r_off_ok.stdout)
+
+            # 5. run.py setup --offline succeeds completely offline when pinned node_modules + browser are ready
+            expected_deps = json.loads((SRC / "scripts" / "package.json").read_text(encoding="utf-8"))["dependencies"]
+            ready_proj = tmp_root / "offline-ready-proj"
+            ready_tv = ready_proj / ".templatevid"
+            for pkg_name, pkg_ver in expected_deps.items():
+                pdir = ready_tv / "node_modules" / pkg_name
+                pdir.mkdir(parents=True, exist_ok=True)
+                (pdir / "package.json").write_text(json.dumps({"name": pkg_name, "version": pkg_ver}), encoding="utf-8")
+            (ready_tv / "node_modules" / "playwright-core" / "index.js").write_text(
+                "exports.chromium = { launch: async () => ({ version: () => '159.0-offline', close: async () => {} }) };\n",
+                encoding="utf-8",
+            )
+            r_ready_off = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(run_py), "setup", "--offline"],
+                cwd=str(ready_proj),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(r_ready_off.returncode, 0, r_ready_off.stderr + r_ready_off.stdout)
+            self.assertIn("OK · Chromium 159.0-offline", r_ready_off.stdout)
+
+    def test_a08_update_diff_interrupted_recovery_and_permission_error(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="tv-a08-upd-") as td:
+            tmp_root = Path(td)
+            proj = tmp_root / "proj-update"
+            proj.mkdir()
+
+            # 1. --diff on fresh project is read-only and reports install plan
+            r_diff0 = run_installer(proj, extra_args=["--diff", "--json"])
+            self.assertEqual(r_diff0.returncode, 0, r_diff0.stderr + r_diff0.stdout)
+            d0 = json.loads(r_diff0.stdout)
+            self.assertTrue(d0["ok"])
+            self.assertTrue(d0["hasChanges"])
+            self.assertEqual(d0["platforms"][".agents"]["action"], "install")
+            self.assertGreater(d0["platforms"][".agents"]["counts"]["added"], 700)
+            self.assertEqual(list(proj.iterdir()), [], "--diff must be strictly read-only")
+
+            # 2. --update on empty project refuses cleanly without mutating disk
+            r_upd0 = run_installer(proj, extra_args=["--update"])
+            self.assertNotEqual(r_upd0.returncode, 0)
+            self.assertIn("Chưa có bản cài", r_upd0.stderr + r_upd0.stdout)
+            self.assertEqual(list(proj.iterdir()), [])
+
+            # 3. Prepare source v1 and install
+            src_v1 = tmp_root / "src-v1"
+            shutil.copytree(SRC, src_v1, ignore=shutil.ignore_patterns(*tv_install.IGNORE_PATTERNS))
+            r_i1 = run_installer(proj, installer_path=src_v1 / "install.py")
+            self.assertEqual(r_i1.returncode, 0, r_i1.stderr + r_i1.stdout)
+
+            # Add custom file + modify index.md (unchanged in v2) + create leftover interrupted stage & sibling skill
+            agents_skill = proj / ".agents" / "skills" / "templatevid"
+            (agents_skill / "ghi-chu-rieng.txt").write_text("rieng-tu", encoding="utf-8")
+            (agents_skill / "index.md").write_text("# modified locally\n", encoding="utf-8")
+            stale_stage = proj / ".agents" / "skills" / ".templatevid-stage-aborted123"
+            stale_stage.mkdir()
+            (stale_stage / "partial.tmp").write_text("half", encoding="utf-8")
+            sibling = proj / ".agents" / "skills" / "other-skill"
+            sibling.mkdir()
+            (sibling / "SKILL.md").write_text("keep sibling", encoding="utf-8")
+
+            # Doctor detects leftover stage
+            r_doc_stale = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(SRC / "scripts" / "run.py"), "doctor", "--project", str(proj), "--json"],
+                cwd=str(proj),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(r_doc_stale.returncode, 0)
+            stale_doc = json.loads(r_doc_stale.stdout)
+            self.assertIn(".agents/skills/.templatevid-stage-aborted123", stale_doc["checks"]["installs"]["leftoverStages"])
+
+            # Prepare source v2 (edits SKILL.md, adds a guide file)
+            src_v2 = tmp_root / "src-v2"
+            shutil.copytree(src_v1, src_v2)
+            (src_v2 / "SKILL.md").write_text(
+                (src_v2 / "SKILL.md").read_text(encoding="utf-8") + "\n<!-- v2-update -->\n",
+                encoding="utf-8",
+            )
+            (src_v2 / "guides" / "a08-extra.md").write_text("# extra\n", encoding="utf-8")
+
+            # 4. --diff against v2 shows exact +1 added, ~1 updated, preserves custom/modified, read-only
+            r_diff2 = run_installer(proj, installer_path=src_v2 / "install.py", extra_args=["--diff", "--json"])
+            self.assertEqual(r_diff2.returncode, 0, r_diff2.stderr + r_diff2.stdout)
+            d2 = json.loads(r_diff2.stdout)
+            ag = d2["platforms"][".agents"]
+            self.assertEqual(ag["action"], "update")
+            self.assertIn("guides/a08-extra.md", ag["added"])
+            self.assertIn("SKILL.md", ag["updated"])
+            self.assertIn("ghi-chu-rieng.txt", ag["preserveCustom"])
+            self.assertIn("index.md", ag["preserveModified"])
+            self.assertEqual(ag["conflicts"], [])
+            self.assertTrue(stale_stage.exists(), "--diff must not clean or mutate disk")
+
+            # 5. --update applies v2, cleans stale stage, preserves user files & sibling skill
+            r_upd2 = run_installer(proj, installer_path=src_v2 / "install.py", extra_args=["--update", "--json"])
+            self.assertEqual(r_upd2.returncode, 0, r_upd2.stderr + r_upd2.stdout)
+            u2 = json.loads(r_upd2.stdout)
+            self.assertTrue(u2["ok"])
+            self.assertEqual(u2["results"][".agents"], "updated")
+            self.assertFalse(stale_stage.exists(), "stale interrupted-install stage must be cleaned")
+            self.assertEqual((sibling / "SKILL.md").read_text(encoding="utf-8"), "keep sibling")
+            self.assertEqual((agents_skill / "ghi-chu-rieng.txt").read_text(encoding="utf-8"), "rieng-tu")
+            self.assertEqual((agents_skill / "index.md").read_text(encoding="utf-8"), "# modified locally\n")
+            self.assertIn("<!-- v2-update -->", (agents_skill / "SKILL.md").read_text(encoding="utf-8"))
+
+            # 6. Conflict check in --diff reports conflict clearly (exit 1) without mutating disk
+            (agents_skill / "SKILL.md").write_text("# user edit conflict\n", encoding="utf-8")
+            src_v3 = tmp_root / "src-v3"
+            shutil.copytree(src_v2, src_v3)
+            (src_v3 / "SKILL.md").write_text(
+                (src_v3 / "SKILL.md").read_text(encoding="utf-8") + "\n<!-- v3-conflict -->\n",
+                encoding="utf-8",
+            )
+            r_diff_c = run_installer(proj, installer_path=src_v3 / "install.py", extra_args=["--diff", "--json"])
+            self.assertEqual(r_diff_c.returncode, 1)
+            dc = json.loads(r_diff_c.stdout)
+            self.assertTrue(dc["hasConflicts"])
+            self.assertEqual(dc["platforms"][".agents"]["action"], "conflict")
+            self.assertIn("SKILL.md", dc["platforms"][".agents"]["conflicts"])
+
+            # 7. Permission error in install.main prints clean Vietnamese message without raw traceback
+            with mock.patch.object(tv_install, "install_all", side_effect=PermissionError(13, "Access denied")):
+                with self.assertRaises(SystemExit) as cm:
+                    tv_install.main(["--project", str(proj)])
+            self.assertIn("Không có quyền ghi", str(cm.exception))
+
+    def test_a08_uninstall_managed_only_preserves_user_and_siblings(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="tv-a08-uninst-") as td:
+            tmp_root = Path(td)
+            proj = tmp_root / "proj-uninstall"
+            proj.mkdir()
+
+            # Install cleanly
+            r_inst = run_installer(proj)
+            self.assertEqual(r_inst.returncode, 0, r_inst.stderr + r_inst.stdout)
+
+            # Seed sibling skills, sibling configs, local shortcut, backups, outputs, custom & edited files
+            sibling_skill = proj / ".agents" / "skills" / "other-skill"
+            sibling_skill.mkdir(parents=True)
+            (sibling_skill / "SKILL.md").write_text("other skill data", encoding="utf-8")
+            (proj / ".claude" / "CLAUDE.md").write_text("# user claude rules\n", encoding="utf-8")
+            (proj / "Mo-TemplateVid.lnk").write_bytes(b"local-shortcut")
+            (proj / "outputs" / "demo").mkdir(parents=True)
+            (proj / "outputs" / "demo" / "video.mp4").write_bytes(b"mp4-bytes")
+            (proj / ".templatevid" / "backups" / "keep-me").mkdir(parents=True)
+            (proj / ".templatevid" / "backups" / "keep-me" / "note.txt").write_text("backup", encoding="utf-8")
+
+            agents_tv = proj / ".agents" / "skills" / "templatevid"
+            claude_tv = proj / ".claude" / "skills" / "templatevid"
+            (agents_tv / "my-custom.md").write_text("do not delete", encoding="utf-8")
+            (agents_tv / "SKILL.md").write_text("user edited SKILL.md", encoding="utf-8")
+
+            # 1. Dry-run uninstall reports counts & preserved files without deleting anything
+            before_agents = tree_sha256(agents_tv)
+            r_dry = run_installer(proj, extra_args=["--uninstall", "--dry-run", "--json"])
+            self.assertEqual(r_dry.returncode, 0, r_dry.stderr + r_dry.stdout)
+            dry_doc = json.loads(r_dry.stdout)
+            self.assertTrue(dry_doc["ok"])
+            self.assertIn("my-custom.md", dry_doc["platforms"][".agents"]["preserveCustom"])
+            self.assertIn("SKILL.md", dry_doc["platforms"][".agents"]["preserveModified"])
+            self.assertEqual(tree_sha256(agents_tv), before_agents)
+
+            # 2. Real uninstall removes ONLY unmodified managed files, preserves custom/modified & all siblings
+            r_un = run_installer(proj, extra_args=["--uninstall", "--json"])
+            self.assertEqual(r_un.returncode, 0, r_un.stderr + r_un.stdout)
+            un_doc = json.loads(r_un.stdout)
+            self.assertTrue(un_doc["ok"])
+            self.assertFalse(claude_tv.exists(), "Unmodified .claude/skills/templatevid should be removed completely")
+            self.assertFalse((proj / ".claude" / "skills").exists(), "Empty .claude/skills should be pruned")
+            self.assertEqual((proj / ".claude" / "CLAUDE.md").read_text(encoding="utf-8"), "# user claude rules\n")
+
+            # Inside .agents/skills/templatevid: only user's custom + edited files remain (no marker, no managed files)
+            self.assertFalse((agents_tv / tv_install.MARKER).exists())
+            self.assertFalse((agents_tv / "templates.json").exists())
+            self.assertEqual((agents_tv / "my-custom.md").read_text(encoding="utf-8"), "do not delete")
+            self.assertEqual((agents_tv / "SKILL.md").read_text(encoding="utf-8"), "user edited SKILL.md")
+            self.assertEqual((sibling_skill / "SKILL.md").read_text(encoding="utf-8"), "other skill data")
+            self.assertEqual((proj / "Mo-TemplateVid.lnk").read_bytes(), b"local-shortcut")
+            self.assertEqual((proj / "outputs" / "demo" / "video.mp4").read_bytes(), b"mp4-bytes")
+            self.assertEqual((proj / ".templatevid" / "backups" / "keep-me" / "note.txt").read_text(encoding="utf-8"), "backup")
+
+            # 3. Reinstall now refuses to clobber remaining user files in .agents/skills/templatevid (treated as foreign)
+            r_re = run_installer(proj)
+            self.assertNotEqual(r_re.returncode, 0)
+            self.assertEqual((agents_tv / "my-custom.md").read_text(encoding="utf-8"), "do not delete")
+
+            # 4. Uninstall on foreign / corrupt_manifest / v1 refuses (exit 1) and deletes nothing
+            foreign_proj = tmp_root / "proj-foreign"
+            (foreign_proj / ".agents" / "skills" / "templatevid").mkdir(parents=True)
+            (foreign_proj / ".agents" / "skills" / "templatevid" / "SKILL.md").write_text("custom foreign", encoding="utf-8")
+            r_for = run_installer(foreign_proj, extra_args=["--uninstall"])
+            self.assertNotEqual(r_for.returncode, 0)
+            self.assertEqual(
+                (foreign_proj / ".agents" / "skills" / "templatevid" / "SKILL.md").read_text(encoding="utf-8"),
+                "custom foreign",
+            )
+
+            # 5. Clean install -> clean uninstall removes .agents & .claude completely -> clean reinstall works
+            clean_proj = tmp_root / "proj-roundtrip"
+            clean_proj.mkdir()
+            self.assertEqual(run_installer(clean_proj).returncode, 0)
+            r_un2 = run_installer(clean_proj, extra_args=["--uninstall", "--json"])
+            self.assertEqual(r_un2.returncode, 0, r_un2.stderr + r_un2.stdout)
+            self.assertFalse((clean_proj / ".agents").exists())
+            self.assertFalse((clean_proj / ".claude").exists())
+            self.assertEqual(run_installer(clean_proj).returncode, 0)
+
+            # 6. Uninstall with --force backs up edited managed file before removal, still preserves custom file
+            force_proj = tmp_root / "proj-force-uninst"
+            force_proj.mkdir()
+            self.assertEqual(run_installer(force_proj).returncode, 0)
+            f_ag = force_proj / ".agents" / "skills" / "templatevid"
+            (f_ag / "SKILL.md").write_text("edited managed", encoding="utf-8")
+            (f_ag / "keep-custom.txt").write_text("always keep", encoding="utf-8")
+            r_uf = run_installer(force_proj, extra_args=["--uninstall", "--force", "--json"])
+            self.assertEqual(r_uf.returncode, 0, r_uf.stderr + r_uf.stdout)
+            uf_doc = json.loads(r_uf.stdout)
+            self.assertTrue(uf_doc["ok"])
+            self.assertIsNotNone(uf_doc["platforms"][".agents"]["backup"])
+            self.assertTrue(Path(uf_doc["platforms"][".agents"]["backup"]).is_dir())
+            self.assertFalse((f_ag / "SKILL.md").exists())
+            self.assertEqual((f_ag / "keep-custom.txt").read_text(encoding="utf-8"), "always keep")
+
+
 if __name__ == "__main__":
     unittest.main()

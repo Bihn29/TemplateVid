@@ -4,17 +4,25 @@ Mọi thay đổi đáng chú ý của [Bihn29/TemplateVid](https://github.com/B
 
 ## [Unreleased]
 
-> Trạng thái đồng bộ hiện tại (tự động từ `package.json`, `demos.json`, `mcp_server.py`): phiên bản `1.0.0` · **239** hồ sơ phong cách (**135** demo độc lập sẵn sàng: **133** mẫu kế thừa MIT từ `explainer-video` + **2** demo gốc `vidai`; kiểm tra kỹ thuật: `135` `standalone_verified`, `0` `standalone_unreviewed`; duyệt thủ công: `0` `approved`, `135` `pending_review`; **104** mẫu đang phát triển) · MCP **4** công cụ chỉ đọc (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`).
+> Trạng thái đồng bộ hiện tại (tự động từ `package.json`, `demos.json`, `mcp_server.py`): phiên bản `1.0.1` · **239** hồ sơ phong cách (**135** demo độc lập sẵn sàng: **133** mẫu kế thừa MIT từ `explainer-video` + **2** demo gốc `vidai`; kiểm tra kỹ thuật: `135` `standalone_verified`, `0` `standalone_unreviewed`; duyệt thủ công: `0` `approved`, `135` `pending_review`; **104** mẫu đang phát triển) · MCP **4** công cụ chỉ đọc (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`).
 
+## [1.0.1] - 2026-12-30
+
+### Nâng cấp & Hoàn thiện nền tảng (Phần A: A01–A09 & Đợt 1–4)
+
+- **A01–A02 (Đóng gói & Skill tự chứa):** chuẩn hóa kiểm tra đường dẫn tương đối trong `app/packs.py`, đồng bộ đầy đủ `LICENSE-TemplateVid.txt`, `THIRD_PARTY_NOTICES.md`, `demos/LICENSE`, `scripts/core/LICENSE` trong Skill, ZIP tổng và `demos.py init`; xác nhận cài thực tế bằng `npx skills add Bihn29/TemplateVid`.
+- **A03–A06 (MCP đa nền tảng, nguồn chuẩn, CI & Pages thống nhất):** bổ sung `scripts/mcp_launcher.cjs`, `skills/sync_metadata.py` (`--check`, `--verify-tag`), `skills/verify_suite.py`, workflow `_verify.yml` / `mcp-matrix.yml` / `pages.yml` / `release.yml` (có `release-manifest.json`, `SHA256SUMS.txt`, smoke-test giải nén ZIP và chống ghi đè tag đã phát hành).
+- **A08 (Cài đặt, chẩn đoán & gỡ an toàn cho người mới):** bổ sung `run.py doctor` (chỉ đọc: Python, Node, npm, FFmpeg, FFprobe, Chromium, thư viện dựng, phông Unicode, quyền ghi, dung lượng, bản cài), `run.py setup --offline [--cache-dir]`, `install.py --diff` / `--update` / `--uninstall` (chỉ xóa tệp quản lý theo SHA-256, bảo vệ tệp tùy chỉnh và Skill khác), dọn thư mục tạm cài dở và xử lý lỗi UTF-8 `cp1252`/thiếu quyền không traceback.
+- **A09 (Ma trận máy & ứng dụng AI):** cập nhật cột trạng thái kiểm chứng thực tế trung thực trong `README.md` / `docs/README.en.md`, bổ sung mô tả marketplace trong `.claude-plugin/marketplace.json` đạt `claude plugin validate .` (`0` cảnh báo manifest).
+- **Đợt 1–3 (Tìm kiếm ngoại tuyến, giọng đọc & phụ đề):** bộ tìm kiếm ngoại tuyến `scripts/template_search.py` dùng chung cho CLI & MCP, khôi phục dấu câu `narrate_edge.py`, ngắt cụm phụ đề `subtitles.py` và rút gọn Quick Start song ngữ.
 - Chuyển đủ 132 demo gốc MIT từ `explainer-video` vào `skills/templatevid/demos/` (kèm `demos/LICENSE` và mô hình `orbital-relay.glb`) cùng 6 module runtime còn thiếu (`cinema.js`, `cinema-fx.js`, `glb-loader.js`, `primitives.js`, `shaders.js`, `sketch-fx.js`).
 - Hoàn thiện quản lý demo độc lập (`demos.json`, `scripts/demos.py`), nâng cấp `render.cjs` hỗ trợ tài nguyên `/assets`, Draco, `__EXPLAINER_READCHECK__` và ghép lớp WebGL `glContainer`.
 - Đồng bộ phiên bản `1.0.0` trên `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, bổ sung `.claude-plugin/marketplace.json` và `package.json` gốc.
-- Nâng cấp `SKILL.md` song ngữ VI/EN, cập nhật `README.md`, `docs/README.en.md`, `docs/ARCHITECTURE.md` khớp thực tế mã nguồn và siết kiểm tra bản clone sạch trong `skills/check.py` / CI.
 - Mở rộng `scripts/audio.py` lên **17 SFX thủ tục** (kèm alias tương thích), **6 BGM thủ tục tùy chọn** (mặc định tắt) và **sidechain ducking thật** (`-9 dB` dưới giọng đọc, tích hợp fingerprint duyệt & `render-report.json`).
 - Bổ sung lệnh `run.py thumb-pack` tạo **5 câu hook + 3 bố cục ảnh bìa SVG chỉnh sửa được** (`A/B/C.svg`, `preview.html`, `choices.txt`, `thumbnail-pack.json`) cho cả `16:9` và `9:16`, hỗ trợ nền vector/ảnh/video và tùy chọn `--jpg` qua Chromium cục bộ (`render.cjs svg2jpg`).
 - Mở rộng `mcp_server.py` (thuần Python stdlib, chỉ đọc) lên **4 công cụ** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`), gắn metadata `demo` vào `get_template` và tích hợp giao diện **TemplateVid Studio** (`scripts/studio_app.html`, SEP-1865 `ui://templatevid/studio.html`).
 - Nâng cấp Gallery web (`skills/build_site.py`, `docs/index.html`, `docs/site.js`, `docs/site.css`, `pages.yml`): xuất bản 135 demo chạy thật kèm `runtime/` và `demos.json`, lọc theo trạng thái demo, gắn huy hiệu trên thẻ và chạy thử trực tiếp `16:9` / `9:16` ngay trong hộp thoại chi tiết.
-- Đợt 4 — Bắt đầu dựng demo độc lập gốc TemplateVid cho nhóm `vidai` (`Kể Chuyện Như Phim`): nâng `san-khau-giay` (Canvas 2D, `9:16` & `16:9`) từ `shared_preview` lên `standalone_verified` và dựng mới `sach-giay-bat-3d` (Three.js 3D sách bật, `16:9` & `9:16`), cả hai hỗ trợ đổi chủ đề qua JSON và giữ `approvalStatus: "pending_review"`.
+- Bắt đầu dựng demo độc lập gốc TemplateVid cho nhóm `vidai` (`Kể Chuyện Như Phim`): nâng `san-khau-giay` (Canvas 2D, `9:16` & `16:9`) từ `shared_preview` lên `standalone_verified` và dựng mới `sach-giay-bat-3d` (Three.js 3D sách bật, `16:9` & `9:16`), cả hai hỗ trợ đổi chủ đề qua JSON và giữ `approvalStatus: "pending_review"`.
 
 ## [1.0.0] - 2026-12-29
 

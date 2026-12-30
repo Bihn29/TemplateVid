@@ -2,10 +2,12 @@
 
 Chạy từ thư mục dự án đang làm. Thay S bằng đường dẫn thư mục Skill và dùng cùng Python 3.10+ trong suốt phiên. Cần Node.js 18+, npm, FFmpeg và FFprobe trên PATH. Dùng Chrome, Edge hoặc Chromium. Môi trường không có các thành phần này cần được chuẩn bị trước hoặc chuyển sang một công cụ dựng tương đương. Không tự chạy trình cài hệ thống.
 
-    python -B "S/scripts/run.py" check
-    python -B "S/scripts/run.py" setup
+    python -B -X utf8 "S/scripts/run.py" doctor
+    python -B -X utf8 "S/scripts/run.py" check
+    python -B -X utf8 "S/scripts/run.py" setup
+    python -B -X utf8 "S/scripts/run.py" setup --offline --cache-dir <thu-muc-cache>
 
-Nếu check đã thành công thì bỏ qua setup. Setup có thể tải gói npm đã khóa phiên bản và Chromium khi thiếu trình duyệt. Chỉ dùng khi được phép truy cập mạng. Gói nằm trong `.templatevid` của dự án. Không yêu cầu khóa API. Tạo một thư mục công việc mới cho mỗi nội dung, ví dụ `outputs/cau-chuyen/source`.
+`doctor` chỉ chẩn đoán môi trường (Python, Node, npm, FFmpeg, FFprobe, trình duyệt/Chromium, phông chữ, quyền ghi, dung lượng ổ đĩa, bản cài) mà không tạo tệp hay tải gói. Nếu `check` đã thành công thì bỏ qua `setup`. `setup` có thể tải gói npm đã khóa phiên bản và Chromium khi thiếu trình duyệt; dùng `--offline` (kèm `--cache-dir` hoặc `npm_config_cache`/`PLAYWRIGHT_BROWSERS_PATH`) để cài hoàn toàn ngoại tuyến mà không tải mạng. Chỉ dùng mạng khi được phép. Gói nằm trong `.templatevid` của dự án. Không yêu cầu khóa API. Tạo một thư mục công việc mới cho mỗi nội dung, ví dụ `outputs/cau-chuyen/source`.
 
 ## Đầu vào
 

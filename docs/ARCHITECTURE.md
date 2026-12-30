@@ -42,7 +42,7 @@ Mỗi cảnh phải là **hàm thuần của `t` (giây)** — không dùng `Mat
 
 Tác nhân AI đọc [SKILL.md](../skills/templatevid/SKILL.md), tra [danh mục chung](../skills/templatevid/templates.json) rồi đọc tài liệu của mẫu trong `references/`. AI soạn nội dung, cảnh và thời gian. [run.py](../skills/templatevid/scripts/run.py) điều phối trình dựng JavaScript, trình duyệt và FFmpeg. Xem [ví dụ Titan](../skills/templatevid/scripts/examples/titan.json) và [quy trình dựng](../skills/templatevid/scripts/RENDER.md).
 
-- **Phiên bản & MCP hiện tại:** `v1.0.0` — máy chủ MCP chỉ đọc (`mcp_launcher.cjs` / `mcp_server.py`) cung cấp **4 công cụ** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`).
+- **Phiên bản & MCP hiện tại:** `v1.0.1` — máy chủ MCP chỉ đọc (`mcp_launcher.cjs` / `mcp_server.py`) cung cấp **4 công cụ** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`).
 - **239 mục** là tổng số hồ sơ hướng dẫn phong cách.
 - Trong đó có **135 demo độc lập sẵn sàng chạy ngay** (gồm **133 mẫu kế thừa MIT từ `explainer-video`** tại `skills/templatevid/demos/` + pilot Titan và **2 demo gốc `vidai`** của TemplateVid; kiểm tra kỹ thuật: `135` `standalone_verified`, `0` `standalone_unreviewed`; duyệt thủ công: `0` `approved`, `135` `pending_review`) cùng **104 hồ sơ `vidai` đang phát triển demo** (trên tổng **106** mẫu `vidai`). Trạng thái được theo dõi trung thực trong `skills/templatevid/demos.json` qua `demos.py`.
 

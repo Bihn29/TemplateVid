@@ -1,8 +1,8 @@
 # TemplateVid
 
-> Thư viện mã nguồn mở (`v1.0.0`) gồm 239 hồ sơ phong cách video (135 demo độc lập sẵn sàng) dành cho tác nhân AI (Codex, Claude Code, Google Antigravity, Cursor), dựng MP4 cục bộ bằng Canvas/Three.js + FFmpeg mà không cần API tạo video trả phí.
+> Thư viện mã nguồn mở (`v1.0.1`) gồm 239 hồ sơ phong cách video (135 demo độc lập sẵn sàng) dành cho tác nhân AI (Codex, Claude Code, Google Antigravity, Cursor), dựng MP4 cục bộ bằng Canvas/Three.js + FFmpeg mà không cần API tạo video trả phí.
 >
-> Open-source library (`v1.0.0`) of 239 video style profiles (135 ready-to-run standalone demos) for AI coding agents (Codex, Claude Code, Google Antigravity, Cursor). Renders MP4 locally with Canvas/Three.js and FFmpeg with zero paid video generation APIs.
+> Open-source library (`v1.0.1`) of 239 video style profiles (135 ready-to-run standalone demos) for AI coding agents (Codex, Claude Code, Google Antigravity, Cursor). Renders MP4 locally with Canvas/Three.js and FFmpeg with zero paid video generation APIs.
 
 ## Official Resources / Tài nguyên chính thức
 
@@ -19,7 +19,7 @@
 - **239 style guidance profiles (135 ready-to-run standalone demos)**: 133 inherited MIT styles from `explainer-video` (133 standalone demos) + 106 Vietnamese topic templates (2 native standalone demos, 104 pending demos); technical check (`135` `standalone_verified`, `0` `standalone_unreviewed`) is tracked separately from manual approval (`0` `approved`, `135` `pending_review`) in `demos.json`.
 - **Multi-agent prompt support**: Works with Codex (`$templatevid`), Claude Code (`/templatevid`), Google Antigravity, and Cursor; supports `--template <id>` and `--review` (two-stage approval before final MP4 render).
 - **Local rendering pipeline (`scripts/run.py`)**: Orchestrates Canvas/Three.js scenes, Playwright Core (using local Chrome/Edge or Chromium), FFmpeg/FFprobe, procedural SFX (`scripts/audio.py`), and layout checks (`scripts/layout.cjs`).
-- **Read-only stdio MCP server (`scripts/mcp_launcher.cjs` / `scripts/mcp_server.py`, v1.0.0)**: Exposes 4 read-only tools (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) plus the TemplateVid Studio MCP App (`ui://templatevid/studio.html`).
+- **Read-only stdio MCP server (`scripts/mcp_launcher.cjs` / `scripts/mcp_server.py`, v1.0.1)**: Exposes 4 read-only tools (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) plus the TemplateVid Studio MCP App (`ui://templatevid/studio.html`).
 - **Data & privacy boundary**: Personal reference videos, generated outputs, `.templatevid/`, `.agents/`, and `.claude/` stay strictly local outside Git and public packages.
 
 ## Quick Usage / Sử dụng nhanh

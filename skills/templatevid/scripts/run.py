@@ -7,6 +7,7 @@ import json
 import math
 import os
 import re
+import secrets
 import shutil
 import subprocess as sp
 import sys
@@ -77,17 +78,508 @@ def call(cmd: list[Any], **kw: Any) -> sp.CompletedProcess[Any]:
     return sp.run(cmd, check=True, **kw)
 
 
-def _configure_local_temp(root: Path) -> Path:
+def _configure_local_temp(
+    root: Path,
+    *,
+    offline: bool = False,
+    cache_dir: Path | None = None,
+) -> Path:
+    if root.is_symlink() or (root.exists() and not root.is_dir()):
+        fail(f"Đường dẫn cấu hình cục bộ không hợp lệ: {root}")
     cache = root / "cache"
-    cache.mkdir(exist_ok=True, parents=True)
+    try:
+        cache.mkdir(exist_ok=True, parents=True)
+    except OSError as exc:
+        fail(f"Không có quyền tạo thư mục cục bộ {cache}: {exc.strerror or exc}")
+
+    if cache_dir is not None:
+        resolved_cache = cache_dir.resolve()
+        if not resolved_cache.is_dir():
+            fail(f"Thư mục bộ nhớ đệm ngoại tuyến không tồn tại: {cache_dir}")
+        npm_cache = resolved_cache / "npm" if (resolved_cache / "npm").is_dir() else resolved_cache
+        if (resolved_cache / "browsers").is_dir():
+            browsers_dir = resolved_cache / "browsers"
+        elif os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
+            browsers_dir = Path(os.environ["PLAYWRIGHT_BROWSERS_PATH"])
+        else:
+            browsers_dir = cache / "browsers"
+    elif offline:
+        npm_cache = Path(os.environ["npm_config_cache"]) if os.environ.get("npm_config_cache") else (cache / "npm")
+        browsers_dir = (
+            Path(os.environ["PLAYWRIGHT_BROWSERS_PATH"])
+            if os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
+            else (cache / "browsers")
+        )
+    else:
+        npm_cache = cache / "npm"
+        browsers_dir = cache / "browsers"
+
     os.environ.update(
         TEMP=str(cache),
         TMP=str(cache),
         TMPDIR=str(cache),
-        npm_config_cache=str(cache / "npm"),
-        PLAYWRIGHT_BROWSERS_PATH=str(cache / "browsers"),
+        npm_config_cache=str(npm_cache),
+        PLAYWRIGHT_BROWSERS_PATH=str(browsers_dir),
     )
     return cache
+
+
+def _cmd_version(exe: str, flag: str = "--version") -> str | None:
+    try:
+        proc = sp.run(
+            [exe, flag],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=10,
+        )
+        out = (proc.stdout or proc.stderr or "").strip()
+        for line in out.splitlines():
+            s = line.strip()
+            if s:
+                return s
+    except Exception:
+        return None
+    return None
+
+
+def _parse_major_version(text: str | None) -> int | None:
+    if not text:
+        return None
+    m = re.search(r"v?(\d+)\.\d+", text)
+    return int(m.group(1)) if m else None
+
+
+def _detect_system_browsers(project_dir: Path) -> list[dict[str, str]]:
+    found: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    def add(kind: str, path_str: str) -> None:
+        key = os.path.normcase(os.path.normpath(path_str))
+        if key not in seen:
+            seen.add(key)
+            found.append({"kind": kind, "path": path_str})
+
+    if os.name == "nt":
+        roots = [
+            os.environ.get("PROGRAMFILES"),
+            os.environ.get("PROGRAMFILES(X86)"),
+            os.environ.get("LOCALAPPDATA"),
+        ]
+        rel_candidates = (
+            ("chrome", r"Google\Chrome\Application\chrome.exe"),
+            ("msedge", r"Microsoft\Edge\Application\msedge.exe"),
+            ("chromium", r"Chromium\Application\chrome.exe"),
+        )
+        for base_dir in roots:
+            if not base_dir:
+                continue
+            for kind, rel in rel_candidates:
+                cand = Path(base_dir) / rel
+                if cand.is_file():
+                    add(kind, str(cand))
+        for kind, name in (("chrome", "chrome"), ("msedge", "msedge"), ("chromium", "chromium")):
+            w = shutil.which(name)
+            if w:
+                add(kind, w)
+    elif sys.platform == "darwin":
+        mac_candidates = (
+            ("chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+            ("msedge", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
+            ("chromium", "/Applications/Chromium.app/Contents/MacOS/Chromium"),
+        )
+        for kind, p in mac_candidates:
+            if Path(p).is_file():
+                add(kind, p)
+        for kind, name in (("chrome", "google-chrome"), ("msedge", "microsoft-edge"), ("chromium", "chromium")):
+            w = shutil.which(name)
+            if w:
+                add(kind, w)
+    else:
+        for kind, name in (
+            ("chrome", "google-chrome"),
+            ("chrome", "google-chrome-stable"),
+            ("msedge", "microsoft-edge"),
+            ("chromium", "chromium"),
+            ("chromium", "chromium-browser"),
+        ):
+            w = shutil.which(name)
+            if w:
+                add(kind, w)
+
+    # Read-only check for cached Playwright Chromium directories
+    pw_dirs: list[Path] = []
+    if os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
+        pw_dirs.append(Path(os.environ["PLAYWRIGHT_BROWSERS_PATH"]))
+    local_pw = project_dir / ".templatevid" / "cache" / "browsers"
+    if local_pw.is_dir():
+        pw_dirs.append(local_pw)
+    for bdir in pw_dirs:
+        if not bdir.is_dir():
+            continue
+        try:
+            for entry in sorted(bdir.iterdir()):
+                if entry.is_dir() and entry.name.startswith("chromium"):
+                    add("playwright-chromium", str(entry))
+        except OSError:
+            pass
+    return found
+
+
+def _detect_unicode_fonts() -> list[str]:
+    samples: list[str] = []
+    if os.name == "nt":
+        win_fonts = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+        preferred = (
+            "segoeui.ttf",
+            "arial.ttf",
+            "tahoma.ttf",
+            "calibri.ttf",
+            "times.ttf",
+            "verdana.ttf",
+            "NotoSans-Regular.ttf",
+            "DejaVuSans.ttf",
+        )
+        if win_fonts.is_dir():
+            for name in preferred:
+                if (win_fonts / name).is_file():
+                    samples.append(name)
+                    if len(samples) >= 5:
+                        break
+            if not samples:
+                try:
+                    for p in sorted(win_fonts.iterdir()):
+                        if p.suffix.lower() in (".ttf", ".otf", ".ttc"):
+                            samples.append(p.name)
+                            if len(samples) >= 5:
+                                break
+                except OSError:
+                    pass
+    elif sys.platform == "darwin":
+        for d in (Path("/System/Library/Fonts"), Path("/System/Library/Fonts/Supplemental"), Path("/Library/Fonts")):
+            if not d.is_dir():
+                continue
+            try:
+                for p in sorted(d.iterdir()):
+                    if p.suffix.lower() in (".ttf", ".otf", ".ttc"):
+                        samples.append(p.name)
+                        if len(samples) >= 5:
+                            return samples
+            except OSError:
+                pass
+    else:
+        fc = shutil.which("fc-list")
+        if fc:
+            try:
+                proc = sp.run(
+                    [fc, ":", "family"],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=5,
+                )
+                seen_f: set[str] = set()
+                for line in (proc.stdout or "").splitlines():
+                    fam = line.split(",")[0].strip()
+                    if fam and fam not in seen_f:
+                        seen_f.add(fam)
+                        samples.append(fam)
+                        if len(samples) >= 5:
+                            return samples
+            except Exception:
+                pass
+        for d in (Path("/usr/share/fonts"), Path("/usr/local/share/fonts")):
+            if not d.is_dir():
+                continue
+            try:
+                for p in sorted(d.rglob("*")):
+                    if p.is_file() and p.suffix.lower() in (".ttf", ".otf", ".ttc"):
+                        samples.append(p.name)
+                        if len(samples) >= 5:
+                            return samples
+            except OSError:
+                pass
+    return samples
+
+
+def _check_write_permission(project_dir: Path) -> dict[str, Any]:
+    if project_dir.is_symlink():
+        return {"status": "fail", "writable": False, "detail": f"Thư mục dự án không được là symlink: {project_dir}"}
+    if not project_dir.exists():
+        return {"status": "fail", "writable": False, "detail": f"Thư mục dự án không tồn tại: {project_dir}"}
+    if not project_dir.is_dir():
+        return {"status": "fail", "writable": False, "detail": f"Đường dẫn dự án phải là thư mục: {project_dir}"}
+    tv_dir = project_dir / ".templatevid"
+    if tv_dir.is_symlink() or (tv_dir.exists() and not tv_dir.is_dir()):
+        return {"status": "fail", "writable": False, "detail": f"Đường dẫn .templatevid không hợp lệ: {tv_dir}"}
+    if os.name != "nt" and hasattr(os, "geteuid") and os.geteuid() != 0:
+        if not os.access(project_dir, os.W_OK | os.X_OK):
+            return {"status": "fail", "writable": False, "detail": f"Không có quyền ghi vào {project_dir}"}
+    probe = project_dir / f".templatevid-doctor-probe-{os.getpid()}-{secrets.token_hex(4)}"
+    try:
+        probe.write_text("ok", encoding="utf-8")
+    except OSError as exc:
+        return {
+            "status": "fail",
+            "writable": False,
+            "detail": f"Không có quyền ghi vào {project_dir} ({exc.strerror or exc})",
+        }
+    finally:
+        try:
+            if probe.exists():
+                probe.unlink()
+        except OSError:
+            pass
+    return {"status": "ok", "writable": True, "detail": f"Ghi được vào {project_dir}"}
+
+
+def _check_disk_space(
+    project_dir: Path,
+    *,
+    min_fail_mb: int = 200,
+    min_warn_mb: int = 500,
+) -> dict[str, Any]:
+    target = project_dir
+    while not target.exists() and target.parent != target:
+        target = target.parent
+    try:
+        usage = shutil.disk_usage(target)
+    except OSError as exc:
+        return {"status": "warn", "freeMB": None, "totalMB": None, "detail": f"Không đo được dung lượng ổ đĩa: {exc}"}
+    free_mb = round(usage.free / (1024 * 1024), 1)
+    total_mb = round(usage.total / (1024 * 1024), 1)
+    if free_mb < min_fail_mb:
+        status = "fail"
+        detail = f"Còn trống {free_mb:.1f} MB (< {min_fail_mb} MB tối thiểu). Hãy giải phóng thêm ổ đĩa."
+    elif free_mb < min_warn_mb:
+        status = "warn"
+        detail = f"Còn trống {free_mb:.1f} MB (khuyên dùng >= {min_warn_mb} MB để dựng MP4 và cache)."
+    else:
+        status = "ok"
+        detail = f"Còn trống {free_mb:.1f} MB / {total_mb:.1f} MB"
+    return {"status": status, "freeMB": free_mb, "totalMB": total_mb, "detail": detail}
+
+
+def _inspect_project_installs(project_dir: Path) -> dict[str, Any]:
+    platforms_info: dict[str, Any] = {}
+    leftover_stages: list[str] = []
+    warnings: list[str] = []
+    for plat in (".agents", ".claude"):
+        skills_dir = project_dir / plat / "skills"
+        dst = skills_dir / "templatevid"
+        if skills_dir.is_dir() and not skills_dir.is_symlink():
+            try:
+                for entry in sorted(skills_dir.iterdir()):
+                    if entry.name.startswith((".templatevid-stage-", ".templatevid-discard-")):
+                        leftover_stages.append(str(entry.relative_to(project_dir).as_posix()))
+            except OSError:
+                pass
+        if not dst.exists() and not dst.is_symlink():
+            platforms_info[plat] = {"state": "missing"}
+        elif dst.is_symlink() or not dst.is_dir():
+            platforms_info[plat] = {"state": "foreign"}
+            warnings.append(f"{plat}/skills/templatevid không phải bản cài TemplateVid.")
+        else:
+            marker = dst / ".templatevid-install"
+            if not marker.is_file() or marker.is_symlink():
+                platforms_info[plat] = {"state": "foreign"}
+                warnings.append(f"{plat}/skills/templatevid thiếu manifest quản lý (.templatevid-install).")
+            else:
+                try:
+                    raw = marker.read_text(encoding="utf-8").strip()
+                    if raw == "1":
+                        platforms_info[plat] = {"state": "v1"}
+                    else:
+                        doc = json.loads(raw)
+                        ver = doc.get("version") if isinstance(doc, dict) else None
+                        files = doc.get("files") if isinstance(doc, dict) else None
+                        if ver == 2 and isinstance(files, dict) and files:
+                            platforms_info[plat] = {"state": "v2", "managedFiles": len(files)}
+                        else:
+                            platforms_info[plat] = {"state": "corrupt_manifest"}
+                            warnings.append(f"Manifest tại {plat}/skills/templatevid bị hỏng.")
+                except Exception:
+                    platforms_info[plat] = {"state": "corrupt_manifest"}
+                    warnings.append(f"Manifest tại {plat}/skills/templatevid không đọc được.")
+    if leftover_stages:
+        warnings.append(
+            f"Phát hiện thư mục tạm cài dở ({', '.join(leftover_stages)}); chạy lại install.py để dọn sạch."
+        )
+    installed_count = sum(1 for v in platforms_info.values() if v.get("state") in ("v1", "v2"))
+    status = "warn" if warnings else "ok"
+    detail = "; ".join(warnings) if warnings else (
+        f"Đã cài trên {installed_count}/2 thư mục dự án (.agents, .claude)"
+        if installed_count
+        else "Chưa cài vào .agents / .claude của dự án này"
+    )
+    return {
+        "status": status,
+        "platforms": platforms_info,
+        "leftoverStages": leftover_stages,
+        "detail": detail,
+    }
+
+
+def run_doctor(
+    project_dir: Path,
+    *,
+    base: Path = BASE,
+    min_disk_fail_mb: int = 200,
+    min_disk_warn_mb: int = 500,
+) -> dict[str, Any]:
+    """Read-only environment and project diagnostics (never creates .templatevid or installs packages)."""
+    proj = project_dir.resolve() if project_dir.exists() else project_dir
+    checks: dict[str, dict[str, Any]] = {}
+    hints: list[str] = []
+
+    py_ver = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
+    py_ok = sys.version_info >= (3, 10)
+    checks["python"] = {
+        "status": "ok" if py_ok else "fail",
+        "version": py_ver,
+        "path": sys.executable,
+        "detail": f"Python {py_ver}" if py_ok else f"Cần Python 3.10+ (hiện tại {py_ver})",
+    }
+    if not py_ok:
+        hints.append("Cài Python 3.10 trở lên và thêm vào PATH.")
+
+    node_exe = shutil.which("node")
+    node_ver = _cmd_version(node_exe, "--version") if node_exe else None
+    node_major = _parse_major_version(node_ver)
+    if not node_exe:
+        checks["node"] = {"status": "fail", "version": None, "path": None, "detail": "Thiếu Node.js 18+ trên PATH"}
+        hints.append("Cài Node.js 18+ (kèm npm) rồi mở lại terminal.")
+    elif node_major is not None and node_major < 18:
+        checks["node"] = {
+            "status": "fail",
+            "version": node_ver,
+            "path": node_exe,
+            "detail": f"Node.js quá cũ ({node_ver}), cần 18+",
+        }
+        hints.append("Nâng cấp Node.js lên 18+.")
+    else:
+        checks["node"] = {"status": "ok", "version": node_ver, "path": node_exe, "detail": f"Node {node_ver or 'OK'}"}
+
+    npm_exe = shutil.which("npm")
+    npm_ver = _cmd_version(npm_exe, "--version") if npm_exe else None
+    checks["npm"] = {
+        "status": "ok" if npm_exe else "fail",
+        "version": npm_ver,
+        "path": npm_exe,
+        "detail": f"npm {npm_ver}" if npm_exe else "Thiếu npm trên PATH",
+    }
+    if not npm_exe:
+        hints.append("Bổ sung npm (thường đi kèm Node.js 18+).")
+
+    for tool_name, flag in (("ffmpeg", "-version"), ("ffprobe", "-version")):
+        exe = shutil.which(tool_name)
+        ver = _cmd_version(exe, flag) if exe else None
+        checks[tool_name] = {
+            "status": "ok" if exe else "fail",
+            "version": ver,
+            "path": exe,
+            "detail": ver if exe else f"Thiếu {tool_name} trên PATH",
+        }
+        if not exe:
+            hints.append(f"Cài {tool_name} và thêm vào PATH.")
+
+    root_tv = proj / ".templatevid"
+    expected_deps = parse(HERE / "package.json")["dependencies"]
+    missing_pkgs: list[str] = []
+    for pkg_name, pkg_ver in expected_deps.items():
+        pkg_json = root_tv / "node_modules" / pkg_name / "package.json"
+        try:
+            ok_pkg = pkg_json.is_file() and parse(pkg_json).get("version") == pkg_ver
+        except Exception:
+            ok_pkg = False
+        if not ok_pkg:
+            missing_pkgs.append(f"{pkg_name}@{pkg_ver}")
+    deps_ready = len(missing_pkgs) == 0
+    checks["renderDeps"] = {
+        "status": "ok" if deps_ready else "warn",
+        "ready": deps_ready,
+        "missing": missing_pkgs,
+        "detail": (
+            "Đã đủ thư viện dựng cục bộ (three, playwright-core)"
+            if deps_ready
+            else f"Chưa cài thư viện dựng trong .templatevid/ ({', '.join(missing_pkgs)})"
+        ),
+    }
+    if not deps_ready:
+        hints.append(f'Chạy `python -B -X utf8 "{HERE / "run.py"}" setup` (hoặc thêm `--offline` nếu đã có cache).')
+
+    browsers = _detect_system_browsers(proj)
+    browser_detail = ""
+    browser_ok = bool(browsers)
+    if deps_ready and node_exe:
+        try:
+            env_probe = dict(os.environ)
+            if not env_probe.get("PLAYWRIGHT_BROWSERS_PATH"):
+                env_probe["PLAYWRIGHT_BROWSERS_PATH"] = str(root_tv / "cache" / "browsers")
+            proc = sp.run(
+                [node_exe, str(HERE / "render.cjs"), str(root_tv), "check"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                env=env_probe,
+                timeout=20,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                browser_ok = True
+                browser_detail = proc.stdout.strip()
+        except Exception:
+            pass
+    if not browser_detail:
+        if browsers:
+            browser_detail = f"Tìm thấy {browsers[0]['kind']} ({browsers[0]['path']})"
+        else:
+            browser_detail = "Chưa thấy Chrome/Edge/Chromium cục bộ; `setup` sẽ cần mạng để tải Chromium"
+    checks["browser"] = {
+        "status": "ok" if browser_ok else "warn",
+        "found": browser_ok,
+        "candidates": browsers,
+        "detail": browser_detail,
+    }
+    if not browser_ok:
+        hints.append("Cài Chrome/Edge hệ thống hoặc chạy `run.py setup` khi có mạng để tải Chromium.")
+
+    fonts = _detect_unicode_fonts()
+    checks["fonts"] = {
+        "status": "ok" if fonts else "warn",
+        "count": len(fonts),
+        "samples": fonts,
+        "detail": f"Tìm thấy phông hệ thống: {', '.join(fonts)}" if fonts else "Không quét thấy phông Unicode hệ thống",
+    }
+    if not fonts:
+        hints.append("Cài thêm bộ phông Unicode hỗ trợ tiếng Việt (ví dụ Noto Sans / DejaVu Sans).")
+
+    checks["writePermission"] = _check_write_permission(proj)
+    if checks["writePermission"]["status"] == "fail":
+        hints.append("Cấp quyền ghi cho thư mục dự án hoặc chọn thư mục khác.")
+
+    checks["diskSpace"] = _check_disk_space(proj, min_fail_mb=min_disk_fail_mb, min_warn_mb=min_disk_warn_mb)
+    if checks["diskSpace"]["status"] == "fail":
+        hints.append("Giải phóng ít nhất 200 MB dung lượng ổ đĩa (khuyên dùng >= 500 MB).")
+
+    checks["installs"] = _inspect_project_installs(proj)
+
+    prereq_keys = ("python", "node", "npm", "ffmpeg", "ffprobe", "writePermission", "diskSpace")
+    prerequisites_ok = all(checks[k]["status"] != "fail" for k in prereq_keys)
+    ready_to_render = prerequisites_ok and checks["renderDeps"]["status"] == "ok" and checks["browser"]["status"] == "ok"
+    overall_ok = all(c["status"] != "fail" for c in checks.values())
+
+    return {
+        "ok": overall_ok,
+        "prerequisitesOk": prerequisites_ok,
+        "readyToRender": ready_to_render,
+        "project": str(proj),
+        "platform": sys.platform,
+        "checks": checks,
+        "hints": hints,
+    }
 
 
 def _even_dim(val: float) -> int:
@@ -379,11 +871,14 @@ def main(argv: list[str] | None = None) -> None:
     a = argparse.ArgumentParser()
     a.add_argument(
         "action",
-        choices=["find", "check", "setup", "storyboard", "approve", "review", "render", "thumbnail", "thumb-pack"],
+        choices=["find", "doctor", "check", "setup", "storyboard", "approve", "review", "render", "thumbnail", "thumb-pack"],
     )
     a.add_argument("value", nargs="?", default="")
     a.add_argument("--out", type=Path)
+    a.add_argument("--project", type=Path, default=None, help="Target project directory for doctor")
     a.add_argument("--setup", action="store_true", help="Install pinned dependencies locally if missing")
+    a.add_argument("--offline", action="store_true", help="Run setup strictly offline using local npm/browser cache")
+    a.add_argument("--cache-dir", type=Path, default=None, help="Offline cache directory (contains npm/ and/or browsers/)")
     a.add_argument("--aspect", choices=["9:16", "16:9", "both"], default=None)
     a.add_argument("--review", action="store_true", help="Enforce two-step approval gate (script -> frames -> render)")
     a.add_argument("--stage", choices=["script", "frames"], default=None)
@@ -400,9 +895,49 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("--hooks", default="")
     a.add_argument("--jpg", action="store_true")
     a.add_argument("--limit", type=int, default=3, help="Max template suggestions for find (1..50, default 3)")
-    a.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output for find")
+    a.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output for find/doctor")
     a.add_argument("--exact", action="store_true", help="Strictly verify exact template ID without guessing")
     args = a.parse_args(argv)
+
+    if args.action == "doctor":
+        target_proj = args.project if args.project is not None else (Path(args.value) if args.value.strip() else Path.cwd())
+        report = run_doctor(target_proj, base=BASE)
+        if args.as_json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            if not report["ok"]:
+                sys.exit(1)
+            return
+        labels = {
+            "python": "Python",
+            "node": "Node.js",
+            "npm": "npm",
+            "ffmpeg": "FFmpeg",
+            "ffprobe": "FFprobe",
+            "browser": "Trình duyệt/Chromium",
+            "renderDeps": "Thư viện dựng",
+            "fonts": "Phông chữ Unicode",
+            "writePermission": "Quyền ghi dự án",
+            "diskSpace": "Dung lượng ổ đĩa",
+            "installs": "Cài đặt Skill",
+        }
+        print(f"TemplateVid Doctor · dự án: {report['project']}")
+        for key, label in labels.items():
+            item = report["checks"][key]
+            tag = item["status"].upper()
+            print(f"  [{tag:4}] {label}: {item['detail']}")
+        state_txt = (
+            "SẴN SÀNG DỰNG MP4"
+            if report["readyToRender"]
+            else ("ĐỦ CÔNG CỤ NỀN (cần chạy setup trước khi dựng)" if report["prerequisitesOk"] else "THIẾU ĐIỀU KIỆN BẮT BUỘC")
+        )
+        print(f"Tổng kết: {state_txt}")
+        if report["hints"]:
+            print("Gợi ý khắc phục:")
+            for h in report["hints"]:
+                print(f"  - {h}")
+        if not report["ok"]:
+            sys.exit(1)
+        return
 
     if args.action == "find":
         _ensure_scripts_path()
@@ -646,28 +1181,52 @@ def main(argv: list[str] | None = None) -> None:
         for n, v in expected.items()
     )
     setup = args.action == "setup" or args.setup
+    offline = bool(args.offline)
     if not ready and not setup:
         fail(
             "Chưa có thư viện dựng cục bộ trong .templatevid/. "
             f'Lần đầu chạy: python -B -X utf8 "{HERE / "run.py"}" setup '
-            "(cần mạng cho npm ci, chỉ chạy 1 lần) hoặc thêm --setup."
+            "(cần mạng cho npm ci, chỉ chạy 1 lần; hoặc dùng --offline nếu đã có cache) hoặc thêm --setup."
         )
-    _configure_local_temp(root)
-    for f in ("package.json", "package-lock.json"):
-        shutil.copyfile(HERE / f, root / f)
+    _configure_local_temp(root, offline=offline, cache_dir=args.cache_dir)
+    if offline:
+        os.environ["TEMPLATEVID_OFFLINE"] = "1"
+    try:
+        for f in ("package.json", "package-lock.json"):
+            shutil.copyfile(HERE / f, root / f)
+    except OSError as exc:
+        fail(f"Không có quyền ghi tệp cấu hình vào {root}: {exc.strerror or exc}")
     if not ready:
+        npm_cmd = [shutil.which("npm"), "ci", "--ignore-scripts", "--no-audit", "--no-fund"]
+        if offline:
+            npm_cmd.insert(2, "--offline")
         try:
-            call([shutil.which("npm"), "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=root)
+            call(npm_cmd, cwd=root)
         except sp.CalledProcessError as exc:
+            nm_dir = root / "node_modules"
+            if nm_dir.exists() and not nm_dir.is_symlink():
+                shutil.rmtree(nm_dir, ignore_errors=True)
+            if offline:
+                fail(
+                    f"Cài thư viện dựng ngoại tuyến (npm ci --offline) thất bại (mã thoát {exc.returncode}). "
+                    "Bộ nhớ đệm npm chưa có đủ gói three/playwright-core. "
+                    "Hãy truyền --cache-dir <thư-mục-cache> hoặc chạy `run.py setup` khi có mạng."
+                )
             fail(
                 f"Cài thư viện dựng (npm ci) thất bại (mã thoát {exc.returncode}). "
                 "Kiểm tra kết nối mạng, proxy hoặc bộ nhớ đệm npm rồi chạy lại setup."
             )
     cmd = [shutil.which("node"), str(HERE / "render.cjs"), str(root)]
     if args.action in ("check", "setup"):
+        render_mode = ("setup-offline" if offline else "setup") if setup else "check"
         try:
-            call(cmd + ["setup" if setup else "check"])
+            call(cmd + [render_mode])
         except sp.CalledProcessError as exc:
+            if offline:
+                fail(
+                    f"Kiểm tra trình duyệt ở chế độ ngoại tuyến thất bại (mã thoát {exc.returncode}). "
+                    "Hãy cài Chrome/Edge hệ thống, truyền --cache-dir chứa browsers/ hoặc chạy `run.py setup` khi có mạng."
+                )
             fail(
                 f"Kiểm tra trình duyệt/môi trường dựng thất bại (mã thoát {exc.returncode}). "
                 "Xem thông báo ở trên hoặc chạy lại `run.py setup` khi có mạng."
@@ -814,7 +1373,7 @@ def main(argv: list[str] | None = None) -> None:
             fail("Lời dài hơn phim. Căn lại cảnh để giữ đủ lời.")
 
     if setup:
-        call(cmd + ["setup"])
+        call(cmd + ["setup-offline" if offline else "setup"])
 
     aspect_overrides = raw_job.get("aspectOverrides") if isinstance(raw_job.get("aspectOverrides"), dict) else {}
     rendered_summaries: list[dict[str, Any]] = []

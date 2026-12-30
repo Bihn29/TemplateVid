@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, BinaryIO
 
 SERVER_NAME = "templatevid"
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.0.1"
 DEFAULT_PROTOCOL_VERSION = "2024-11-05"
 SUPPORTED_PROTOCOL_VERSIONS = frozenset(
     {"2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"}
