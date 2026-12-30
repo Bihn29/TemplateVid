@@ -46,6 +46,15 @@ SKILL_DEFAULTS: dict[str, Any] = {
 }
 
 
+def _configure_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
+
 def fail(msg: str) -> None:
     raise SystemExit(msg)
 
@@ -366,6 +375,7 @@ def _compute_fingerprints(
 
 
 def main(argv: list[str] | None = None) -> None:
+    _configure_stdio()
     a = argparse.ArgumentParser()
     a.add_argument(
         "action",
@@ -389,26 +399,80 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("--subline", default="")
     a.add_argument("--hooks", default="")
     a.add_argument("--jpg", action="store_true")
+    a.add_argument("--limit", type=int, default=3, help="Max template suggestions for find (1..50, default 3)")
+    a.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output for find")
+    a.add_argument("--exact", action="store_true", help="Strictly verify exact template ID without guessing")
     args = a.parse_args(argv)
 
     if args.action == "find":
-        q = norm(args.value)
-        rows = parse(BASE / "templates.json")
-        hits = [r for r in rows if q == r["id"] or q == norm(r["name"])]
-        if not hits:
-            hits = [
-                r
-                for r in rows
-                if all(word in norm(" ".join(r.values())).replace("-", " ") for word in q.replace("-", " ").split())
-            ]
-        if not hits:
-            fail("Không tìm thấy mẫu. Thử từ khóa ngắn hơn.")
-        for row in hits[:12]:
+        _ensure_scripts_path()
+        import template_search as tv_search
+
+        limit = args.limit
+        if limit < 1 or limit > 50:
+            fail("Giá trị --limit phải nằm trong khoảng 1..50.")
+        idx = tv_search.TemplateSearchIndex(BASE)
+        if args.exact:
+            res = idx.lookup_exact_id(
+                args.value,
+                suggest_limit=min(limit, 3),
+                topic=args.topic,
+                review=args.review,
+                aspect=args.aspect if args.aspect in ("9:16", "16:9") else None,
+            )
+            if args.as_json:
+                print(json.dumps(res, ensure_ascii=False, indent=2))
+                if not res["found"]:
+                    sys.exit(1)
+                return
+            if not res["found"]:
+                print(res["error"], file=sys.stderr)
+                if res["suggestions"]:
+                    print("Gợi ý gần nhất (không tự chọn thay thế):", file=sys.stderr)
+                    for i, row in enumerate(res["suggestions"], start=1):
+                        print(f"  {i}. {row['id']} | {row['name']} | {row['group']}", file=sys.stderr)
+                        print(f"     Lý do: {row['reason']}", file=sys.stderr)
+                        print(f"     Lệnh: {row['command']}", file=sys.stderr)
+                sys.exit(1)
+            row = res["template"]
             print(row["id"], row["name"], row["group"], sep=" | ")
+            print(f"  Lý do: {row['reason']}")
+            print(f"  Lệnh: {row['command']}")
+            return
+
+        res = idx.search(
+            args.value,
+            limit=limit,
+            topic=args.topic,
+            review=args.review,
+            aspect=args.aspect if args.aspect in ("9:16", "16:9") else None,
+        )
+        if args.as_json:
+            payload = dict(res)
+            if res.get("needsClarification"):
+                payload["message"] = res.get("clarification")
+            elif not res["results"]:
+                payload["message"] = (
+                    "Không tìm thấy mẫu phù hợp trong 239 hồ sơ TemplateVid. "
+                    "Không tự bịa mẫu; hãy thử mô tả rõ phong cách hoặc từ khóa ngắn hơn."
+                )
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+            return
+        if res.get("needsClarification"):
+            print(f"0 mẫu phù hợp. {res['clarification']}")
+            return
+        if not res["results"]:
+            fail(
+                "Không tìm thấy mẫu phù hợp trong 239 hồ sơ TemplateVid. "
+                "Thử mô tả rõ phong cách hoặc từ khóa ngắn hơn."
+            )
+        for i, row in enumerate(res["results"], start=1):
+            print(row["id"], row["name"], row["group"], sep=" | ")
+            print(f"  [{i}] Lý do: {row['reason']}")
+            print(f"      Lệnh: {row['command']}")
         return
 
     root = Path.cwd() / ".templatevid"
-    _configure_local_temp(root)
     _ensure_scripts_path()
 
     if args.action == "approve":
@@ -427,6 +491,7 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.action == "storyboard":
+        _configure_local_temp(root)
         path = Path(args.value).resolve()
         if not path.is_file():
             fail("Thiếu tệp dự án JSON.")
@@ -465,6 +530,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.action == "thumbnail":
         if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
             fail("Cần ffmpeg và ffprobe để xuất thumbnail.")
+        _configure_local_temp(root)
         video_path = Path(args.value).resolve()
         if not video_path.is_file():
             fail(f"Thiếu tệp video: {video_path}")
@@ -498,6 +564,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.action == "thumb-pack":
         if not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
             fail("Cần ffmpeg và ffprobe để tạo bộ thumbnail.")
+        _configure_local_temp(root)
         if not args.topic.strip():
             fail("Cần --topic để tạo bộ thumbnail.")
         if args.out is None:
@@ -565,24 +632,46 @@ def main(argv: list[str] | None = None) -> None:
         print(f"THUMB_PACK=OK {args.out.resolve()} ({manifest['width']}x{manifest['height']}) {' '.join(files)}")
         return
 
-    if deps():
-        fail("Cần bổ sung " + ", ".join(deps()) + ". Kiểm tra PATH hoặc dùng công cụ dựng sẵn có.")
-    for f in ("package.json", "package-lock.json"):
-        shutil.copyfile(HERE / f, root / f)
-    expected = parse(root / "package.json")["dependencies"]
+    missing_deps = deps()
+    if missing_deps:
+        fail(
+            "Cần bổ sung "
+            + ", ".join(missing_deps)
+            + ". Cài Python 3.10+, Node.js 18+ (kèm npm), FFmpeg và FFprobe rồi kiểm tra PATH."
+        )
+    expected = parse(HERE / "package.json")["dependencies"]
     ready = all(
         (root / "node_modules" / n / "package.json").is_file()
         and parse(root / "node_modules" / n / "package.json")["version"] == v
         for n, v in expected.items()
     )
     setup = args.action == "setup" or args.setup
+    if not ready and not setup:
+        fail(
+            "Chưa có thư viện dựng cục bộ trong .templatevid/. "
+            f'Lần đầu chạy: python -B -X utf8 "{HERE / "run.py"}" setup '
+            "(cần mạng cho npm ci, chỉ chạy 1 lần) hoặc thêm --setup."
+        )
+    _configure_local_temp(root)
+    for f in ("package.json", "package-lock.json"):
+        shutil.copyfile(HERE / f, root / f)
     if not ready:
-        if not setup:
-            fail("Chưa có thư viện dựng. Dùng setup hoặc thêm --setup cho lần đầu.")
-        call([shutil.which("npm"), "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=root)
+        try:
+            call([shutil.which("npm"), "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=root)
+        except sp.CalledProcessError as exc:
+            fail(
+                f"Cài thư viện dựng (npm ci) thất bại (mã thoát {exc.returncode}). "
+                "Kiểm tra kết nối mạng, proxy hoặc bộ nhớ đệm npm rồi chạy lại setup."
+            )
     cmd = [shutil.which("node"), str(HERE / "render.cjs"), str(root)]
     if args.action in ("check", "setup"):
-        call(cmd + ["setup" if setup else "check"])
+        try:
+            call(cmd + ["setup" if setup else "check"])
+        except sp.CalledProcessError as exc:
+            fail(
+                f"Kiểm tra trình duyệt/môi trường dựng thất bại (mã thoát {exc.returncode}). "
+                "Xem thông báo ở trên hoặc chạy lại `run.py setup` khi có mạng."
+            )
         return
 
     path = Path(args.value).resolve()

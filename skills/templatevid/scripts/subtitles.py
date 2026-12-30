@@ -316,7 +316,27 @@ def _chunk_words_into_cues(
         )
         buf.clear()
 
-    for w in words:
+    # Plan word-count breaks inside each sentence before enforcing pixel-independent
+    # line limits. Prefer a nearby clause boundary and avoid one-word tails.
+    breaks = set()
+    first = 0
+    for end, item in enumerate(words, 1):
+        if not item["word"].rstrip("”’»)").endswith((".", "!", "?", "…")):
+            continue
+        while end - first > max_words_per_cue:
+            count = end - first
+            parts = math.ceil(count / max_words_per_cue)
+            target = first + math.ceil(count / parts)
+            low = max(first + min(3, max_words_per_cue), end - (parts - 1) * max_words_per_cue)
+            high = min(first + max_words_per_cue, end - 3)
+            clauses = [i for i in range(low, high + 1)
+                       if words[i - 1]["word"].endswith((",", ";", ":"))]
+            first = min(clauses, key=lambda i: abs(i - target), default=target)
+            breaks.add(first)
+        breaks.add(end)
+        first = end
+
+    for index, w in enumerate(words, 1):
         candidate = buf + [w]
         toks = [x["word"] for x in candidate]
         lines = _balance_lines(toks, max_chars_per_line, max_lines)
@@ -329,12 +349,8 @@ def _chunk_words_into_cues(
             flush()
         buf.append(w)
 
-        # Natural punctuation break when cue is already substantial
-        if (
-            len(buf) >= 4
-            and w["word"].endswith((".", "!", "?", "…"))
-        ) or (
-            len(buf) >= max(5, max_words_per_cue - 2)
+        if index in breaks or (
+            index > first and len(buf) >= max(5, max_words_per_cue - 2)
             and w["word"].endswith((",", ";", ":"))
         ):
             flush()

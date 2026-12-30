@@ -30,6 +30,7 @@ _FORBIDDEN_ZIP_SEGMENTS = frozenset({
     '.DS_Store',
     'Thumbs.db',
 })
+_FORBIDDEN_CREDENTIAL_NAMES = frozenset({'id_rsa', 'id_ed25519', '.npmrc', '.pypirc'})
 _FORBIDDEN_ZIP_SUFFIXES = frozenset({
     '.pyc', '.pyo', '.mp4', '.mov', '.mkv', '.avi', '.webm',
     '.wav', '.mp3', '.flac', '.ogg', '.m4a', '.aac',
@@ -95,26 +96,48 @@ def index():
 def content(row):
     if not re.fullmatch('[a-z0-9-]+', row['slug']):
         raise ValueError(row['slug'])
-    return read(PACK / 'references' / (row['slug'] + '.md'))
+    return _read_public_source(PACK / 'references' / (row['slug'] + '.md'))
+
+
+def _has_forbidden_rel_part(rel: Path) -> bool:
+    return any(
+        part in _FORBIDDEN_ZIP_SEGMENTS
+        or part == '.env'
+        or part.startswith('.env.')
+        or part in _FORBIDDEN_CREDENTIAL_NAMES
+        for part in rel.parts
+    )
+
+
+def _validate_public_path(path: Path) -> Path:
+    root = ROOT.resolve(strict=True)
+    if path.is_symlink():
+        raise ValueError(f'Invalid public source path: {path.name}')
+    try:
+        rel_unres = path.relative_to(ROOT)
+    except ValueError:
+        rel_unres = None
+    if rel_unres is not None:
+        walk = ROOT
+        for part in rel_unres.parts:
+            walk = walk / part
+            if walk.is_symlink():
+                raise ValueError(f'Invalid public source path: {path.name}')
+    resolved = path.resolve(strict=True)
+    if not resolved.is_relative_to(root):
+        raise ValueError(f'Invalid public source path: {path.name}')
+    rel_parts = resolved.relative_to(root).parts
+    if rel_parts and rel_parts[0] in {'work', 'outputs', 'video-mau', '.templatevid', '.agents', '.claude', '.git'}:
+        raise ValueError(f'Refusing to package non-public path: {rel_parts[0]}')
+    return resolved
 
 
 def _read_public_source(path: Path) -> str:
-    resolved = path.resolve(strict=True)
-    if path.is_symlink() or not resolved.is_relative_to(ROOT):
-        raise ValueError(f'Invalid public source path: {path.name}')
-    rel_parts = resolved.relative_to(ROOT).parts
-    if rel_parts and rel_parts[0] in {'work', 'outputs', 'video-mau', '.templatevid', '.agents', '.claude', '.git'}:
-        raise ValueError(f'Refusing to package non-public path: {rel_parts[0]}')
-    return read(resolved)
+    return read(_validate_public_path(path))
 
 
 def _read_public_bytes(path: Path) -> bytes:
-    resolved = path.resolve(strict=True)
-    if path.is_symlink() or not resolved.is_relative_to(ROOT):
-        raise ValueError(f'Invalid public source path: {path.name}')
-    rel_parts = resolved.relative_to(ROOT).parts
-    if rel_parts and rel_parts[0] in {'work', 'outputs', 'video-mau', '.templatevid', '.agents', '.claude', '.git'}:
-        raise ValueError(f'Refusing to package non-public path: {rel_parts[0]}')
+    resolved = _validate_public_path(path)
     data = resolved.read_bytes()
     if resolved.suffix.lower() == '.glb':
         if len(data) >= _MAX_GLB_BYTES or not data.startswith(b'glTF'):
@@ -122,10 +145,60 @@ def _read_public_bytes(path: Path) -> bytes:
     return data
 
 
+def _iter_pack_files(subdir: Path, *, recursive: bool = True, pattern: str = '*'):
+    root = ROOT.resolve(strict=True)
+    if subdir.is_symlink() or not subdir.resolve(strict=True).is_relative_to(root):
+        raise ValueError(f'Invalid public source directory: {subdir.name}')
+    entries = subdir.rglob(pattern) if recursive else subdir.glob(pattern)
+    for p in sorted(entries):
+        rel = p.relative_to(PACK)
+        if _has_forbidden_rel_part(rel):
+            continue
+        resolved = p.resolve(strict=False)
+        if p.is_symlink():
+            if not resolved.is_relative_to(root):
+                raise ValueError(f'Symlink escapes repository root: {rel.as_posix()}')
+            continue
+        if not resolved.is_relative_to(root):
+            raise ValueError(f'Path escapes repository root: {rel.as_posix()}')
+        if p.is_file():
+            yield p, rel
+
+
+def _read_synced_notice(pack_rel: str, root_rel: str) -> str:
+    pack_text = _read_public_source(PACK / pack_rel)
+    root_path = ROOT / root_rel
+    if root_path.is_file():
+        root_text = _read_public_source(root_path)
+        if pack_text.replace('\r\n', '\n') != root_text.replace('\r\n', '\n'):
+            raise ValueError(
+                f'Notice drift detected between {root_rel} and skills/templatevid/{pack_rel}'
+            )
+    return pack_text
+
+
+def _build_single_zip_readme(name: str, key: str, full: bool) -> str:
+    scope = 'mở rộng kèm tệp tham chiếu biến thể' if full else 'gọn một phong cách'
+    return (
+        f'# {name} — Gói ZIP lẻ chỉ hướng dẫn (Instruction-Only)\n\n'
+        f'Gói ZIP lẻ này (`{key}`, bản {scope}) **chỉ chứa tài liệu hướng dẫn phong cách** '
+        '(`SKILL.md`, tệp tham chiếu nếu có và các tệp giấy phép/thông báo bắt buộc). '
+        'Đây là gói **instruction-only**: **không** bao gồm bộ mã dựng cục bộ (`scripts/`), '
+        'demo độc lập (`demos/`), mô hình 3D hay trình cài đặt (`install.py`).\n\n'
+        'Để cài Skill tự chứa đầy đủ 239 phong cách, khởi tạo demo độc lập (`demos.py init`) '
+        'hoặc xuất video MP4 cục bộ, hãy dùng gói Skill tổng `templatevid-full.zip` hoặc cài từ '
+        'thư mục tự chứa `skills/templatevid/` của TemplateVid.\n\n'
+        '## Giấy phép & thông báo đi kèm\n\n'
+        '- `LICENSE-TemplateVid.txt`: giấy phép MIT của TemplateVid (`Copyright (c) 2026 Bihn29`).\n'
+        '- `THIRD_PARTY_NOTICES.md`: phân biệt rõ giấy phép mã nguồn, tài sản số, phông chữ và dữ liệu/liên kết tham chiếu.\n'
+        '- `LICENSE-explainer-video.txt` (khi áp dụng): giấy phép MIT gốc của `explainer-video` (`Copyright (c) 2026 Crazy Mei`).\n'
+    )
+
+
 def archive(key, profiles, full=False, *, include_local_demo=False):
     rows = index()
     by_id = {r['slug']: r for r in rows}
-    src_read = read if include_local_demo else _read_public_source
+    demo_read = read if include_local_demo else _read_public_source
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
         def add(path, data):
@@ -133,41 +206,28 @@ def archive(key, profiles, full=False, *, include_local_demo=False):
 
         if key == MASTER:
             name = MASTER
-            add('SKILL.md', src_read(PACK / 'SKILL.md'))
-            add('LICENSE-TemplateVid.txt', src_read(ROOT / 'LICENSE'))
-            add('THIRD_PARTY_NOTICES.md', src_read(ROOT / 'THIRD_PARTY_NOTICES.md'))
-            add('index.md', src_read(PACK / 'index.md'))
+            add('SKILL.md', _read_public_source(PACK / 'SKILL.md'))
+            add('LICENSE-TemplateVid.txt', _read_synced_notice('LICENSE-TemplateVid.txt', 'LICENSE'))
+            add('THIRD_PARTY_NOTICES.md', _read_synced_notice('THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'))
+            add('index.md', _read_public_source(PACK / 'index.md'))
             for f in ('templates.json', 'demos.json', 'install.py', 'Cai-TemplateVid.cmd'):
-                add(f, src_read(PACK / f))
-            for f in sorted((PACK / 'scripts').rglob('*')):
-                if (
-                    f.is_file()
-                    and not f.is_symlink()
-                    and not set(f.parts).intersection({'node_modules', '__pycache__', '.templatevid'})
-                    and (f.name == 'LICENSE' or f.suffix in _SCRIPT_ALLOWED_SUFFIXES)
-                ):
-                    add(f.relative_to(PACK).as_posix(), src_read(f))
-            for style in sorted((PACK / 'styles').glob('*.json')):
-                if not style.is_symlink():
-                    add('styles/' + style.name, src_read(style))
+                add(f, _read_public_source(PACK / f))
+            for f, rel_script in _iter_pack_files(PACK / 'scripts', recursive=True):
+                if f.name == 'LICENSE' or f.suffix in _SCRIPT_ALLOWED_SUFFIXES:
+                    add(rel_script.as_posix(), _read_public_source(f))
+            for style, rel_style in _iter_pack_files(PACK / 'styles', recursive=False, pattern='*.json'):
+                add(rel_style.as_posix(), _read_public_source(style))
             if (PACK / 'guides').is_dir():
-                for guide in sorted((PACK / 'guides').glob('*.md')):
-                    if guide.is_file() and not guide.is_symlink():
-                        add('guides/' + guide.name, src_read(guide))
+                for guide, rel_guide in _iter_pack_files(PACK / 'guides', recursive=False, pattern='*.md'):
+                    add(rel_guide.as_posix(), _read_public_source(guide))
             if (PACK / 'demos').is_dir():
-                for demo_file in sorted((PACK / 'demos').rglob('*')):
-                    if (
-                        demo_file.is_file()
-                        and not demo_file.is_symlink()
-                        and not set(demo_file.parts).intersection(_FORBIDDEN_ZIP_SEGMENTS)
-                        and (demo_file.name == 'LICENSE' or demo_file.suffix.lower() in _DEMO_ALLOWED_SUFFIXES)
-                    ):
-                        rel_demo = demo_file.relative_to(PACK).as_posix()
+                for demo_file, rel_demo in _iter_pack_files(PACK / 'demos', recursive=True):
+                    if demo_file.name == 'LICENSE' or demo_file.suffix.lower() in _DEMO_ALLOWED_SUFFIXES:
+                        rel_posix = rel_demo.as_posix()
                         if demo_file.suffix.lower() == '.glb':
-                            payload = demo_file.read_bytes() if include_local_demo else _read_public_bytes(demo_file)
-                            add(rel_demo, payload)
+                            add(rel_posix, _read_public_bytes(demo_file))
                         else:
-                            add(rel_demo, src_read(demo_file))
+                            add(rel_posix, _read_public_source(demo_file))
             for k, s in profiles.items():
                 add('references/' + s['name'] + '.md', s['markdown'])
             for row in rows:
@@ -175,6 +235,9 @@ def archive(key, profiles, full=False, *, include_local_demo=False):
         elif key in profiles:
             name = profiles[key]['name']
             add('SKILL.md', profiles[key]['markdown'])
+            add('README.md', _build_single_zip_readme(name, key, full))
+            add('LICENSE-TemplateVid.txt', _read_synced_notice('LICENSE-TemplateVid.txt', 'LICENSE'))
+            add('THIRD_PARTY_NOTICES.md', _read_synced_notice('THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'))
             if full:
                 for row in rows:
                     if row['match'] == key:
@@ -182,13 +245,16 @@ def archive(key, profiles, full=False, *, include_local_demo=False):
         elif key in by_id:
             name = 'tv-' + key
             add('SKILL.md', content(by_id[key]))
+            add('README.md', _build_single_zip_readme(name, key, full))
+            add('LICENSE-TemplateVid.txt', _read_synced_notice('LICENSE-TemplateVid.txt', 'LICENSE'))
+            add('THIRD_PARTY_NOTICES.md', _read_synced_notice('THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'))
         else:
             return None
         if full and key in (MASTER, 'Y9O-YpKYCRE'):
             chosen_demo = demo_path(allow_local=include_local_demo)
-            add('examples/quạ-và-bình-nước.html', src_read(chosen_demo))
+            add('examples/quạ-và-bình-nước.html', demo_read(chosen_demo))
         if full or key not in profiles:
-            add('LICENSE-explainer-video.txt', src_read(PACK / 'LICENSE'))
+            add('LICENSE-explainer-video.txt', _read_public_source(PACK / 'LICENSE'))
     return name, buf.getvalue()
 
 
@@ -228,7 +294,7 @@ def validate_public_zip(data: bytes, *, expect_master: bool = True) -> dict[str,
             for part in parts:
                 if part in _FORBIDDEN_ZIP_SEGMENTS or part == '.env' or part.startswith('.env.'):
                     raise ValueError(f'Forbidden path segment ({part}) in ZIP entry: {entry}')
-                if part in ('id_rsa', 'id_ed25519', '.npmrc', '.pypirc'):
+                if part in _FORBIDDEN_CREDENTIAL_NAMES:
                     raise ValueError(f'Forbidden credential file in ZIP entry: {entry}')
             suffix = Path(parts[-1]).suffix.lower()
             is_demo_glb = (
@@ -286,8 +352,10 @@ def validate_public_zip(data: bytes, *, expect_master: bool = True) -> dict[str,
                 'scripts/storyboard.py',
                 'scripts/thumbnail.py',
                 'scripts/demos.py',
+                'scripts/template_search.py',
                 'scripts/layout.cjs',
                 'scripts/qa.py',
+                'scripts/mcp_launcher.cjs',
                 'scripts/mcp_server.py',
                 'scripts/studio_app.html',
                 'scripts/RENDER.md',
@@ -376,10 +444,32 @@ def validate_public_zip(data: bytes, *, expect_master: bool = True) -> dict[str,
                 if r['id'] not in r['file']:
                     raise ValueError(f"Reference filename does not match id: {r['id']}")
 
+            if prefix + 'LICENSE' in names:
+                raise ValueError('Duplicate ambiguous root LICENSE entry in Master ZIP')
+            notices_text = z.read(prefix + 'THIRD_PARTY_NOTICES.md').decode('utf-8-sig')
+            for marker in ('Bihn29', 'Crazy Mei', 'Mã nguồn', 'Tài sản', 'Phông chữ', 'Dữ liệu'):
+                if marker not in notices_text:
+                    raise ValueError(f'Master ZIP THIRD_PARTY_NOTICES.md missing required section/attribution: {marker}')
+
             return {
                 'entries': len(names),
                 'styles': len(expected_styles),
                 'references': len(expected_refs),
             }
+
+        top_roots = {entry.split('/', 1)[0] for entry in names}
+        if len(top_roots) != 1:
+            raise ValueError(f'Individual ZIP must have a single root folder, got: {sorted(top_roots)}')
+        single_prefix = next(iter(top_roots)) + '/'
+        for req in ('SKILL.md', 'README.md', 'LICENSE-TemplateVid.txt', 'THIRD_PARTY_NOTICES.md'):
+            if single_prefix + req not in names:
+                raise ValueError(f'Missing required individual ZIP file: {single_prefix + req}')
+        if single_prefix + 'LICENSE' in names:
+            raise ValueError('Duplicate ambiguous root LICENSE entry in individual ZIP')
+        if any(e.startswith((single_prefix + 'scripts/', single_prefix + 'demos/')) for e in names):
+            raise ValueError('Instruction-only individual ZIP must not bundle scripts/ or demos/')
+        readme_text = z.read(single_prefix + 'README.md').decode('utf-8-sig').lower()
+        if 'instruction-only' not in readme_text or 'hướng dẫn' not in readme_text:
+            raise ValueError('Individual ZIP README.md must explicitly state instruction-only scope')
 
         return {'entries': len(names)}

@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -48,6 +49,7 @@ REQUIRED_FILES = (
     "scripts/demos.py",
     "scripts/layout.cjs",
     "scripts/qa.py",
+    "scripts/mcp_launcher.cjs",
     "scripts/mcp_server.py",
     "scripts/studio_app.html",
     "scripts/RENDER.md",
@@ -927,6 +929,706 @@ class TestBug04PublicZipPackaging(_WorkDirTestCase):
         with mock.patch.object(Path, "home", return_value=Path("/home/runner")):
             with self.assertRaises(ValueError):
                 packs.validate_public_zip(mutate_skill("leaked /var/runner/data"), expect_master=True)
+
+
+class TestA01RelativePathZipPackaging(unittest.TestCase):
+    """Regression tests for A01: ZIP packaging must filter by pack-relative paths."""
+
+    @staticmethod
+    def _zip_inventory(data: bytes) -> tuple[list[str], dict[str, str]]:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            names = z.namelist()
+            hashes = {
+                name: hashlib.sha256(z.read(name)).hexdigest()
+                for name in names
+                if not name.endswith("/")
+            }
+            return names, hashes
+
+    @staticmethod
+    def _copy_clean_repo(dst_repo: Path) -> None:
+        dst_repo.mkdir(parents=True, exist_ok=True)
+        for rel_file in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+            shutil.copy2(ROOT / rel_file, dst_repo / rel_file)
+        ignore_runtime = shutil.ignore_patterns(
+            "__pycache__",
+            "*.pyc",
+            "*.pyo",
+            "node_modules",
+            ".templatevid",
+            "work",
+            "cache",
+            "outputs",
+            ".git",
+        )
+        shutil.copytree(ROOT / "app", dst_repo / "app", ignore=ignore_runtime)
+        (dst_repo / "skills").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / "skills" / "index.json", dst_repo / "skills" / "index.json")
+        shutil.copytree(
+            ROOT / "skills" / "templatevid",
+            dst_repo / "skills" / "templatevid",
+            ignore=ignore_runtime,
+        )
+
+    @staticmethod
+    def _archive_suite_for_repo(repo: Path) -> dict[str, bytes]:
+        repo_resolved = repo.resolve(strict=True)
+        pack_resolved = repo_resolved / "skills" / "templatevid"
+        with (
+            mock.patch.object(packs, "ROOT", repo_resolved),
+            mock.patch.object(packs, "PACK", pack_resolved),
+            mock.patch.object(samples, "ROOT", repo_resolved),
+        ):
+            reg = samples.skill_profiles()
+            suite: dict[str, bytes] = {}
+            for label, key, full, expect_master in (
+                ("master-full", "templatevid", True, True),
+                ("master-slim", "templatevid", False, True),
+                ("profile-full", "Y9O-YpKYCRE", True, False),
+                ("profile-slim", "Y9O-YpKYCRE", False, False),
+                ("single-vox", "vox-halftone", False, False),
+                ("single-glb", "glb-3d-showcase", False, False),
+            ):
+                res = packs.archive(key, reg, full)
+                assert res is not None, f"archive returned None for {label}"
+                _, data = res
+                packs.validate_public_zip(data, expect_master=expect_master)
+                suite[label] = data
+            return suite
+
+    def test_a01_identical_zips_across_parent_dirs_including_work_cache_outputs_vietnamese(self) -> None:
+        parent_labels = (
+            "normal-parent",
+            "work",
+            "cache",
+            "outputs",
+            "Dự án tiếng Việt có dấu",
+        )
+        with tempfile.TemporaryDirectory(prefix="tv-a01-") as tmp_raw:
+            tmp_root = Path(tmp_raw).resolve()
+            current_repo = tmp_root / parent_labels[0] / "repo"
+            self._copy_clean_repo(current_repo)
+
+            baseline = {
+                k: self._zip_inventory(v)
+                for k, v in self._archive_suite_for_repo(ROOT).items()
+            }
+            work_master_zip: bytes | None = None
+
+            for idx, parent_name in enumerate(parent_labels):
+                target_repo = tmp_root / parent_name / "repo"
+                if idx > 0:
+                    target_repo.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(str(current_repo), str(target_repo))
+                    current_repo = target_repo
+
+                suite = self._archive_suite_for_repo(current_repo)
+                inventories = {k: self._zip_inventory(v) for k, v in suite.items()}
+
+                for k, inv in inventories.items():
+                    self.assertEqual(
+                        inv[0],
+                        baseline[k][0],
+                        f"Entry list differed for {k} under parent {parent_name!r}",
+                    )
+                    self.assertEqual(
+                        inv[1],
+                        baseline[k][1],
+                        f"File hashes differed for {k} under parent {parent_name!r}",
+                    )
+
+                # Verify master ZIP retains demos/LICENSE, licenses, and GLB asset in every parent location
+                master_names, master_hashes = inventories["master-full"]
+                for req in (
+                    "templatevid/demos/LICENSE",
+                    "templatevid/demos/glb-3d-showcase/assets/orbital-relay.glb",
+                    "templatevid/scripts/core/LICENSE",
+                    "templatevid/LICENSE-TemplateVid.txt",
+                    "templatevid/LICENSE-explainer-video.txt",
+                    "templatevid/THIRD_PARTY_NOTICES.md",
+                ):
+                    self.assertIn(req, master_names, f"Missing {req} under parent {parent_name!r}")
+
+                with zipfile.ZipFile(io.BytesIO(suite["master-full"])) as z:
+                    glb_bytes = z.read("templatevid/demos/glb-3d-showcase/assets/orbital-relay.glb")
+                    self.assertTrue(glb_bytes.startswith(b"glTF"))
+                    self.assertLess(len(glb_bytes), packs._MAX_GLB_BYTES)
+                    self.assertEqual(
+                        master_hashes["templatevid/demos/LICENSE"],
+                        hashlib.sha256((SRC / "demos" / "LICENSE").read_bytes()).hexdigest(),
+                    )
+                    self.assertEqual(
+                        master_hashes["templatevid/demos/glb-3d-showcase/assets/orbital-relay.glb"],
+                        hashlib.sha256(
+                            (SRC / "demos" / "glb-3d-showcase" / "assets" / "orbital-relay.glb").read_bytes()
+                        ).hexdigest(),
+                    )
+
+                if parent_name == "work":
+                    work_master_zip = suite["master-full"]
+                    # Also verify real subprocess execution under a parent directory named 'work'
+                    sub = subprocess.run(
+                        [
+                            sys.executable,
+                            "-B",
+                            "-X",
+                            "utf8",
+                            "-c",
+                            (
+                                "import sys; sys.path.insert(0, 'app'); "
+                                "import packs, samples; "
+                                "reg = samples.skill_profiles(); "
+                                "_, data = packs.archive('templatevid', reg, True); "
+                                "stats = packs.validate_public_zip(data, expect_master=True); "
+                                "print(stats['entries'], stats['styles'], stats['references'])"
+                            ),
+                        ],
+                        cwd=str(current_repo),
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                    )
+                    self.assertEqual(sub.returncode, 0, sub.stderr + sub.stdout)
+
+            # Extract master ZIP built under 'work' parent and run isolated install
+            assert work_master_zip is not None
+            extracted = tmp_root / "isolated-extract"
+            with zipfile.ZipFile(io.BytesIO(work_master_zip)) as z:
+                z.extractall(extracted)
+            isolated_proj = tmp_root / "isolated-project"
+            isolated_proj.mkdir()
+            inst = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-X",
+                    "utf8",
+                    str(extracted / "templatevid" / "install.py"),
+                    "--project",
+                    str(isolated_proj),
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(inst.returncode, 0, inst.stderr + inst.stdout)
+            for platform in (".agents", ".claude"):
+                inst_root = isolated_proj / platform / "skills" / "templatevid"
+                self.assertTrue((inst_root / "demos" / "LICENSE").is_file())
+                self.assertEqual(
+                    (inst_root / "demos" / "glb-3d-showcase" / "assets" / "orbital-relay.glb").read_bytes(),
+                    (SRC / "demos" / "glb-3d-showcase" / "assets" / "orbital-relay.glb").read_bytes(),
+                )
+
+    def test_a01_internal_forbidden_files_excluded_and_escaping_links_blocked(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="tv-a01-sec-") as tmp_raw:
+            tmp_root = Path(tmp_raw).resolve()
+            repo = tmp_root / "work" / "repo"
+            self._copy_clean_repo(repo)
+            pack_dir = repo / "skills" / "templatevid"
+
+            clean_suite = self._archive_suite_for_repo(repo)
+            clean_master_inv = self._zip_inventory(clean_suite["master-full"])
+
+            # 1. Inject forbidden segments and extensions INSIDE the pack -> must all be excluded
+            forbidden_payloads = {
+                pack_dir / "demos" / "work" / "leak.html": "<html>leak</html>",
+                pack_dir / "demos" / "cache" / "tmp.json": '{"k": 1}',
+                pack_dir / "demos" / "outputs" / "out.html": "<html>out</html>",
+                pack_dir / "demos" / "node_modules" / "pkg" / "index.json": '{"x": 1}',
+                pack_dir / "demos" / ".env": "SECRET=1",
+                pack_dir / "demos" / ".env.json": '{"secret": 1}',
+                pack_dir / "demos" / "forbidden.mp4": "not-a-video",
+                pack_dir / "demos" / "secret.pem": "dummy-key",
+                pack_dir / "scripts" / "work" / "scratch.py": "print(1)\n",
+                pack_dir / "scripts" / "cache" / "tmp.json": '{"c": 1}',
+                pack_dir / "scripts" / "outputs" / "out.html": "<html>o</html>",
+                pack_dir / "scripts" / "node_modules" / "pkg" / "index.js": "module.exports={};\n",
+                pack_dir / "scripts" / "__pycache__" / "mod.pyc": "pyc",
+                pack_dir / "scripts" / ".env.json": '{"s": 1}',
+            }
+            for fpath, body in forbidden_payloads.items():
+                fpath.parent.mkdir(parents=True, exist_ok=True)
+                fpath.write_text(body, encoding="utf-8")
+
+            dirty_suite = self._archive_suite_for_repo(repo)
+            dirty_master_inv = self._zip_inventory(dirty_suite["master-full"])
+            self.assertEqual(dirty_master_inv, clean_master_inv)
+
+            # 2. Root-escaping links must be blocked
+            outside_dir = tmp_root / "outside-secret"
+            outside_dir.mkdir()
+            outside_html = outside_dir / "secret.html"
+            outside_html.write_text("<html>TOP_SECRET</html>", encoding="utf-8")
+            outside_md = outside_dir / "secret.md"
+            outside_md.write_text("# TOP_SECRET\n", encoding="utf-8")
+            outside_glb = outside_dir / "secret.glb"
+            outside_glb.write_bytes(b"glTF\x02\x00\x00\x00" + b"\x00" * 16)
+
+            with (
+                mock.patch.object(packs, "ROOT", repo),
+                mock.patch.object(packs, "PACK", pack_dir),
+                mock.patch.object(samples, "ROOT", repo),
+            ):
+                reg = samples.skill_profiles()
+
+                # Direct outside path reads must always raise ValueError
+                with self.assertRaises(ValueError):
+                    packs._read_public_source(outside_html)
+                with self.assertRaises(ValueError):
+                    packs._read_public_bytes(outside_glb)
+
+                # Test real OS file & directory symlinks when privilege allows
+                file_link = pack_dir / "demos" / "escape-link.html"
+                symlink_supported = False
+                try:
+                    file_link.symlink_to(outside_html)
+                    symlink_supported = True
+                except OSError:
+                    symlink_supported = False
+
+                if symlink_supported:
+                    try:
+                        with self.assertRaises(ValueError):
+                            packs.archive("templatevid", reg, True)
+                    finally:
+                        file_link.unlink(missing_ok=True)
+
+                    dir_link = pack_dir / "demos" / "escape-dir"
+                    dir_link.symlink_to(outside_dir, target_is_directory=True)
+                    try:
+                        with self.assertRaises(ValueError):
+                            packs.archive("templatevid", reg, True)
+                    finally:
+                        dir_link.unlink(missing_ok=True)
+
+                    # Escaping symlink in references/ must block single-skill archive too
+                    ref_target = pack_dir / "references" / "vox-halftone.md"
+                    orig_ref_bytes = ref_target.read_bytes()
+                    ref_target.unlink()
+                    ref_target.symlink_to(outside_md)
+                    try:
+                        with self.assertRaises(ValueError):
+                            packs.archive("vox-halftone", reg, False)
+                    finally:
+                        ref_target.unlink(missing_ok=True)
+                        ref_target.write_bytes(orig_ref_bytes)
+
+                # On Windows, NTFS directory junction works without admin privileges and must be blocked
+                if sys.platform == "win32":
+                    for parent_sub in ("demos", "scripts"):
+                        junc = pack_dir / parent_sub / "escape-junction"
+                        mk = subprocess.run(
+                            ["cmd", "/c", "mklink", "/J", str(junc), str(outside_dir)],
+                            capture_output=True,
+                            text=True,
+                        )
+                        self.assertEqual(mk.returncode, 0, mk.stderr + mk.stdout)
+                        try:
+                            with self.assertRaises(ValueError):
+                                packs.archive("templatevid", reg, True)
+                        finally:
+                            subprocess.run(["cmd", "/c", "rmdir", str(junc)], check=False)
+
+                # Simulated symlink escape (cross-platform guard even when OS denies file symlinks)
+                fake_escape = pack_dir / "demos" / "fake-escape.html"
+                fake_escape.write_text("<html>placeholder</html>", encoding="utf-8")
+                orig_is_symlink = Path.is_symlink
+                orig_resolve = Path.resolve
+
+                def _fake_is_symlink(self_path: Path) -> bool:
+                    if self_path == fake_escape:
+                        return True
+                    return orig_is_symlink(self_path)
+
+                def _fake_resolve(self_path: Path, strict: bool = False) -> Path:
+                    if self_path == fake_escape:
+                        return outside_html
+                    return orig_resolve(self_path, strict=strict)
+
+                try:
+                    with (
+                        mock.patch.object(Path, "is_symlink", _fake_is_symlink),
+                        mock.patch.object(Path, "resolve", _fake_resolve),
+                    ):
+                        with self.assertRaises(ValueError):
+                            packs.archive("templatevid", reg, True)
+                        with self.assertRaises(ValueError):
+                            packs._read_public_source(fake_escape)
+                finally:
+                    fake_escape.unlink(missing_ok=True)
+
+                # Simulated symlink escape on a reference file must also block single-skill archive
+                vox_ref = pack_dir / "references" / "vox-halftone.md"
+
+                def _fake_ref_symlink(self_path: Path) -> bool:
+                    if self_path == vox_ref:
+                        return True
+                    return orig_is_symlink(self_path)
+
+                def _fake_ref_resolve(self_path: Path, strict: bool = False) -> Path:
+                    if self_path == vox_ref:
+                        return outside_md
+                    return orig_resolve(self_path, strict=strict)
+
+                with (
+                    mock.patch.object(Path, "is_symlink", _fake_ref_symlink),
+                    mock.patch.object(Path, "resolve", _fake_ref_resolve),
+                ):
+                    with self.assertRaises(ValueError):
+                        packs.archive("vox-halftone", reg, False)
+
+
+class TestA02SelfContainedSkillAndNotices(unittest.TestCase):
+    """Regression tests for A02: self-contained Skill notices, anti-drift, and instruction-only individual ZIPs."""
+
+    @staticmethod
+    def _expected_notice_hashes() -> dict[str, str]:
+        return {
+            "LICENSE-TemplateVid.txt": hashlib.sha256((ROOT / "LICENSE").read_bytes()).hexdigest(),
+            "THIRD_PARTY_NOTICES.md": hashlib.sha256((ROOT / "THIRD_PARTY_NOTICES.md").read_bytes()).hexdigest(),
+            "LICENSE-explainer-video.txt": hashlib.sha256((SRC / "LICENSE").read_bytes()).hexdigest(),
+        }
+
+    def _assert_notice_files(self, folder: Path, expected_hashes: dict[str, str]) -> None:
+        for fname, expected_sha in expected_hashes.items():
+            target = folder / fname
+            self.assertTrue(target.is_file(), f"Missing {fname} in {folder}")
+            actual_sha = hashlib.sha256(target.read_bytes()).hexdigest()
+            self.assertEqual(actual_sha, expected_sha, f"Hash mismatch for {fname} in {folder}")
+
+    def _assert_demos_init_with_notices(
+        self,
+        demos_py: Path,
+        work_dir: Path,
+        prefix: str,
+        expected_hashes: dict[str, str],
+    ) -> None:
+        chk = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", str(demos_py), "check"],
+            cwd=str(work_dir),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(chk.returncode, 0, chk.stderr + chk.stdout)
+        self.assertIn("OK 239", chk.stdout)
+
+        for tid, expected_html, expected_json in (
+            ("san-khau-giay", "index.html", "project.json"),
+            ("macbook-3d-showcase", "titan.html", "titan.json"),
+        ):
+            out_dir = work_dir / f"{prefix}-{tid}"
+            res = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-X",
+                    "utf8",
+                    str(demos_py),
+                    "init",
+                    tid,
+                    "--out",
+                    str(out_dir),
+                ],
+                cwd=str(work_dir),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
+            self.assertTrue((out_dir / expected_html).is_file(), f"Missing {expected_html} for {tid}")
+            self.assertTrue((out_dir / expected_json).is_file(), f"Missing {expected_json} for {tid}")
+            self.assertTrue((out_dir / "README.md").is_file(), f"Missing README.md for {tid}")
+            self._assert_notice_files(out_dir, expected_hashes)
+
+    def test_a02_synced_notices_and_anti_drift_enforcement(self) -> None:
+        root_lic = (ROOT / "LICENSE").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+        skill_lic = (SRC / "LICENSE-TemplateVid.txt").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+        self.assertEqual(root_lic, skill_lic)
+
+        root_notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+        skill_notices = (SRC / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+        self.assertEqual(root_notices, skill_notices)
+
+        for marker in ("Bihn29", "Crazy Mei", "Mã nguồn", "Tài sản", "Phông chữ", "Dữ liệu"):
+            self.assertIn(marker, root_notices)
+
+        ev_lic = (SRC / "LICENSE").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+        self.assertIn("Crazy Mei", ev_lic)
+        self.assertEqual((SRC / "demos" / "LICENSE").read_text(encoding="utf-8-sig").replace("\r\n", "\n"), ev_lic)
+        self.assertEqual(
+            (SRC / "scripts" / "core" / "LICENSE").read_text(encoding="utf-8-sig").replace("\r\n", "\n"),
+            ev_lic,
+        )
+
+        # Negative drift tests on an isolated repo copy
+        with tempfile.TemporaryDirectory(prefix="tv-a02-drift-") as tmp_raw:
+            repo = Path(tmp_raw).resolve() / "repo"
+            TestA01RelativePathZipPackaging._copy_clean_repo(repo)
+            pack_dir = repo / "skills" / "templatevid"
+
+            with (
+                mock.patch.object(packs, "ROOT", repo),
+                mock.patch.object(packs, "PACK", pack_dir),
+                mock.patch.object(samples, "ROOT", repo),
+            ):
+                reg = samples.skill_profiles()
+
+                # 1. Drift in LICENSE-TemplateVid.txt must fail packager & installer
+                orig_lic_bytes = (pack_dir / "LICENSE-TemplateVid.txt").read_bytes()
+                (pack_dir / "LICENSE-TemplateVid.txt").write_text(skill_lic + "\nDRIFT\n", encoding="utf-8")
+                with self.assertRaises(ValueError) as ctx_lic:
+                    packs.archive("templatevid", reg, True)
+                self.assertIn("drift", str(ctx_lic.exception).lower())
+                with self.assertRaises(SystemExit) as ctx_inst_lic:
+                    tv_install.validate_source(pack_dir)
+                self.assertIn("lệch", str(ctx_inst_lic.exception).lower())
+                (pack_dir / "LICENSE-TemplateVid.txt").write_bytes(orig_lic_bytes)
+
+                # 2. Drift in THIRD_PARTY_NOTICES.md must fail packager & installer
+                (pack_dir / "THIRD_PARTY_NOTICES.md").write_text(skill_notices + "\nDRIFT\n", encoding="utf-8")
+                with self.assertRaises(ValueError) as ctx_not:
+                    packs.archive("vox-halftone", reg, False)
+                self.assertIn("drift", str(ctx_not.exception).lower())
+                with self.assertRaises(SystemExit) as ctx_inst_not:
+                    tv_install.validate_source(pack_dir)
+                self.assertIn("lệch", str(ctx_inst_not.exception).lower())
+
+    def test_a02_zip_no_duplication_and_single_zip_instruction_only(self) -> None:
+        expected_hashes = self._expected_notice_hashes()
+        reg = samples.skill_profiles()
+
+        # Master ZIP: no duplicate root LICENSE, exact synced notices once each
+        for full in (True, False):
+            _, master_bytes = packs.archive("templatevid", reg, full)
+            packs.validate_public_zip(master_bytes, expect_master=True)
+            with zipfile.ZipFile(io.BytesIO(master_bytes)) as z:
+                names = z.namelist()
+                self.assertEqual(len(names), len(set(names)))
+                self.assertNotIn("templatevid/LICENSE", names)
+                for fname, expected_sha in expected_hashes.items():
+                    self.assertIn(f"templatevid/{fname}", names)
+                    self.assertEqual(
+                        hashlib.sha256(z.read(f"templatevid/{fname}")).hexdigest(),
+                        expected_sha,
+                    )
+
+        # Individual ZIPs: clearly marked instruction-only, carry notices, no scripts/demos, no duplicate LICENSE
+        for key, full, expect_ev_lic in (
+            ("Y9O-YpKYCRE", True, True),
+            ("Y9O-YpKYCRE", False, False),
+            ("vox-halftone", False, True),
+            ("macbook-3d-showcase", False, True),
+        ):
+            name, single_bytes = packs.archive(key, reg, full)
+            packs.validate_public_zip(single_bytes, expect_master=False)
+            prefix = f"{name}/"
+            with zipfile.ZipFile(io.BytesIO(single_bytes)) as z:
+                names = z.namelist()
+                self.assertEqual(len(names), len(set(names)))
+                self.assertIn(prefix + "SKILL.md", names)
+                self.assertIn(prefix + "README.md", names)
+                self.assertIn(prefix + "LICENSE-TemplateVid.txt", names)
+                self.assertIn(prefix + "THIRD_PARTY_NOTICES.md", names)
+                self.assertNotIn(prefix + "LICENSE", names)
+                self.assertFalse(any(n.startswith((prefix + "scripts/", prefix + "demos/")) for n in names))
+                readme_lc = z.read(prefix + "README.md").decode("utf-8-sig").lower()
+                self.assertIn("instruction-only", readme_lc)
+                self.assertIn("chỉ chứa tài liệu hướng dẫn", readme_lc)
+                self.assertEqual(
+                    hashlib.sha256(z.read(prefix + "LICENSE-TemplateVid.txt")).hexdigest(),
+                    expected_hashes["LICENSE-TemplateVid.txt"],
+                )
+                self.assertEqual(
+                    hashlib.sha256(z.read(prefix + "THIRD_PARTY_NOTICES.md")).hexdigest(),
+                    expected_hashes["THIRD_PARTY_NOTICES.md"],
+                )
+                if expect_ev_lic:
+                    self.assertIn(prefix + "LICENSE-explainer-video.txt", names)
+                    self.assertEqual(
+                        hashlib.sha256(z.read(prefix + "LICENSE-explainer-video.txt")).hexdigest(),
+                        expected_hashes["LICENSE-explainer-video.txt"],
+                    )
+
+    def test_a02_install_and_init_from_repo_skill_only_and_master_zip(self) -> None:
+        expected_hashes = self._expected_notice_hashes()
+        with tempfile.TemporaryDirectory(prefix="tv-a02-self-") as tmp_raw:
+            tmp_root = Path(tmp_raw).resolve()
+
+            # 1. From full repo
+            repo_proj = tmp_root / "proj-from-repo"
+            repo_proj.mkdir()
+            r1 = run_installer(repo_proj, installer_path=INSTALLER)
+            self.assertEqual(r1.returncode, 0, r1.stderr + r1.stdout)
+            self._assert_demos_init_with_notices(SRC / "scripts" / "demos.py", repo_proj, "direct-repo", expected_hashes)
+            for plat in (".agents", ".claude"):
+                sdir = repo_proj / plat / "skills" / "templatevid"
+                self._assert_notice_files(sdir, expected_hashes)
+                self._assert_demos_init_with_notices(
+                    sdir / "scripts" / "demos.py", repo_proj, f"repo-{plat.lstrip('.')}", expected_hashes
+                )
+
+            # 2. From skill-only standalone copy (NO outer repo LICENSE / THIRD_PARTY_NOTICES.md)
+            skill_only = tmp_root / "skill-only-drop" / "templatevid"
+            shutil.copytree(
+                SRC,
+                skill_only,
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "node_modules", ".templatevid"),
+            )
+            self.assertFalse((skill_only.parent.parent / "LICENSE").exists())
+            self.assertFalse((skill_only.parent.parent / "THIRD_PARTY_NOTICES.md").exists())
+
+            so_proj = tmp_root / "proj-from-skill-only"
+            so_proj.mkdir()
+            self._assert_demos_init_with_notices(
+                skill_only / "scripts" / "demos.py", so_proj, "direct-skill-only", expected_hashes
+            )
+            r2 = run_installer(so_proj, installer_path=skill_only / "install.py")
+            self.assertEqual(r2.returncode, 0, r2.stderr + r2.stdout)
+            for plat in (".agents", ".claude"):
+                sdir = so_proj / plat / "skills" / "templatevid"
+                self._assert_notice_files(sdir, expected_hashes)
+                self._assert_demos_init_with_notices(
+                    sdir / "scripts" / "demos.py", so_proj, f"skill-only-{plat.lstrip('.')}", expected_hashes
+                )
+
+            # Negative check: missing notice inside skill-only copy fails installer, demos check, and demos init
+            broken_skill = tmp_root / "broken-skill-only" / "templatevid"
+            shutil.copytree(skill_only, broken_skill)
+            (broken_skill / "THIRD_PARTY_NOTICES.md").unlink()
+            broken_proj = tmp_root / "proj-broken"
+            broken_proj.mkdir()
+            r_bad_inst = run_installer(broken_proj, installer_path=broken_skill / "install.py")
+            self.assertNotEqual(r_bad_inst.returncode, 0)
+            r_bad_chk = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(broken_skill / "scripts" / "demos.py"), "check"],
+                cwd=str(broken_proj),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertNotEqual(r_bad_chk.returncode, 0)
+            r_bad_init = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-X",
+                    "utf8",
+                    str(broken_skill / "scripts" / "demos.py"),
+                    "init",
+                    "san-khau-giay",
+                    "--out",
+                    str(broken_proj / "bad-out"),
+                ],
+                cwd=str(broken_proj),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertNotEqual(r_bad_init.returncode, 0)
+            self.assertFalse((broken_proj / "bad-out").exists())
+
+            # 3. From master ZIP extracted
+            reg = samples.skill_profiles()
+            _, master_bytes = packs.archive("templatevid", reg, True)
+            packs.validate_public_zip(master_bytes, expect_master=True)
+            zip_extract = tmp_root / "master-zip-extracted"
+            with zipfile.ZipFile(io.BytesIO(master_bytes)) as z:
+                z.extractall(zip_extract)
+            zip_skill = zip_extract / "templatevid"
+            zip_proj = tmp_root / "proj-from-master-zip"
+            zip_proj.mkdir()
+            self._assert_demos_init_with_notices(
+                zip_skill / "scripts" / "demos.py", zip_proj, "direct-zip", expected_hashes
+            )
+            r3 = run_installer(zip_proj, installer_path=zip_skill / "install.py")
+            self.assertEqual(r3.returncode, 0, r3.stderr + r3.stdout)
+            for plat in (".agents", ".claude"):
+                sdir = zip_proj / plat / "skills" / "templatevid"
+                self._assert_notice_files(sdir, expected_hashes)
+                self._assert_demos_init_with_notices(
+                    sdir / "scripts" / "demos.py", zip_proj, f"zip-{plat.lstrip('.')}", expected_hashes
+                )
+
+    def test_first_time_ux_errors_and_cp1252_stdio(self) -> None:
+        """First-time CLI/installer failures print clean Vietnamese guidance without raw tracebacks."""
+        with tempfile.TemporaryDirectory(prefix="tv-ux-") as td:
+            tmp_root = Path(td)
+
+            # 1. Missing --project directory -> clean message, no Traceback
+            missing_dir = tmp_root / "khong-ton-tai"
+            r_missing = run_installer(missing_dir)
+            self.assertNotEqual(r_missing.returncode, 0)
+            self.assertIn("không tồn tại", r_missing.stderr + r_missing.stdout)
+            self.assertNotIn("Traceback", r_missing.stderr + r_missing.stdout)
+
+            # 2. --project points to a file -> clean message, no Traceback
+            not_a_dir = tmp_root / "la-tep.txt"
+            not_a_dir.write_text("x", encoding="utf-8")
+            r_file = run_installer(not_a_dir)
+            self.assertNotEqual(r_file.returncode, 0)
+            self.assertIn("phải là thư mục", r_file.stderr + r_file.stdout)
+            self.assertNotIn("Traceback", r_file.stderr + r_file.stdout)
+
+            # 3. run.py find works without -X utf8 even when PYTHONIOENCODING=cp1252
+            run_py = SRC / "scripts" / "run.py"
+            env_cp = dict(os.environ)
+            env_cp["PYTHONIOENCODING"] = "cp1252"
+            r_cp = subprocess.run(
+                [sys.executable, "-B", str(run_py), "find", "sân khấu giấy", "--limit", "2"],
+                cwd=str(tmp_root),
+                env=env_cp,
+                capture_output=True,
+            )
+            self.assertEqual(r_cp.returncode, 0, r_cp.stderr.decode("utf-8", "replace"))
+            self.assertIn("san-khau-giay", r_cp.stdout.decode("utf-8", "replace"))
+
+            # 4. run.py check on fresh project fails cleanly with setup guidance and does not pollute .templatevid/
+            fresh_proj = tmp_root / "Dự án mới tinh"
+            fresh_proj.mkdir()
+            r_chk = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(run_py), "check"],
+                cwd=str(fresh_proj),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertNotEqual(r_chk.returncode, 0)
+            self.assertIn("Chưa có thư viện dựng", r_chk.stderr + r_chk.stdout)
+            self.assertIn("setup", r_chk.stderr + r_chk.stdout)
+            self.assertFalse((fresh_proj / ".templatevid").exists())
+
+            # 5. run.py check with missing PATH tools reports clearly and does not create .templatevid/
+            env_no_tools = dict(os.environ)
+            env_no_tools["PATH"] = str(Path(sys.executable).parent)
+            r_deps = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(run_py), "check"],
+                cwd=str(fresh_proj),
+                env=env_no_tools,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertNotEqual(r_deps.returncode, 0)
+            self.assertIn("Cần bổ sung", r_deps.stderr + r_deps.stdout)
+            self.assertFalse((fresh_proj / ".templatevid").exists())
+
+            # 6. run.py setup offline with empty cache fails cleanly without Python Traceback
+            env_off = dict(os.environ)
+            env_off["npm_config_offline"] = "true"
+            r_off = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(run_py), "setup"],
+                cwd=str(fresh_proj),
+                env=env_off,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertNotEqual(r_off.returncode, 0)
+            combined_off = r_off.stderr + r_off.stdout
+            self.assertIn("npm ci", combined_off)
+            self.assertNotIn("Traceback", combined_off)
 
 
 if __name__ == "__main__":

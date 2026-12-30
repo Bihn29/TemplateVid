@@ -1,0 +1,34 @@
+name: MCP Matrix (Manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mcp-plugin-tests:
+    name: MCP & Plugin Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check MCP launcher syntax
+        run: node --check skills/templatevid/scripts/mcp_launcher.cjs
+
+      - name: Run MCP and plugin tests
+        run: python -B -X utf8 -m unittest -v skills/test_mcp.py skills/test_plugins_mcp.py

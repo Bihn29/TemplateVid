@@ -4,7 +4,8 @@
 
 <p align="center">
   <a href="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml"><img src="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml/badge.svg" alt="CI Status"></a>
-  <a href="https://bihn29.github.io/TemplateVid/"><img src="https://img.shields.io/badge/Live_Gallery-239_Styles-1f4fd6?style=flat-square" alt="Live Gallery 239 Styles"></a>
+  <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Version-v1.0.0-0f766e?style=flat-square" alt="Version v1.0.0"></a>
+  <a href="https://bihn29.github.io/TemplateVid/"><img src="https://img.shields.io/badge/Live_Gallery-239_Styles_%C2%B7_135_Demos-1f4fd6?style=flat-square" alt="Live Gallery 239 Styles · 135 Demos"></a>
   <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Render-Canvas_%2B_Three.js-d9381e?style=flat-square" alt="Canvas and Three.js"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License"></a>
 </p>
@@ -18,7 +19,7 @@
   <a href="#faq">FAQ</a>
 </p>
 
-**TemplateVid** biến một câu nhắc thành video MP4 ngay trong các AI Agent có khả năng đọc Skill và chạy mã (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). Thư viện gồm **239 hồ sơ phong cách** — trong đó **135 mẫu đã có demo độc lập chạy ngay** (133 mẫu MIT từ `explainer-video` kèm đủ 12 module runtime + `.glb`, cộng 2 demo gốc TemplateVid `san-khau-giay` & `sach-giay-bat-3d`, giữ `pending_review`) và **104 mẫu theo chủ đề tiếng Việt** đang phát triển demo — chạy cục bộ bằng Canvas/Three.js + FFmpeg với **$0 chi phí API tạo video**.
+**TemplateVid** biến một câu nhắc thành video MP4 ngay trong các AI Agent có khả năng đọc Skill và chạy mã (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). Thư viện gồm **239 hồ sơ phong cách** — trong đó **135 mẫu đã có demo độc lập chạy ngay** (133 mẫu kế thừa MIT từ `explainer-video` kèm đủ 12 module runtime + `.glb`, cộng 2 demo gốc TemplateVid `san-khau-giay` & `sach-giay-bat-3d`; kiểm tra kỹ thuật: `135` `standalone_verified`, `0` `standalone_unreviewed`; duyệt thủ công: `0` `approved`, `135` `pending_review`) và **104 mẫu theo chủ đề tiếng Việt** đang phát triển demo — chạy cục bộ bằng Canvas/Three.js + FFmpeg với **$0 chi phí API tạo video**.
 
 <p align="center">
   <a href="https://bihn29.github.io/TemplateVid/"><b>▶ Duyệt trực tuyến 239 phong cách &amp; sao chép lệnh ↗</b></a> &nbsp;·&nbsp;
@@ -78,39 +79,85 @@ Các bản xem trước dưới đây được kết xuất trực tiếp bằng
 
 ## Bắt đầu nhanh
 
-### Cách 1: Cài trực tiếp bằng trợ lý lập trình
+### 1. Cài vào dự án (không sửa cấu hình toàn máy)
 
-Gửi câu sau cho AI có thể dùng Git và chạy Python trong thư mục làm việc của bạn:
+- **Từ gói ZIP tổng [`templatevid-full.zip`](https://github.com/Bihn29/TemplateVid/releases) (khuyên dùng cho người mới):**
+  Giải nén tạo thư mục `templatevid/` chứa `templatevid/install.py`. Mở terminal tại **thư mục dự án đích** và chạy (thay `<thư-mục-giải-nén>` bằng đường dẫn thật, giữ nguyên dấu ngoặc kép):
+  ```sh
+  # Windows (Python 3.10+)
+  python -B -X utf8 "<thư-mục-giải-nén>/templatevid/install.py" --project .
+
+  # macOS / Linux (Python 3.10+)
+  python3 -B -X utf8 "<thư-mục-giải-nén>/templatevid/install.py" --project .
+  ```
+  *(Trên Windows, nếu giải nén `templatevid/` ngay bên trong thư mục dự án đích, bạn cũng có thể nhấp đúp `templatevid\Cai-TemplateVid.cmd`.)*
+
+- **Từ bản clone kho Git (`skills/templatevid/install.py`):**
+  Mở terminal tại **thư mục dự án đích** (hoặc gốc bản clone) và chạy:
+  ```sh
+  # Windows (Python 3.10+)
+  python -B -X utf8 "<thư-mục-clone>/skills/templatevid/install.py" --project .
+
+  # macOS / Linux (Python 3.10+)
+  python3 -B -X utf8 "<thư-mục-clone>/skills/templatevid/install.py" --project .
+  ```
+  *(Trong thư mục gốc bản clone trên Windows, có thể nhấp đúp `Cai-TemplateVid.cmd` để cài trực tiếp vào chính thư mục đó.)*
+
+- **Hoặc nhờ AI Agent cài từ bản clone:**
+  ```text
+  Hãy cài https://github.com/Bihn29/TemplateVid vào dự án hiện tại bằng
+  python -B -X utf8 "<thư-mục-clone>/skills/templatevid/install.py" --project .
+  rồi kiểm tra cài đặt đã sẵn sàng để tôi mở phiên mới gọi $templatevid hoặc /templatevid.
+  Hỏi tôi trước khi tải thêm môi trường dựng.
+  ```
+
+Trình cài chỉ ghi vào `.agents/skills/templatevid` và `.claude/skills/templatevid` của dự án đích (kiểm tra SHA-256, bảo vệ tệp tùy chỉnh, tự sao lưu trong `.templatevid/backups/` và rollback an toàn).
+
+### 2. Gọi trong chat AI hoặc CLI — Chat vs CLI (tại thư mục dự án đích)
+
+Mở lại đúng thư mục dự án trong **Codex** (`$templatevid`), **Claude Code** (`/templatevid`), **Antigravity** hoặc **Cursor** (phiên mới) rồi gửi trong **chat**:
 
 ```text
-Hãy cài https://github.com/Bihn29/TemplateVid vào dự án hiện tại bằng
-python -B skills/templatevid/install.py --project .
-rồi kiểm tra cài đặt đã sẵn sàng để tôi mở phiên mới gọi $templatevid hoặc /templatevid.
-Hỏi tôi trước khi tải thêm môi trường dựng.
-```
+# 1) Gọi trống — hỏi đúng 1 câu, không dựng bừa
+$templatevid
 
-### Cách 2: Cài thủ công vào dự án
-
-1. Clone kho Git hoặc tải gói `templatevid-full.zip` từ [GitHub Releases](https://github.com/Bihn29/TemplateVid/releases), sau đó mở thư mục gốc:
-   - **Windows** (Python 3.10+): nhấp đúp **`Cai-TemplateVid.cmd`**.
-   - **macOS / Linux**: chạy `python3 skills/templatevid/install.py`.
-
-   Trình cài chỉ tạo bản cục bộ trong `.agents/skills` và `.claude/skills` của dự án (có kiểm tra SHA-256, bảo toàn tệp chỉnh sửa riêng và rollback an toàn), không thay đổi cấu hình tài khoản người dùng.
-
-2. Mở lại đúng thư mục dự án trong **Codex**, **Claude Code**, **Antigravity** hoặc **Cursor**, tạo phiên mới rồi gửi yêu cầu:
-
-```text
+# 2) Câu tự nhiên — AI chọn phong cách phù hợp và dựng
 $templatevid Làm video 30 giây giải thích cách hoạt động của đồng hồ cát.
+
+# 3) Chỉ tìm mẫu (tối đa 3 gợi ý có ID, trạng thái demo & lệnh sao chép — không dựng)
+$templatevid find kể chuyện dân gian Việt Nam bằng sân khấu giấy
+# Trả lời tiếp: "chọn mẫu 2" để khóa gợi ý thứ 2
+
+# 4) Khóa đúng ID + duyệt 2 bước (sai ID sẽ từ chối, không tự đoán)
+$templatevid --template san-khau-giay --aspect 9:16 --review Kể truyện Quạ và bình nước trong 20 giây.
 ```
 
-```text
-$templatevid --template san-khau-giay --review Kể truyện Quạ và bình nước trong 20 giây.
+Các lệnh **CLI sao chép chạy ngay** từ thư mục dự án đích (thay `python` bằng `python3` trên macOS/Linux; thêm `--json` cho lệnh `find` nếu cần xuất JSON):
+
+```sh
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py find "kể chuyện dân gian Việt Nam bằng sân khấu giấy" --limit 3
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py find san-khau-giay --exact
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py check
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py setup
 ```
 
-> [!TIP]
-> - **Claude Code:** thay `$templatevid` bằng `/templatevid`.
-> - **Antigravity:** yêu cầu *"Dùng Skill templatevid"* kèm nội dung cần làm.
-> - **Tự chọn & duyệt trước:** bỏ qua `--template` để AI tự chọn phong cách phù hợp; thêm `--review` để dừng lại duyệt kịch bản và khung mẫu trước khi xuất phim hoàn chỉnh.
+### 3. ZIP tổng vs Gói ZIP lẻ
+
+Tải tại [GitHub Releases](https://github.com/Bihn29/TemplateVid/releases) (hoặc xuất cục bộ từ `app/library.py`):
+
+| Gói tải về | Bao gồm gì? | Dùng khi nào? |
+| :--- | :--- | :--- |
+| **ZIP tổng (`templatevid-full.zip`)** | Đủ 239 hồ sơ, 135 demo độc lập + `.glb`, mã dựng (`scripts/`), `install.py`, MCP và đầy đủ giấy phép. | **Khuyên dùng** cho người mới muốn cài Skill và xuất MP4 cục bộ. |
+| **Gói ZIP lẻ (từng mẫu)** | **Chỉ hướng dẫn (`instruction-only`)**: `SKILL.md`, tài liệu tham chiếu liên quan, `README.md` và giấy phép; **không** có `scripts/`, `demos/` hay `install.py`. | Chỉ cần đọc/chép hướng dẫn phong cách vào chat hoặc dự án có sẵn công cụ dựng. |
+
+### 4. Môi trường, quyền riêng tư, chi phí & xử lý lỗi nhanh
+
+- **Yêu cầu môi trường:** AI Agent có quyền tạo tệp và chạy lệnh (chat chỉ xử lý văn bản không tự xuất phim). 239 hồ sơ hướng dẫn AI viết cảnh Canvas/Three.js. Máy cần **Python 3.10+**, **Node.js 18+** (kèm `npm`), **FFmpeg** và **FFprobe** trên `PATH` (không cần HyperFrames). Lệnh `setup` cài Three.js + Playwright Core từ `package-lock.json` (`--ignore-scripts`) và Chromium (chỉ khi thiếu Chrome/Edge) vào `.templatevid/` của dự án.
+- **Quyền riêng tư & chi phí:** Tìm mẫu, storyboard, kiểm tra bố cục và dựng MP4 chạy **cục bộ 100%**, chi phí API tạo video là **$0** (gói AI Agent hoặc dịch vụ giọng đọc ngoài nếu bạn chọn sẽ tính phí riêng). Kịch bản **không** tự gửi ra ngoài (kể cả Edge TTS tùy chọn). Trong kho TemplateVid, `.gitignore` loại trừ `work/`, `outputs/`, `video-mau/`, `.templatevid/`, `.agents/`, `.claude/` và bộ đóng gói chặn dữ liệu riêng khỏi gói ZIP công khai; **dự án đích cần tự cấu hình `.gitignore` theo nhu cầu của mình**.
+- **Xử lý lỗi lần đầu:**
+  - *Thiếu `node` / `npm` / `ffmpeg` / `ffprobe`:* cài đủ công cụ trên `PATH`, mở lại terminal rồi chạy lại `run.py check`.
+  - *Chưa có thư viện dựng / `setup` lỗi mạng:* chạy `run.py setup` khi có mạng (chỉ 1 lần cho mỗi dự án).
+  - *Báo sai ID hoặc xung đột cập nhật:* dùng `find` lấy đúng ID (hệ thống không tự đoán thay); khi cập nhật gặp tệp tự sửa, trình cài dừng an toàn để bảo vệ dữ liệu — chỉ dùng `--force` sau khi đã kiểm tra bản sao lưu trong `.templatevid/backups/`.
 
 ---
 
@@ -119,30 +166,23 @@ $templatevid --template san-khau-giay --review Kể truyện Quạ và bình nư
 - **Trực tuyến (không cần cài):** mở **[https://bihn29.github.io/TemplateVid/](https://bihn29.github.io/TemplateVid/)** để lọc 239 phong cách không dấu theo nhóm hoặc trạng thái demo, **chạy thử trực tiếp 135 demo thật (`16:9` / `9:16`) ngay trong modal chi tiết**, chọn đúng cú pháp cho **Codex / Claude Code / Antigravity / Cursor** và sao chép liên kết mẫu.
 - **Trên máy:** mở **`app/Mo-TemplateVid.pyw`** trên Windows hoặc chạy `python3 app/library.py` để duyệt cục bộ, lưu mẫu yêu thích, tải gói Skill ZIP hoặc nhập video tham chiếu riêng (tệp nhập chỉ lưu trên máy, không đưa lên Git).
 
----
-
-## Yêu cầu để xuất MP4
-
-- **AI Agent:** cần tác nhân có quyền tạo tệp và chạy mã (chat chỉ xử lý văn bản không tự xuất phim). 239 hồ sơ hướng dẫn AI viết cảnh bằng Canvas hoặc Three.js (ví dụ laptop có sẵn mã 3D, các chủ đề khác AI sẽ tự tạo hình và chuyển động).
-- **Công cụ trên máy:** **Python 3.10+**, **Node.js 18+** (kèm `npm`), **FFmpeg** và **FFprobe** trên `PATH`. Không cần cài HyperFrames.
-- **Lần đầu chạy:** lệnh `setup` tự chuẩn bị Three.js, Playwright Core và Chromium (nếu máy thiếu Chrome/Edge) vào `.templatevid/` bằng `package-lock.json` (`--ignore-scripts`) để dùng lại cho các lần sau.
-
 <details>
-<summary><strong>Lệnh dựng mẫu (Titan) &amp; hướng dẫn giọng đọc</strong></summary>
+<summary><strong>Lệnh CLI mẫu (dựng Titan, tìm mẫu, khởi tạo demo) &amp; giọng đọc</strong></summary>
 
 ```sh
-python -B skills/templatevid/scripts/run.py setup
-python -B skills/templatevid/scripts/run.py check
-python -B skills/templatevid/scripts/run.py find "san khau giay"
-python -B skills/templatevid/scripts/demos.py list --status standalone_verified --limit 10
-python -B skills/templatevid/scripts/demos.py init vox-halftone --out outputs/my-vox
-python -B skills/templatevid/scripts/run.py review skills/templatevid/scripts/examples/titan.json
-python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/examples/titan.json
+python -B -X utf8 skills/templatevid/scripts/run.py setup
+python -B -X utf8 skills/templatevid/scripts/run.py check
+python -B -X utf8 skills/templatevid/scripts/run.py find "kể chuyện dân gian Việt Nam bằng sân khấu giấy" --limit 3 --json
+python -B -X utf8 skills/templatevid/scripts/run.py find san-khau-giay --exact
+python -B -X utf8 skills/templatevid/scripts/demos.py list --status standalone_verified --limit 10
+python -B -X utf8 skills/templatevid/scripts/demos.py init vox-halftone --out outputs/my-vox
+python -B -X utf8 skills/templatevid/scripts/run.py review skills/templatevid/scripts/examples/titan.json
+python -B -X utf8 skills/templatevid/scripts/run.py render skills/templatevid/scripts/examples/titan.json
 ```
 
 - Ví dụ `titan.json` xuất hình và phụ đề (không kèm thu âm) vào `outputs/titan`. Khi chạy lại, truyền `--out <thư mục mới>` để giữ nguyên bản cũ.
 - Xem thêm [hướng dẫn dựng chi tiết](skills/templatevid/scripts/RENDER.md).
-- Dùng giọng của AI hoặc bản thu WAV/MP3. Nếu muốn, chọn [Edge TTS](skills/templatevid/SKILL.md#giọng-đọc-dùng-trong-video) để lấy mốc từng từ. Dịch vụ này gửi lời đọc tới Microsoft khi bạn cho phép.
+- Dùng giọng của AI hoặc bản thu WAV/MP3. Nếu muốn, chọn [Edge TTS](skills/templatevid/SKILL.md#giọng-đọc-dùng-trong-video) để lấy mốc từng từ. Dịch vụ này chỉ gửi lời đọc tới Microsoft khi bạn cho phép.
 
 </details>
 
@@ -156,7 +196,7 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 | **Claude Code** | Marketplace: `/plugin marketplace add Bihn29/TemplateVid` rồi `/plugin install templatevid@bihn29-templatevid`; hoặc chạy `claude --plugin-dir .` trong bản clone sạch (chỉ cần một cách). |
 | **Codex / Skills CLI** | Cài một dòng: `npx skills add Bihn29/TemplateVid` hoặc chạy `python -B skills/templatevid/install.py --project .` từ bản clone. |
 | **Cursor** | Kho có sẵn manifest tại `.cursor-plugin/plugin.json`, hoặc yêu cầu đọc trực tiếp `skills/templatevid/SKILL.md`. |
-| **MCP & Studio App** | Cấu hình stdio với lệnh `python` (hoặc `python3`), tham số `-B`, `-X`, `utf8` và đường dẫn tuyệt đối tới `skills/templatevid/scripts/mcp_server.py`. Cung cấp **4 công cụ chỉ đọc** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) kèm giao diện **TemplateVid Studio** (`ui://templatevid/studio.html`) cho Antigravity. |
+| **MCP & Studio App** | Mặc định chạy qua launcher đa nền tảng `node <abs-path>/skills/templatevid/scripts/mcp_launcher.cjs` (cần **Node.js 18+**, tự dò **Python 3.10+** qua `python3` / `python` / `py -3`, hỗ trợ `TEMPLATEVID_PYTHON` hoặc `--python "<đường dẫn>"` có dấu cách/Unicode). Nếu không dùng Node, vẫn giữ lệnh Python trực tiếp: `python3 -B -X utf8 <abs-path>/skills/templatevid/scripts/mcp_server.py` (hoặc `python` trên Windows). Cung cấp **4 công cụ chỉ đọc** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) kèm giao diện **TemplateVid Studio** (`ui://templatevid/studio.html`) cho Antigravity. |
 
 ---
 
@@ -195,7 +235,7 @@ Không bắt buộc. Bạn chỉ cần chọn mã mẫu và nêu nội dung; AI 
 <details>
 <summary><b>Dữ liệu cá nhân và video tham chiếu của tôi có bị đưa lên Git hoặc gói ZIP?</b></summary>
 
-Không. `work/`, `outputs/`, `video-mau/`, `ui/`, `.templatevid/`, `.agents/`, `.claude/` đều nằm trong `.gitignore`. Bộ đóng gói `app/packs.py` và `skills/build_site.py` kiểm duyệt allowlist và chặn dữ liệu cục bộ, khóa bí mật và âm thanh/video cá nhân nhúng dạng data URI.
+Không. Trong kho TemplateVid, `work/`, `outputs/`, `video-mau/`, `ui/`, `.templatevid/`, `.agents/`, `.claude/` đều nằm trong `.gitignore` của kho, còn bộ đóng gói `app/packs.py` và `skills/build_site.py` kiểm duyệt allowlist và chặn dữ liệu cục bộ, khóa bí mật và âm thanh/video cá nhân nhúng dạng data URI. Khi cài sang dự án đích khác, bạn cần tự thêm các thư mục này vào `.gitignore` của dự án đó nếu muốn loại trừ khỏi Git.
 
 </details>
 

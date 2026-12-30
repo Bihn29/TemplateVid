@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -40,19 +41,32 @@ def _validate_manifest_set(repo_root: Path) -> list[str]:
         if label == "mcp_config.json":
             srv = ((doc.get("mcpServers") or {}).get("templatevid")) or {}
             args = srv.get("args") or []
-            if srv.get("command") not in ("python", "python3"):
-                errors.append(f"{label}: invalid MCP command {srv.get('command')!r}")
-            if not any(isinstance(a, str) and a.endswith("/skills/templatevid/scripts/mcp_server.py") for a in args):
-                errors.append(f"{label}: missing mcp_server.py path in args")
+            if srv.get("command") != "node":
+                errors.append(f"{label}: expected cross-platform command='node', got {srv.get('command')!r}")
+            if not any(isinstance(a, str) and a.endswith("/skills/templatevid/scripts/mcp_launcher.cjs") for a in args):
+                errors.append(f"{label}: missing mcp_launcher.cjs path in args")
+            if not (repo_root / "skills" / "templatevid" / "scripts" / "mcp_launcher.cjs").is_file():
+                errors.append(f"{label}: target mcp_launcher.cjs does not exist")
             if not (repo_root / "skills" / "templatevid" / "scripts" / "mcp_server.py").is_file():
                 errors.append(f"{label}: target mcp_server.py does not exist")
         elif label == ".claude-plugin/marketplace.json":
             plugins = doc.get("plugins")
-            if not isinstance(plugins, list) or not any(
-                isinstance(p, dict) and p.get("name") == "templatevid" and p.get("source") == "./"
-                for p in plugins
-            ):
+            tv_entry = next(
+                (
+                    p
+                    for p in (plugins or [])
+                    if isinstance(p, dict) and p.get("name") == "templatevid" and p.get("source") == "./"
+                ),
+                None,
+            ) if isinstance(plugins, list) else None
+            if tv_entry is None:
                 errors.append(f"{label}: missing templatevid plugin entry with source './'")
+            else:
+                ver = tv_entry.get("version")
+                if not isinstance(ver, str) or not ver.strip():
+                    errors.append(f"{label}: missing version on templatevid plugin entry")
+                else:
+                    versions[label] = ver.strip()
         else:
             if doc.get("name") != "templatevid":
                 errors.append(f"{label}: expected name='templatevid', got {doc.get('name')!r}")
@@ -70,8 +84,12 @@ def _validate_manifest_set(repo_root: Path) -> list[str]:
                     errors.append(f"{label}: expected skills='./skills/', got {doc.get('skills')!r}")
                 srv = ((doc.get("mcpServers") or {}).get("templatevid")) or {}
                 args = srv.get("args") or []
-                if not any(isinstance(a, str) and "${CLAUDE_PLUGIN_ROOT}/skills/templatevid/scripts/mcp_server.py" in a for a in args):
-                    errors.append(f"{label}: missing CLAUDE_PLUGIN_ROOT mcp_server.py path")
+                if srv.get("command") != "node":
+                    errors.append(f"{label}: expected cross-platform command='node', got {srv.get('command')!r}")
+                if not any(isinstance(a, str) and "${CLAUDE_PLUGIN_ROOT}/skills/templatevid/scripts/mcp_launcher.cjs" in a for a in args):
+                    errors.append(f"{label}: missing CLAUDE_PLUGIN_ROOT mcp_launcher.cjs path")
+                if not (repo_root / "skills" / "templatevid" / "scripts" / "mcp_launcher.cjs").is_file():
+                    errors.append(f"{label}: target mcp_launcher.cjs does not exist")
                 if not (repo_root / "skills" / "templatevid" / "scripts" / "mcp_server.py").is_file():
                     errors.append(f"{label}: target mcp_server.py does not exist")
             if label == ".cursor-plugin/plugin.json":
@@ -126,6 +144,7 @@ class TestPluginsAndTempInstallMCP(unittest.TestCase):
             for platform in (".agents", ".claude"):
                 sdir = proj / platform / "skills" / "templatevid"
                 self.assertTrue((sdir / "scripts" / "qa.py").is_file())
+                self.assertTrue((sdir / "scripts" / "mcp_launcher.cjs").is_file())
                 self.assertEqual(len(list((sdir / "styles").glob("*.json"))), 239)
                 self.assertEqual(len(list((sdir / "references").glob("*.md"))), 239)
 
@@ -136,43 +155,51 @@ class TestPluginsAndTempInstallMCP(unittest.TestCase):
                 ).decode("utf-8")
                 self.assertIn("san-khau-giay", out)
 
-                # MCP stdio handshake + search + get_template
-                proc = subprocess.Popen(
+                # MCP stdio handshake + search + get_template via both direct Python and cross-platform Node launcher
+                launch_cmds = [
                     [sys.executable, "-B", "-X", "utf8", str(sdir / "scripts" / "mcp_server.py")],
-                    cwd=proj,
-                    stdin=subprocess.PIPE,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE,
-                )
-                assert proc.stdin and proc.stdout and proc.stderr
-                try:
-                    def rpc(rid: int, method: str, params: dict) -> dict:
-                        proc.stdin.write((json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params}, ensure_ascii=False) + "\n").encode("utf-8"))
-                        proc.stdin.flush()
-                        return json.loads(proc.stdout.readline().decode("utf-8"))
+                ]
+                node_bin = shutil.which("node")
+                if node_bin:
+                    launch_cmds.append([node_bin, str(sdir / "scripts" / "mcp_launcher.cjs")])
 
-                    r_init = rpc(1, "initialize", {"protocolVersion": "2024-11-05", "capabilities": {}})
-                    r_tools = rpc(2, "tools/list", {})
-                    r_search = rpc(3, "tools/call", {"name": "search_templates", "arguments": {"query": "bds do thi", "limit": 3}})
-                    r_get = rpc(4, "tools/call", {"name": "get_template", "arguments": {"id": "san-khau-giay"}})
-                finally:
-                    proc.stdin.close()
-                    err = proc.stderr.read().decode("utf-8", errors="replace")
-                    rc = proc.wait(timeout=5)
-                    proc.stdout.close()
-                    proc.stderr.close()
+                for cmd in launch_cmds:
+                    proc = subprocess.Popen(
+                        cmd,
+                        cwd=proj,
+                        stdin=subprocess.PIPE,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE,
+                    )
+                    assert proc.stdin and proc.stdout and proc.stderr
+                    try:
+                        def rpc(rid: int, method: str, params: dict) -> dict:
+                            proc.stdin.write((json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params}, ensure_ascii=False) + "\n").encode("utf-8"))
+                            proc.stdin.flush()
+                            return json.loads(proc.stdout.readline().decode("utf-8"))
 
-                self.assertEqual(rc, 0, err)
-                self.assertEqual(err, "")
-                self.assertEqual(r_init["result"]["serverInfo"]["name"], "templatevid")
-                self.assertEqual(
-                    [t["name"] for t in r_tools["result"]["tools"]],
-                    ["search_templates", "get_template", "list_demos", "open_templatevid_studio"],
-                )
-                self.assertEqual(json.loads(r_search["result"]["content"][0]["text"])["results"][0]["id"], "bds-do-thi-toi")
-                tpl = json.loads(r_get["result"]["content"][0]["text"])
-                self.assertEqual(tpl["style"]["duration"], 30)
-                self.assertEqual(tpl["style"]["referenceDuration"], 69.37)
+                        r_init = rpc(1, "initialize", {"protocolVersion": "2024-11-05", "capabilities": {}})
+                        r_tools = rpc(2, "tools/list", {})
+                        r_search = rpc(3, "tools/call", {"name": "search_templates", "arguments": {"query": "bds do thi", "limit": 3}})
+                        r_get = rpc(4, "tools/call", {"name": "get_template", "arguments": {"id": "san-khau-giay"}})
+                    finally:
+                        proc.stdin.close()
+                        err = proc.stderr.read().decode("utf-8", errors="replace")
+                        rc = proc.wait(timeout=5)
+                        proc.stdout.close()
+                        proc.stderr.close()
+
+                    self.assertEqual(rc, 0, f"cmd={cmd} stderr={err}")
+                    self.assertEqual(err, "", f"cmd={cmd} unexpected stderr={err}")
+                    self.assertEqual(r_init["result"]["serverInfo"]["name"], "templatevid")
+                    self.assertEqual(
+                        [t["name"] for t in r_tools["result"]["tools"]],
+                        ["search_templates", "get_template", "list_demos", "open_templatevid_studio"],
+                    )
+                    self.assertEqual(json.loads(r_search["result"]["content"][0]["text"])["results"][0]["id"], "bds-do-thi-toi")
+                    tpl = json.loads(r_get["result"]["content"][0]["text"])
+                    self.assertEqual(tpl["style"]["duration"], 30)
+                    self.assertEqual(tpl["style"]["referenceDuration"], 69.37)
 
 
 if __name__ == "__main__":

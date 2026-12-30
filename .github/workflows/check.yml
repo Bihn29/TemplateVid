@@ -4,67 +4,44 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      include_macos:
+        description: "Also run the full verification suite on macos-latest"
+        required: false
+        type: boolean
+        default: true
+      render_all_os:
+        description: "Also run lockfile setup and offline render fixtures on Windows/macOS"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Verify (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+  verify-linux:
+    name: Verify (ubuntu-latest + render)
+    uses: ./.github/workflows/_verify.yml
+    with:
+      os: ubuntu-latest
+      with_render: true
+      with_site: true
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+  verify-windows:
+    name: Verify (windows-latest)
+    uses: ./.github/workflows/_verify.yml
+    with:
+      os: windows-latest
+      with_render: ${{ github.event_name == 'workflow_dispatch' && inputs.render_all_os }}
+      with_site: true
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Ensure FFmpeg on Linux
-        if: runner.os == 'Linux'
-        run: command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
-
-      - name: Ensure FFmpeg on Windows
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
-            choco install ffmpeg -y --no-progress
-          }
-
-      - name: Check core files are tracked in Git (clean-clone guard)
-        run: |
-          python -B -X utf8 -c "import subprocess, json; tracked = set(subprocess.check_output(['git','ls-files']).decode('utf-8').splitlines()); req = ['package.json','plugin.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.cursor-plugin/plugin.json','skills/templatevid/demos.json','skills/templatevid/demos/LICENSE','skills/templatevid/guides/dao-dien.md','skills/templatevid/guides/hook-tieng-viet.md','skills/templatevid/guides/demo-doc-lap-va-kiem-ke.md','skills/templatevid/scripts/demos.py','skills/templatevid/scripts/subtitles.py','skills/templatevid/scripts/storyboard.py','skills/templatevid/scripts/thumbnail.py','skills/templatevid/scripts/narrate_edge.py','skills/templatevid/scripts/core/runtime/reflow.js','skills/templatevid/scripts/core/runtime/cinema.js','skills/templatevid/scripts/core/runtime/cinema-fx.js','skills/templatevid/scripts/core/runtime/glb-loader.js','skills/templatevid/scripts/core/runtime/primitives.js','skills/templatevid/scripts/core/runtime/shaders.js','skills/templatevid/scripts/core/runtime/sketch-fx.js']; missing = [p for p in req if p not in tracked]; assert not missing, f'Untracked required files: {missing}'; [json.load(open(p, encoding='utf-8-sig')) for p in req[:5]]; print('Clean-clone tracking OK:', len(req), 'core files')"
-
-      - name: Check catalog and public ZIP integrity
-        run: python -B -X utf8 skills/check.py
-
-      - name: Run Python unit and integration tests
-        run: python -B -X utf8 -m unittest -v skills/test_validate_styles.py skills/test_qa.py skills/test_plugins_mcp.py skills/test_mcp.py skills/test_audio.py skills/test_install.py skills/test_edge_voice.py skills/test_p1_subtitles.py skills/test_p1_audio_loudnorm.py skills/test_p1_storyboard_thumb.py skills/test_p2_demos.py skills/test_p2_audio_thumb_pack.py
-
-      - name: Render real offline MP4 fixture (Linux)
-        if: runner.os == 'Linux'
-        run: |
-          python -B -X utf8 skills/templatevid/scripts/run.py setup
-          python -B -X utf8 -m unittest -v skills/test_render_pipeline.py skills/test_p1_e2e_render.py
-
-      - name: Check JavaScript syntax and layout tests
-        run: |
-          node --check app/ui/app.js
-          node --check docs/site.js
-          node --check skills/templatevid/scripts/render.cjs
-          node --check skills/templatevid/scripts/layout.cjs
-          node --check skills/templatevid/scripts/core/runtime/reflow.js
-          node --test skills/templatevid/scripts/layout.test.cjs skills/templatevid/scripts/reflow.test.cjs
-
-      - name: Verify public gallery build
-        run: python -B -X utf8 skills/build_site.py
+  verify-macos:
+    name: Verify (macos-latest)
+    if: github.event_name == 'workflow_dispatch' && inputs.include_macos
+    uses: ./.github/workflows/_verify.yml
+    with:
+      os: macos-latest
+      with_render: ${{ inputs.render_all_os }}
+      with_site: true

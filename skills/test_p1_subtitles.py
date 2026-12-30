@@ -44,6 +44,17 @@ class TestP1Subtitles(unittest.TestCase):
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp, ignore_errors=True)
 
+    def test_sentence_breaks_keep_short_sentences_and_word_times(self):
+        text = "Giữa đêm mưa, ai đã thắp đèn trên sông? Ai vậy? Kiến con chèo theo vệt sáng ấy về nhà."
+        words = [dict(word=w, start=i, end=i + 0.8) for i, w in enumerate(text.split())]
+        track = tv_sub.build_subtitle_track(dict(seconds=25, words=words, subtitles={"maxWordsPerCue": 8}))
+        cues = track["cues"]
+        self.assertEqual([c["plainText"] for c in cues],
+                         ["Giữa đêm mưa,", "ai đã thắp đèn trên sông?", "Ai vậy?",
+                          "Kiến con chèo theo vệt", "sáng ấy về nhà."])
+        self.assertEqual([(c["start"], c["end"]) for c in cues],
+                         [(0, 2.8), (3, 8.8), (9, 10.8), (11, 15.8), (16, 19.8)])
+
     def test_real_timestamps_inline_relative_with_voice_span_and_export(self) -> None:
         job = {
             "seconds": 4.0,

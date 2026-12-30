@@ -15,9 +15,10 @@ TemplateVid **không giả 239 demo dựng sẵn**. Mọi mẫu phải được 
 | `shared_preview` | `false` | `not_applicable` | `pending_review` hoặc `not_applicable` | Chỉ có bản xem trước HTML trình duyệt dùng chung (ví dụ `demo.html`), chưa có nguồn `project.json` + `film.html` độc lập. |
 | `missing` | `false` | `none` | `not_applicable` | Mới có hồ sơ phong cách (`styles/` + `references/`), chưa có demo độc lập. |
 
-Hiện trạng sau khi chuyển đủ 133 demo gốc `explainer-video` (MIT, giữ ghi công) và dựng 2 demo độc lập đầu tiên nhóm `vidai`:
-- **135 `standalone_verified`:** 132 demo gốc `explainer-video` trong `demos/<id>/` (kèm `demos/LICENSE` và `demos/glb-3d-showcase/assets/orbital-relay.glb`), 1 pilot `macbook-3d-showcase` (`scripts/examples/titan.html` + `scripts/examples/titan.json`), và **2 demo `vidai` gốc TemplateVid** (`san-khau-giay` Canvas 2D + `sach-giay-bat-3d` Three.js 3D); tất cả giữ **`approvalStatus: "pending_review"`** — dừng chờ nghiệm thu từng video.
-- **0 `standalone_unreviewed`.**
+Hiện trạng đồng bộ từ `demos.json` (tách riêng kiểm tra kỹ thuật và duyệt thủ công):
+- **135 demo độc lập** (132 demo gốc `explainer-video` trong `demos/<id>/` kèm `demos/LICENSE` và `demos/glb-3d-showcase/assets/orbital-relay.glb`, 1 pilot `macbook-3d-showcase` tại `scripts/examples/titan.html` + `scripts/examples/titan.json`, và **2 demo `vidai` gốc TemplateVid** `san-khau-giay`, `sach-giay-bat-3d`):
+  - Kiểm tra kỹ thuật: **135 `standalone_verified`**, **0 `standalone_unreviewed`**.
+  - Duyệt thủ công (`approvalStatus` trên demo độc lập): **0 `approved`**, **135 `pending_review`**.
 - **0 `shared_preview`.**
 - **104 `missing`:** các mẫu `vidai` chưa có demo độc lập.
 

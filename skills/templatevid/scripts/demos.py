@@ -145,10 +145,18 @@ def validate_demo_registry(base: Path = BASE) -> list[str]:
         return [f"Skill root is missing or a symlink: {base}"]
     base_resolved = base.resolve(strict=True)
 
-    for rel_file in ("templates.json", "demos.json"):
+    for rel_file in ("templates.json", "demos.json", "LICENSE-TemplateVid.txt", "THIRD_PARTY_NOTICES.md"):
         p = base_resolved / rel_file
-        if p.is_symlink() or not p.is_file():
+        if p.is_symlink() or not p.is_file() or p.stat().st_size == 0:
             errors.append(f"Missing or unsafe {rel_file}")
+    if _find_first_license_file(
+        [
+            base_resolved / "LICENSE-explainer-video.txt",
+            base_resolved / "LICENSE",
+            base_resolved / "scripts" / "core" / "LICENSE",
+        ]
+    ) is None:
+        errors.append("Missing or unsafe explainer-video LICENSE notice")
     for rel_dir in ("styles", "references"):
         d = base_resolved / rel_dir
         if d.is_symlink() or not d.is_dir():
@@ -799,6 +807,12 @@ def init_demo_source(
         ),
     ]
 
+    missing_notices = [dest_name for dest_name, src_path in lic_map if src_path is None]
+    if missing_notices:
+        raise DemoRegistryError(
+            "Thiếu tệp giấy phép/thông báo bắt buộc trong Skill tự chứa: " + ", ".join(missing_notices)
+        )
+
     created_new = False
     copied_files: list[str] = []
     try:
@@ -817,9 +831,9 @@ def init_demo_source(
             copied_files.append(rel_posix)
 
         for dest_name, src_path in lic_map:
-            if src_path is not None:
-                shutil.copyfile(src_path, target_dir / dest_name)
-                copied_files.append(dest_name)
+            assert src_path is not None
+            shutil.copyfile(src_path, target_dir / dest_name)
+            copied_files.append(dest_name)
 
         readme_files = list(copied_files) + ["README.md"]
         (target_dir / "README.md").write_text(

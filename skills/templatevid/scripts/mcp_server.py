@@ -158,7 +158,7 @@ TOOLS_SPEC: list[dict[str, Any]] = [
         "name": "open_templatevid_studio",
         "description": (
             "Open the interactive TemplateVid Studio picker (Antigravity MCP App) to browse "
-            "all 239 styles (133 runnable standalone demos), filter by category or demo status, "
+            "all 239 styles (135 runnable standalone demos), filter by category or demo status, "
             "pick 9:16 or 16:9, and launch a --review prompt."
         ),
         "annotations": {
@@ -272,6 +272,7 @@ class TemplateCatalog:
         self._demos_summary: dict[str, Any] | None = None
         self._demos_by_id: dict[str, dict[str, Any]] | None = None
         self._demos_list: list[dict[str, Any]] | None = None
+        self._search_index: Any = None
 
     def _ensure_demos_loaded(self) -> None:
         if self._demos_by_id is not None:
@@ -449,72 +450,39 @@ class TemplateCatalog:
 
     def search(self, query: str, limit: int = DEFAULT_SEARCH_LIMIT) -> dict[str, Any]:
         self._ensure_loaded()
-        assert self._items is not None
+        if str(SCRIPT_DIR) not in sys.path:
+            sys.path.insert(0, str(SCRIPT_DIR))
+        import template_search as _tv_search
 
-        q_clean = " ".join(query.strip().split())
-        q_fold = unicodedata.normalize("NFC", q_clean).casefold()
-        q_norm = normalize_vi(q_clean)
-        q_tokens = TOKEN_RE.findall(q_norm)
-        q_phrase = " ".join(q_tokens)
-
-        scored: list[tuple[int, IndexedTemplate]] = []
-        for item in self._items:
-            if q_tokens:
-                if not all(
-                    tok in item.all_tokens or tok in item.combined_norm
-                    for tok in q_tokens
-                ):
-                    continue
-                score = 0
-                if item.norm_id == q_norm or item.id_spaced == q_phrase:
-                    score += 1000
-                if item.name_spaced == q_phrase:
-                    score += 900
-                if item.norm_id.startswith(q_norm) or (
-                    q_phrase and item.name_spaced.startswith(q_phrase)
-                ):
-                    score += 300
-                if q_phrase and q_phrase in item.name_spaced:
-                    score += 200
-                if q_phrase and q_phrase in item.id_spaced:
-                    score += 160
-                if q_phrase and q_phrase in item.group_spaced:
-                    score += 120
-                for tok in q_tokens:
-                    if tok in item.name_tokens:
-                        score += 50
-                    elif tok in item.name_spaced:
-                        score += 15
-                    if tok in item.id_tokens:
-                        score += 40
-                    elif tok in item.id_spaced:
-                        score += 12
-                    if tok in item.group_tokens:
-                        score += 25
-                    elif tok in item.group_spaced:
-                        score += 8
-                if q_fold in item.name_fold:
-                    score += 30
-                elif q_fold in item.combined_fold:
-                    score += 15
-                scored.append((score, item))
-            elif q_fold and q_fold in item.combined_fold:
-                scored.append((50, item))
-
-        scored.sort(key=lambda pair: (-pair[0], pair[1].order))
-        bounded = scored[:limit]
+        if self._search_index is None:
+            self._search_index = _tv_search.TemplateSearchIndex(self._skill_dir)
+        try:
+            res = self._search_index.search(query, limit=limit)
+        except _tv_search.SearchCatalogError as exc:
+            raise CatalogError(str(exc)) from exc
         return {
-            "query": query,
-            "limit": limit,
-            "total": len(scored),
+            "query": res["query"],
+            "limit": res["limit"],
+            "total": res["total"],
+            "exactId": res["exactId"],
+            "negated": res["negated"],
+            "needsClarification": res["needsClarification"],
+            "clarification": res["clarification"],
             "results": [
                 {
-                    "id": item.id,
-                    "name": item.name,
-                    "group": item.group,
-                    "file": item.file,
+                    "id": item["id"],
+                    "name": item["name"],
+                    "group": item["group"],
+                    "file": item["file"],
+                    "exactMatch": item["exactMatch"],
+                    "aspect": item["aspect"],
+                    "renderer": item["renderer"],
+                    "demoStatus": item["demoStatus"],
+                    "hasDemo": item["hasDemo"],
+                    "reason": item["reason"],
+                    "command": item["command"],
                 }
-                for _, item in bounded
+                for item in res["results"]
             ],
         }
 
@@ -945,7 +913,7 @@ class MCPServer:
                     "uri": APP_URI,
                     "name": "TemplateVid Studio",
                     "description": (
-                        "Interactive picker for 239 TemplateVid styles (133 runnable standalone demos) "
+                        "Interactive picker for 239 TemplateVid styles (135 runnable standalone demos) "
                         "with accent-insensitive Vietnamese search, status filtering, and --review prompt builder."
                     ),
                     "mimeType": "text/html;profile=mcp-app",

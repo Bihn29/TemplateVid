@@ -3,6 +3,7 @@ import argparse
 import asyncio
 import json
 import math
+import unicodedata
 from pathlib import Path
 import re
 
@@ -10,6 +11,21 @@ VOICES = {
     "nam-minh": "vi-VN-NamMinhNeural", "hoai-my": "vi-VN-HoaiMyNeural",
     "christopher": "en-US-ChristopherNeural", "aria": "en-US-AriaNeural",
 }
+
+
+def restore_punctuation(text, words):
+    """Restore script punctuation only for a complete, unambiguous token match."""
+    tokens = unicodedata.normalize("NFC", text).split()
+    if len(tokens) != len(words):
+        return words
+    result = []
+    for token, item in zip(tokens, words):
+        spoken = unicodedata.normalize("NFC", item["word"])
+        if spoken != token and spoken != token.strip(".,!?…:;“”‘’«»()"):
+            # Numbers and abbreviations may have been expanded by the voice.
+            return words
+        result.append({**item, "word": token})
+    return result
 
 
 async def collect(stream):
@@ -63,6 +79,7 @@ def main():
         audio, words = asyncio.run(collect(stream.stream()))
     except Exception as exc:
         p.error(f"Không tạo được bản thu Edge ({type(exc).__name__}). Thử lại hoặc dùng tệp giọng đọc.")
+    words = restore_punctuation(text, words)
     a.out.mkdir(parents=True, exist_ok=False)
     with (a.out / "voice.mp3").open("xb") as f:
         f.write(audio)

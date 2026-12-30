@@ -4,6 +4,8 @@ Mọi thay đổi đáng chú ý của [Bihn29/TemplateVid](https://github.com/B
 
 ## [Unreleased]
 
+> Trạng thái đồng bộ hiện tại (tự động từ `package.json`, `demos.json`, `mcp_server.py`): phiên bản `1.0.0` · **239** hồ sơ phong cách (**135** demo độc lập sẵn sàng: **133** mẫu kế thừa MIT từ `explainer-video` + **2** demo gốc `vidai`; kiểm tra kỹ thuật: `135` `standalone_verified`, `0` `standalone_unreviewed`; duyệt thủ công: `0` `approved`, `135` `pending_review`; **104** mẫu đang phát triển) · MCP **4** công cụ chỉ đọc (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`).
+
 - Chuyển đủ 132 demo gốc MIT từ `explainer-video` vào `skills/templatevid/demos/` (kèm `demos/LICENSE` và mô hình `orbital-relay.glb`) cùng 6 module runtime còn thiếu (`cinema.js`, `cinema-fx.js`, `glb-loader.js`, `primitives.js`, `shaders.js`, `sketch-fx.js`).
 - Hoàn thiện quản lý demo độc lập (`demos.json`, `scripts/demos.py`), nâng cấp `render.cjs` hỗ trợ tài nguyên `/assets`, Draco, `__EXPLAINER_READCHECK__` và ghép lớp WebGL `glContainer`.
 - Đồng bộ phiên bản `1.0.0` trên `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, bổ sung `.claude-plugin/marketplace.json` và `package.json` gốc.

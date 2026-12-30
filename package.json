@@ -2,7 +2,7 @@
   "name": "templatevid",
   "version": "1.0.0",
   "private": true,
-  "description": "Vietnamese & bilingual AI video creation skill with 239 style guides (133 ready-to-run standalone demos), two-step storyboard review, and local 1080p MP4 rendering at $0 video API cost.",
+  "description": "Vietnamese & bilingual AI video creation skill with 239 style guides (135 ready-to-run standalone demos: 133 inherited MIT + 2 native Vietnamese), two-step storyboard review, and local 1080p MP4 rendering at $0 video API cost.",
   "license": "MIT",
   "author": {
     "name": "Bihn29",
@@ -30,13 +30,17 @@
   ],
   "scripts": {
     "check": "python -B -X utf8 skills/check.py",
+    "sync": "python -B -X utf8 skills/sync_metadata.py",
+    "sync:check": "python -B -X utf8 skills/sync_metadata.py --check",
     "demos:check": "python -B -X utf8 skills/templatevid/scripts/demos.py check",
     "demos:inventory": "python -B -X utf8 skills/templatevid/scripts/demos.py inventory",
     "serve": "python -B -X utf8 app/library.py",
     "gallery:build": "python -B -X utf8 skills/build_site.py",
-    "mcp": "python -B -X utf8 skills/templatevid/scripts/mcp_server.py",
-    "test:js": "node --test skills/templatevid/scripts/layout.test.cjs skills/templatevid/scripts/reflow.test.cjs",
-    "test:py": "python -B -X utf8 -m unittest -v skills/test_validate_styles.py skills/test_qa.py skills/test_plugins_mcp.py skills/test_mcp.py skills/test_audio.py skills/test_edge_voice.py skills/test_p1_subtitles.py skills/test_p1_audio_loudnorm.py skills/test_p1_storyboard_thumb.py skills/test_p2_demos.py skills/test_p2_audio_thumb_pack.py",
-    "test": "npm run check && npm run test:js && npm run test:py"
+    "mcp": "node skills/templatevid/scripts/mcp_launcher.cjs",
+    "mcp:python": "python -B -X utf8 skills/templatevid/scripts/mcp_server.py",
+    "verify": "python -B -X utf8 skills/verify_suite.py",
+    "test:js": "python -B -X utf8 skills/verify_suite.py --only js",
+    "test:py": "python -B -X utf8 skills/verify_suite.py --only python",
+    "test": "python -B -X utf8 skills/verify_suite.py --with-site"
   }
 }

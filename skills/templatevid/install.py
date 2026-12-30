@@ -27,8 +27,10 @@ REQUIRED_SCRIPTS = (
     'scripts/storyboard.py',
     'scripts/thumbnail.py',
     'scripts/demos.py',
+    'scripts/template_search.py',
     'scripts/layout.cjs',
     'scripts/qa.py',
+    'scripts/mcp_launcher.cjs',
     'scripts/mcp_server.py',
     'scripts/studio_app.html',
     'scripts/RENDER.md',
@@ -283,9 +285,29 @@ def inspect_target(dst: Path) -> TargetInspection:
 
 
 def validate_source(source: Path = src) -> None:
-    for req in ('SKILL.md', 'templates.json', 'demos.json', 'index.md', *REQUIRED_SCRIPTS):
+    for req in (
+        'SKILL.md',
+        'templates.json',
+        'demos.json',
+        'index.md',
+        'LICENSE-TemplateVid.txt',
+        'THIRD_PARTY_NOTICES.md',
+        *REQUIRED_SCRIPTS,
+    ):
         if not (source / req).is_file():
             raise SystemExit(f'Gói Skill thiếu tệp bắt buộc: {req}')
+    if not (source / 'LICENSE-explainer-video.txt').is_file() and not (source / 'LICENSE').is_file():
+        raise SystemExit('Gói Skill thiếu giấy phép gốc explainer-video (LICENSE hoặc LICENSE-explainer-video.txt).')
+    repo_root = source.parent.parent
+    if (repo_root / 'app' / 'packs.py').is_file() or (repo_root / 'packs.py').is_file():
+        for root_name, skill_name in (('LICENSE', 'LICENSE-TemplateVid.txt'), ('THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md')):
+            root_file = repo_root / root_name
+            skill_file = source / skill_name
+            if root_file.is_file():
+                root_norm = root_file.read_text(encoding='utf-8-sig').replace('\r\n', '\n')
+                skill_norm = skill_file.read_text(encoding='utf-8-sig').replace('\r\n', '\n')
+                if root_norm != skill_norm:
+                    raise SystemExit(f'Phát hiện lệch nội dung giữa {root_name} và skills/templatevid/{skill_name}.')
     refs = list((source / 'references').glob('*.md')) if (source / 'references').is_dir() else []
     styles = list((source / 'styles').glob('*.json')) if (source / 'styles').is_dir() else []
     if len(refs) != 239 or len(styles) != 239:
@@ -301,10 +323,6 @@ def _stage_skill(source: Path, new: Path) -> dict[str, str]:
             shutil.copyfile(source / f, new / f)
     if (source / 'LICENSE').is_file() and not (new / 'LICENSE-explainer-video.txt').is_file():
         shutil.copyfile(source / 'LICENSE', new / 'LICENSE-explainer-video.txt')
-    if (source.parent.parent / 'app' / 'packs.py').is_file() or (source.parent.parent / 'packs.py').is_file():
-        for f, d in (('LICENSE', 'LICENSE-TemplateVid.txt'), ('THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md')):
-            if (source.parent.parent / f).is_file():
-                shutil.copyfile(source.parent.parent / f, new / d)
     ignore = shutil.ignore_patterns(*IGNORE_PATTERNS)
     for foldername in ('references', 'scripts', 'styles', 'guides', 'demos'):
         shutil.copytree(source / foldername, new / foldername, ignore=ignore)
@@ -778,15 +796,24 @@ def install(root: Path, platform: str, *, source: Path = src, force: bool = Fals
 
 def main(argv: list[str] | None = None) -> None:
     _configure_stdio()
+    if sys.version_info < (3, 10):
+        raise SystemExit(f'Cần Python 3.10 trở lên (hiện tại {sys.version_info.major}.{sys.version_info.minor}).')
     parser = argparse.ArgumentParser()
     parser.add_argument('--project', type=Path, default=Path.cwd())
     parser.add_argument('--setup', action='store_true')
     parser.add_argument('--force', action='store_true', help='Ghi đè cả tệp managed đã được chỉnh sửa riêng trên bản V2 hợp lệ')
     args = parser.parse_args(argv)
+    if not args.project.exists():
+        raise SystemExit(f'Thư mục dự án không tồn tại: {args.project}. Hãy tạo thư mục trước hoặc kiểm tra lại đường dẫn.')
+    if not args.project.is_dir():
+        raise SystemExit(f'Đường dẫn --project phải là thư mục: {args.project}')
     root = args.project.resolve(strict=True)
     install_all(root, PLATFORMS, source=src, force=args.force)
     if args.setup:
-        subprocess.run([sys.executable, '-B', '-X', 'utf8', str(src / 'scripts' / 'run.py'), 'setup'], cwd=root, check=True)
+        try:
+            subprocess.run([sys.executable, '-B', '-X', 'utf8', str(src / 'scripts' / 'run.py'), 'setup'], cwd=root, check=True)
+        except subprocess.CalledProcessError as exc:
+            raise SystemExit(f'Cài thư viện dựng (run.py setup) thất bại (mã thoát {exc.returncode}). Kiểm tra thông báo ở trên.') from None
     print('Mở lại dự án trong AI và gọi $templatevid hoặc /templatevid.')
 
 

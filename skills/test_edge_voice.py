@@ -22,6 +22,17 @@ class TestEdge(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn('Chưa cho phép', proc.stderr.decode('utf-8'))
 
+    def test_restore_punctuation_preserves_clock_and_input(self):
+        data = [dict(word="Mưa", start=0.2, end=0.5), dict(word="rồi", start=0.6, end=1)]
+        fixed = edge.restore_punctuation("Mưa, rồi?", data)
+        self.assertEqual(fixed, [dict(data[0], word="Mưa,"), dict(data[1], word="rồi?")])
+        self.assertEqual(data[0]["word"], "Mưa")
+
+    def test_misaligned_or_expanded_words_remain_untouched(self):
+        data = [dict(word="Mưa"), dict(word="ba")]
+        for source in ["Mưa, 3.", "Mưa, ba lần.", "Mưa, bão."]:
+            self.assertEqual(edge.restore_punctuation(source, data), data)
+
     def test_clock(self):
         a = dict(type='audio', data=b'fixture')
         b = dict(type='WordBoundary', offset=1000000, duration=3000000, text='Đá')

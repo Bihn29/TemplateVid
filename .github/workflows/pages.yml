@@ -5,14 +5,23 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "app/packs.py"
+      - "app/samples.py"
       - "skills/build_site.py"
+      - "skills/check.py"
+      - "skills/index.json"
+      - "skills/sync_metadata.py"
+      - "skills/validate_styles.py"
       - "skills/templatevid/templates.json"
       - "skills/templatevid/demos.json"
       - "skills/templatevid/demos/**"
       - "skills/templatevid/demo.html"
+      - "skills/templatevid/scripts/core/LICENSE"
       - "skills/templatevid/scripts/core/runtime/**"
       - "skills/templatevid/scripts/examples/titan.html"
       - "skills/templatevid/LICENSE"
+      - "skills/templatevid/LICENSE-TemplateVid.txt"
+      - "skills/templatevid/THIRD_PARTY_NOTICES.md"
       - "skills/templatevid/references/**"
       - "skills/templatevid/styles/**"
       - "README.md"
@@ -41,8 +50,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -B -X utf8 skills/check.py
-      - run: python3 -B -X utf8 skills/build_site.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -B -X utf8 skills/check.py
+      - run: python -B -X utf8 skills/build_site.py
+      - name: Verify built Pages artifact
+        run: |
+          python -B -X utf8 - <<'PY'
+          import json
+          from pathlib import Path
+
+          dist = Path("dist")
+          templates = json.loads((dist / "templates.json").read_text(encoding="utf-8"))
+          demos_doc = json.loads((dist / "demos.json").read_text(encoding="utf-8-sig"))
+          assert len(templates) == 239
+          assert demos_doc["summary"]["total"] == 239
+          standalone = [
+              e["id"]
+              for e in demos_doc["entries"]
+              if e.get("status") in ("standalone_verified", "standalone_unreviewed")
+          ]
+          assert len(standalone) == demos_doc["summary"]["standalone_verified"] + demos_doc["summary"]["standalone_unreviewed"]
+          for tid in standalone:
+              assert (dist / "demos" / tid / "index.html").is_file(), f"Missing demo page: {tid}"
+          assert (dist / ".nojekyll").is_file()
+          assert (dist / "runtime" / "LICENSE").is_file()
+          assert (dist / "demos" / "LICENSE").is_file()
+          assert (dist / "demos" / "san-khau-giay" / "index.html").is_file()
+          assert (dist / "demos" / "sach-giay-bat-3d" / "index.html").is_file()
+          assert (dist / "demos" / "glb-3d-showcase" / "assets" / "orbital-relay.glb").read_bytes().startswith(b"glTF")
+          assert (dist / "references" / "vidai-land-map.md").is_file()
+          assert (dist / "styles" / "land-map.json").is_file()
+          for p in list((dist / "demos").rglob("*.html")) + list((dist / "runtime").glob("*.js")):
+              txt = p.read_text(encoding="utf-8")
+              assert "/core/runtime/" not in txt and "/node_modules/three/" not in txt, f"Unrewritten path in {p}"
+          print(f"Pages dist verified: {len(templates)} templates, {len(standalone)} live demos, GLB OK")
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

@@ -4,7 +4,8 @@
 
 <p align="center">
   <a href="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml"><img src="https://github.com/Bihn29/TemplateVid/actions/workflows/check.yml/badge.svg" alt="CI Status"></a>
-  <a href="https://bihn29.github.io/TemplateVid/"><img src="https://img.shields.io/badge/Live_Gallery-239_Styles-1f4fd6?style=flat-square" alt="Live Gallery 239 Styles"></a>
+  <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Version-v1.0.0-0f766e?style=flat-square" alt="Version v1.0.0"></a>
+  <a href="https://bihn29.github.io/TemplateVid/"><img src="https://img.shields.io/badge/Live_Gallery-239_Styles_%C2%B7_135_Demos-1f4fd6?style=flat-square" alt="Live Gallery 239 Styles · 135 Demos"></a>
   <a href="https://github.com/Bihn29/TemplateVid/releases"><img src="https://img.shields.io/badge/Render-Canvas_%2B_Three.js-d9381e?style=flat-square" alt="Canvas and Three.js"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License"></a>
 </p>
@@ -18,7 +19,7 @@
   <a href="#faq">FAQ</a>
 </p>
 
-**TemplateVid** turns a single prompt into a local MP4 video inside code-executing AI agents that support Skills (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). It ships **239 style guidance profiles** — **135 styles with ready-to-run standalone demos** (133 MIT styles from `explainer-video` with all 12 runtime modules + a `.glb` 3D model, plus 2 native TemplateVid Vietnamese demos `san-khau-giay` & `sach-giay-bat-3d`, kept `pending_review`) and **104 Vietnamese topic profiles** pending demos — rendered locally with Canvas/Three.js and FFmpeg at **$0 video-generation API cost**.
+**TemplateVid** turns a single prompt into a local MP4 video inside code-executing AI agents that support Skills (**Codex**, **Claude Code**, **Antigravity**, **Cursor**). It ships **239 style guidance profiles** — **135 styles with ready-to-run standalone demos** (133 inherited MIT styles from `explainer-video` with all 12 runtime modules + a `.glb` 3D model, plus 2 native TemplateVid Vietnamese demos `san-khau-giay` & `sach-giay-bat-3d`; technical check: `135` `standalone_verified`, `0` `standalone_unreviewed`; manual approval: `0` `approved`, `135` `pending_review`) and **104 Vietnamese topic profiles** pending demos — rendered locally with Canvas/Three.js and FFmpeg at **$0 video-generation API cost**.
 
 <p align="center">
   <a href="https://bihn29.github.io/TemplateVid/"><b>▶ Browse 239 styles live &amp; copy prompts ↗</b></a> &nbsp;·&nbsp;
@@ -80,37 +81,85 @@ All previews below are rendered directly from the repository's public Canvas 2D 
 
 ## Quickstart
 
-### 1. Install via your coding agent
+### 1. Project-local install (never touches global settings)
+
+- **From the Full ZIP [`templatevid-full.zip`](https://github.com/Bihn29/TemplateVid/releases) (recommended for new users):**
+  Extracting creates a `templatevid/` folder containing `templatevid/install.py`. Open a terminal in your **target project directory** and run (replace `<extracted-dir>` with the real path, keeping quotes):
+  ```sh
+  # Windows (Python 3.10+)
+  python -B -X utf8 "<extracted-dir>/templatevid/install.py" --project .
+
+  # macOS / Linux (Python 3.10+)
+  python3 -B -X utf8 "<extracted-dir>/templatevid/install.py" --project .
+  ```
+  *(On Windows, if you extract `templatevid/` directly inside your target project folder, you can also double-click `templatevid\Cai-TemplateVid.cmd`.)*
+
+- **From a Git clone (`skills/templatevid/install.py`):**
+  Open a terminal in your **target project directory** (or clone root) and run:
+  ```sh
+  # Windows (Python 3.10+)
+  python -B -X utf8 "<clone-dir>/skills/templatevid/install.py" --project .
+
+  # macOS / Linux (Python 3.10+)
+  python3 -B -X utf8 "<clone-dir>/skills/templatevid/install.py" --project .
+  ```
+  *(Inside the clone root on Windows, you can double-click `Cai-TemplateVid.cmd` to install directly into that folder.)*
+
+- **Or ask your coding agent to install from a clone:**
+  ```text
+  Please install https://github.com/Bihn29/TemplateVid into the current project with
+  python -B -X utf8 "<clone-dir>/skills/templatevid/install.py" --project .
+  and verify the installation is ready so I can start a new session and call $templatevid or /templatevid.
+  Ask me before downloading rendering dependencies.
+  ```
+
+The installer writes only to project-local `.agents/skills/templatevid` and `.claude/skills/templatevid` in the target project (with SHA-256 manifests, custom-file protection, automatic `.templatevid/backups/`, and atomic rollback).
+
+### 2. Call in AI chat or CLI — Chat vs CLI (from the target project directory)
+
+Reopen the target project folder in **Codex** (`$templatevid`), **Claude Code** (`/templatevid`), **Antigravity**, or **Cursor** (new session) and send a prompt in **chat**:
 
 ```text
-Please install https://github.com/Bihn29/TemplateVid into the current project with
-python -B skills/templatevid/install.py --project .
-and verify the installation is ready so I can start a new session and call $templatevid or /templatevid.
-Ask me before downloading rendering dependencies.
-```
+# 1) Empty call — asks 1 short question, never auto-renders
+$templatevid
 
-### 2. Manual project-local install
-
-1. Clone the repository or extract `templatevid-full.zip` from [GitHub Releases](https://github.com/Bihn29/TemplateVid/releases), then open the project root:
-   - **Windows** (Python 3.10+): double-click **`Cai-TemplateVid.cmd`**.
-   - **macOS / Linux**: run `python3 skills/templatevid/install.py`.
-
-   The installer writes strictly to project-local `.agents/skills` and `.claude/skills` (with SHA-256 manifests, custom-file preservation, and atomic rollback) without modifying user-global AI settings.
-
-2. Reopen the project folder in **Codex**, **Claude Code**, **Antigravity**, or **Cursor**, start a new session, and send a prompt:
-
-```text
+# 2) Natural prompt — auto-selects a fitting style and renders
 $templatevid Make a 30-second video explaining how an hourglass works.
+
+# 3) Search only (up to 3 suggestions with exact IDs, demo status & copyable commands — no render)
+$templatevid find Vietnamese folk storytelling with paper theater
+# Follow up with: "chọn mẫu 2" (or "pick option 2") to lock option 2
+
+# 4) Lock an exact ID + two-step review (invalid IDs are rejected without guessing)
+$templatevid --template san-khau-giay --aspect 9:16 --review Tell the fable The Crow and the Pitcher in 20 seconds.
 ```
 
-```text
-$templatevid --template san-khau-giay --review Tell the fable The Crow and the Pitcher in 20 seconds.
+Directly copyable **CLI commands** from the target project root (use `python3` on macOS/Linux; append `--json` to `find` for JSON output):
+
+```sh
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py find "paper theater folk story" --limit 3
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py find san-khau-giay --exact
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py check
+python -B -X utf8 .agents/skills/templatevid/scripts/run.py setup
 ```
 
-> [!TIP]
-> - **Claude Code:** replace `$templatevid` with `/templatevid`.
-> - **Antigravity:** ask the agent to *"Use the templatevid Skill"* along with your topic.
-> - **Auto-select & review:** omit `--template` to let the agent pick a style; add `--review` to pause after script and preview frames before full rendering.
+### 3. Full ZIP vs Single-Template ZIP
+
+Download from [GitHub Releases](https://github.com/Bihn29/TemplateVid/releases) (or export locally via `app/library.py`):
+
+| Download Pack | What’s Inside? | When to Use |
+| :--- | :--- | :--- |
+| **Full ZIP (`templatevid-full.zip`)** | All 239 profiles, 135 standalone demos + `.glb`, render/audio/subtitle/MCP `scripts/`, `install.py`, and full license notices. | **Recommended** for new users installing the Skill to render MP4s locally. |
+| **Single-Template ZIP** | **Instruction-only**: `SKILL.md`, optional variant references, `README.md`, and notices; **no** `scripts/`, `demos/`, or `install.py`. | Only for reading or pasting a single style guide into chat or an existing setup. |
+
+### 4. Environment, Privacy, Cost & Quick Troubleshooting
+
+- **Environment:** Requires a code-executing AI agent (plain text-only chat cannot render MP4s), **Python 3.10+**, **Node.js 18+** (with `npm`), and **`ffmpeg` + `ffprobe`** on `PATH` (HyperFrames not required). First-time `setup` installs pinned Three.js + Playwright Core from `package-lock.json` (`--ignore-scripts`) and Chromium (only if Chrome/Edge is missing) into `.templatevid/`.
+- **Privacy & Cost:** Search, storyboarding, layout QA, and MP4 rendering run **100% locally** at **$0 video-generation API cost** (your coding agent plan or optional external voice service bills separately). Scripts are **never** sent externally (including optional Edge TTS) without explicit consent. In the TemplateVid repository, `.gitignore` excludes `work/`, `outputs/`, `video-mau/`, `.templatevid/`, `.agents/`, and `.claude/`, and the packager blocks private data from public ZIPs; **your target project should configure its own `.gitignore` rules as needed**.
+- **First-time troubleshooting:**
+  - *Missing `node` / `npm` / `ffmpeg` / `ffprobe`:* install on `PATH`, reopen your terminal, and re-run `run.py check`.
+  - *Missing render libs / offline `setup` failure:* run `run.py setup` once with internet access for `npm ci`.
+  - *Invalid ID or update conflict:* run `find` for exact IDs (never auto-substituted); update conflicts halt safely to protect custom edits — only pass `--force` after inspecting `.templatevid/backups/`.
 
 ---
 
@@ -119,25 +168,18 @@ $templatevid --template san-khau-giay --review Tell the fable The Crow and the P
 - **Online (no install):** open **[https://bihn29.github.io/TemplateVid/](https://bihn29.github.io/TemplateVid/)** to search 239 styles (accent-insensitive), filter by category or demo status, **run all 135 live standalone demos (`16:9` / `9:16`) directly inside the detail dialog**, switch prompt syntax for **Codex / Claude Code / Antigravity / Cursor**, and copy deep links.
 - **Local:** run `app/Mo-TemplateVid.pyw` on Windows or `python3 app/library.py` on any platform to browse locally, save favorites, download Skill ZIP packs, or import personal reference videos (kept strictly outside Git).
 
----
-
-## Requirements for MP4 Rendering
-
-- **AI Agent:** capable of creating files and running commands. Plain text-only chat cannot render videos on its own.
-- **System Tools:** **Python 3.10+**, **Node.js 18+** (with `npm`), and **`ffmpeg` + `ffprobe`** on `PATH` (HyperFrames is not required).
-- **First-time setup:** `setup` installs pinned Three.js and Playwright Core from `package-lock.json` (`--ignore-scripts`) plus Chromium (only if Chrome/Edge is missing) inside `.templatevid/`.
-
 <details>
-<summary><strong>Sample render commands (Titan) &amp; voiceover guide</strong></summary>
+<summary><strong>Sample CLI commands (Titan render, find, demo init) &amp; voiceover guide</strong></summary>
 
 ```sh
-python -B skills/templatevid/scripts/run.py setup
-python -B skills/templatevid/scripts/run.py check
-python -B skills/templatevid/scripts/run.py find "san khau giay"
-python -B skills/templatevid/scripts/demos.py list --status standalone_verified --limit 10
-python -B skills/templatevid/scripts/demos.py init vox-halftone --out outputs/my-vox
-python -B skills/templatevid/scripts/run.py review skills/templatevid/scripts/examples/titan.json
-python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/examples/titan.json
+python -B -X utf8 skills/templatevid/scripts/run.py setup
+python -B -X utf8 skills/templatevid/scripts/run.py check
+python -B -X utf8 skills/templatevid/scripts/run.py find "paper theater folk story" --limit 3 --json
+python -B -X utf8 skills/templatevid/scripts/run.py find san-khau-giay --exact
+python -B -X utf8 skills/templatevid/scripts/demos.py list --status standalone_verified --limit 10
+python -B -X utf8 skills/templatevid/scripts/demos.py init vox-halftone --out outputs/my-vox
+python -B -X utf8 skills/templatevid/scripts/run.py review skills/templatevid/scripts/examples/titan.json
+python -B -X utf8 skills/templatevid/scripts/run.py render skills/templatevid/scripts/examples/titan.json
 ```
 
 - `titan.json` renders visuals and subtitles without voiceover into `outputs/titan`. Pass `--out <new folder>` on re-runs to preserve approved outputs.
@@ -157,7 +199,7 @@ python -B skills/templatevid/scripts/run.py render skills/templatevid/scripts/ex
 | **Claude Code** | Marketplace: `/plugin marketplace add Bihn29/TemplateVid` then `/plugin install templatevid@bihn29-templatevid`; or run `claude --plugin-dir .` in a clean clone (use one method). |
 | **Codex / Skills CLI** | One-line install: `npx skills add Bihn29/TemplateVid` or run `python -B skills/templatevid/install.py --project .` from a clone. |
 | **Cursor** | Manifest included at `.cursor-plugin/plugin.json`, or point directly to `skills/templatevid/SKILL.md`. |
-| **MCP & Studio App** | Stdio server: `python -B -X utf8 <abs-path>/skills/templatevid/scripts/mcp_server.py`. Exposes **4 read-only tools** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) plus the **TemplateVid Studio** MCP App (`ui://templatevid/studio.html`) for Antigravity. |
+| **MCP & Studio App** | Default cross-platform launcher: `node <abs-path>/skills/templatevid/scripts/mcp_launcher.cjs` (requires **Node.js 18+**, auto-detects **Python 3.10+** via `python3` / `python` / `py -3`, supports `TEMPLATEVID_PYTHON` or `--python "<path>"` including spaces/Unicode). Direct Python command without Node remains supported: `python3 -B -X utf8 <abs-path>/skills/templatevid/scripts/mcp_server.py` (or `python` on Windows). Exposes **4 read-only tools** (`search_templates`, `get_template`, `list_demos`, `open_templatevid_studio`) plus the **TemplateVid Studio** MCP App (`ui://templatevid/studio.html`) for Antigravity. |
 
 ---
 
@@ -196,7 +238,7 @@ No. Most laptops can preview and export 1080p MP4s locally using Canvas 2D or Th
 <details>
 <summary><b>Are personal reference videos included in Git or ZIP packs?</b></summary>
 
-No. `work/`, `outputs/`, `video-mau/`, `ui/`, `.templatevid/`, `.agents/`, and `.claude/` are gitignored, and `app/packs.py` + `skills/build_site.py` enforce strict allowlists and reject embedded local audio/video or credentials.
+No. Inside the TemplateVid repository, `work/`, `outputs/`, `video-mau/`, `ui/`, `.templatevid/`, `.agents/`, and `.claude/` are listed in its `.gitignore`, and `app/packs.py` + `skills/build_site.py` enforce strict allowlists and reject embedded local audio/video or credentials. In a separate target project, add those folders to that project's own `.gitignore` if you want Git to ignore them.
 
 </details>
 
